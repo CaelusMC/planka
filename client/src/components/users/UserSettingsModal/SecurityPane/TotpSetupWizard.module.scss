@@ -5,7 +5,7 @@
 
 :global(#app) {
   .intro {
-    color: #444444;
+    color: var(--text);
     margin-bottom: 12px;
   }
 
@@ -14,8 +14,8 @@
   }
 
   .qrWrapper {
-    background: #ffffff;
-    border: 1px solid #dddddd;
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: 8px;
     display: inline-block;
     margin: 16px 0;
@@ -23,27 +23,25 @@
   }
 
   .secretLabel {
-    color: #444444;
+    color: var(--text);
     font-size: 13px;
     margin-bottom: 6px;
   }
 
   .secret {
-    background: #f8f8f8;
-    border: 1px solid #dddddd;
-    border-radius: 4px;
+    background: var(--fill-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
     display: inline-block;
-    font-family: 'JetBrains Mono', 'Menlo', 'Courier New', monospace;
-    font-size: 14px;
-    letter-spacing: 1px;
+    font-family: var(--font-mono);
+    font-size: 13px;
     padding: 6px 12px;
     user-select: all;
   }
 
   .codeInput {
-    font-family: 'JetBrains Mono', 'Menlo', 'Courier New', monospace;
-    font-size: 18px;
-    letter-spacing: 2px;
+    font-family: var(--font-mono);
+    font-size: 16px;
     text-align: center;
   }
 

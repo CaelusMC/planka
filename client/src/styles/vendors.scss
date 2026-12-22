@@ -1,0 +1,293 @@
+/*!
+ * Copyright (c) 2024 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+// Third-party widgets brought onto the app tokens.
+
+/* Mentions */
+
+.mentions-input__highlighter {
+  line-height: 1.45;
+  padding: 8px 12px;
+}
+
+#app .mentions-input__suggestions {
+  background: var(--surface-pop) !important;
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-pop);
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 5px;
+}
+
+.mentions-input__suggestions__item {
+  border-radius: 7px;
+  padding: 7px 10px;
+}
+
+.mentions-input__suggestions__item--focused {
+  background: var(--fill-2);
+}
+
+/* Date picker */
+
+#app .react-datepicker {
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+#app .react-datepicker__header {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+#app .react-datepicker__current-month,
+#app .react-datepicker-time__header {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 32px;
+  padding-bottom: 4px;
+  text-transform: capitalize;
+}
+
+#app .react-datepicker__month {
+  margin: 0;
+}
+
+#app .react-datepicker__day-name,
+#app .react-datepicker__day,
+#app .react-datepicker__time-name {
+  border-radius: 50%;
+  color: var(--text);
+  height: 34px;
+  line-height: 34px;
+  margin: 1px 2px;
+  outline: none;
+  transition: background var(--fast);
+  width: 34px;
+}
+
+#app .react-datepicker__day-name {
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+#app .react-datepicker__day:hover {
+  background: var(--fill-2);
+}
+
+#app .react-datepicker__day--outside-month {
+  color: var(--text-3);
+}
+
+#app .react-datepicker__day--today {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+#app .react-datepicker__day--keyboard-selected {
+  background: var(--accent-soft);
+}
+
+#app .react-datepicker__day--selected,
+#app .react-datepicker__day--in-selecting-range,
+#app .react-datepicker__day--in-range {
+  background: var(--accent);
+  color: #fff;
+}
+
+#app .react-datepicker__navigation {
+  border-radius: 50%;
+  outline: none;
+  top: 0;
+}
+
+#app .react-datepicker__navigation--previous {
+  left: 0;
+}
+
+#app .react-datepicker__navigation--next {
+  right: 0;
+}
+
+#app .react-datepicker__navigation-icon::before {
+  border-color: var(--text-2);
+  border-width: 1.5px 1.5px 0 0;
+}
+
+/* Lightbox */
+
+.pswp .pswp__img--placeholder {
+  display: none !important;
+}
+
+/* Markdown editor (Gravity UI) */
+
+.g-root.g-root {
+  --g-font-family-monospace: var(--font-mono);
+  --g-font-family-sans: var(--font-sans);
+  --g-text-body-font-family: var(--font-sans);
+  --g-color-base-background: transparent;
+  --g-color-base-brand: var(--accent);
+  --g-color-base-brand-hover: var(--accent-hover);
+  --g-color-base-float: var(--surface-pop);
+  --g-color-base-float-hover: var(--fill-2);
+  --g-color-base-modal: var(--surface-pop);
+  --g-color-base-selection: var(--accent-soft);
+  --g-color-base-selection-hover: var(--accent-ring);
+  --g-color-base-simple-hover: var(--fill-2);
+  --g-color-line-brand: var(--accent);
+  --g-color-line-focus: var(--accent-ring);
+  --g-color-line-generic: var(--line);
+  --g-color-text-brand: var(--accent-text);
+  --g-color-text-brand-heavy: var(--accent-text);
+  --g-color-text-hint: var(--text-3);
+  --g-color-text-link: var(--accent-text);
+  --g-color-text-link-hover: var(--accent-text);
+  --g-color-text-primary: var(--text);
+  --g-color-text-secondary: var(--text-2);
+}
+
+.g-md-settings-content__separator,
+.g-md-settings-content__toolbar,
+.g-md-settings-content__version {
+  display: none;
+}
+
+/* Rendered markdown (YFM) */
+
+.yfm.yfm {
+  --yfm-color-accent: var(--accent);
+  --yfm-color-base: transparent;
+  --yfm-color-border: var(--line);
+  --yfm-color-code-background: var(--fill-1);
+  --yfm-color-hljs-background: var(--fill-1);
+  --yfm-color-inline-code: var(--text);
+  --yfm-color-inline-code-background: var(--fill-2);
+  --yfm-color-link: var(--accent-text);
+  --yfm-color-link-hover: var(--accent-text);
+  --yfm-color-note-important-background: var(--danger-soft);
+  --yfm-color-note-info-background: var(--accent-soft);
+  --yfm-color-note-tip-background: var(--success-soft);
+  --yfm-color-note-warning-background: var(--warning-soft);
+  --yfm-color-table: var(--text);
+  --yfm-color-table-background: transparent;
+  --yfm-color-table-border: var(--line);
+  --yfm-color-table-head-background: var(--fill-1);
+  --yfm-color-table-stripe-row-background: transparent;
+  --yfm-color-text: var(--text);
+  --yfm-font-family-monospace: var(--font-mono);
+  --yfm-font-family-sans: var(--font-sans);
+
+  font-size: 1em;
+  line-height: 1.55;
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6) {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  h1 {
+    font-size: 1.7em;
+  }
+
+  h2 {
+    font-size: 1.4em;
+  }
+
+  h3 {
+    font-size: 1.2em;
+  }
+
+  :is(h4, h5, h6) {
+    font-size: 1em;
+  }
+
+  .mention {
+    background: var(--accent-soft);
+    border-radius: 5px;
+    color: var(--accent-text);
+    padding: 1px 4px;
+  }
+
+  .yfm-clipboard:hover .yfm-clipboard-button {
+    min-height: auto;
+    min-width: auto;
+  }
+
+  .yfm-note {
+    border-radius: var(--radius-s);
+    min-height: 60px;
+  }
+}
+
+/* Code highlighting */
+
+:root {
+  --code-key: #7a2fd0;
+  --code-string: #1c7f4a;
+  --code-number: #a85a00;
+  --code-name: #1b5fb8;
+}
+
+:root[data-theme="dark"] {
+  --code-key: #c39bff;
+  --code-string: #7fd1a3;
+  --code-number: #e8b06a;
+  --code-name: #85b7f5;
+}
+
+.hljs {
+  background: var(--fill-1);
+  color: var(--text);
+  display: block;
+  overflow-x: auto;
+  padding: 0.5em;
+}
+
+:is(.hljs-comment, .hljs-quote, .hljs-meta) {
+  color: var(--text-3);
+}
+
+:is(.hljs-keyword, .hljs-selector-tag, .hljs-type, .hljs-built_in, .hljs-builtin-name) {
+  color: var(--code-key);
+}
+
+:is(.hljs-string, .hljs-doctag, .hljs-regexp, .hljs-link) {
+  color: var(--code-string);
+}
+
+:is(.hljs-literal, .hljs-number, .hljs-variable, .hljs-template-variable, .hljs-symbol, .hljs-bullet) {
+  color: var(--code-number);
+}
+
+:is(.hljs-title, .hljs-section, .hljs-selector-id, .hljs-name, .hljs-tag, .hljs-attribute, .hljs-attr) {
+  color: var(--code-name);
+}
+
+.hljs-deletion {
+  background: var(--danger-soft);
+}
+
+.hljs-addition {
+  background: var(--success-soft);
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 600;
+}

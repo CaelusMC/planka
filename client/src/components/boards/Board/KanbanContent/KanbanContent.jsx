@@ -7,17 +7,19 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { DragDropContext, Droppable } from 'react-beautiful-dnd';
+import { Icon } from 'semantic-ui-react';
 import { useDidUpdate } from '../../../../lib/hooks';
 import { closePopup } from '../../../../lib/popup';
 
 import selectors from '../../../../selectors';
 import entryActions from '../../../../entry-actions';
+import { useBoardOrder } from '../../../../hooks';
+import { CardOrders } from '../../../../utils/card-orders';
 import parseDndId from '../../../../utils/parse-dnd-id';
 import DroppableTypes from '../../../../constants/DroppableTypes';
 import { BoardMembershipRoles } from '../../../../constants/Enums';
 import AddList from './AddList';
 import List from '../../../lists/List';
-import PlusMathIcon from '../../../../assets/images/plus-math-icon.svg?react';
 
 import styles from './KanbanContent.module.scss';
 import globalStyles from '../../../../styles.module.scss';
@@ -35,6 +37,8 @@ const KanbanContent = React.memo(() => {
     const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
     return !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
   });
+
+  const [order] = useBoardOrder();
 
   const dispatch = useDispatch();
   const [t] = useTranslation();
@@ -67,16 +71,22 @@ const KanbanContent = React.memo(() => {
           dispatch(entryActions.moveList(id, destination.index));
 
           break;
-        case DroppableTypes.CARD:
-          dispatch(
-            entryActions.moveCard(id, parseDndId(destination.droppableId), destination.index),
-          );
+        case DroppableTypes.CARD: {
+          const listId = parseDndId(destination.droppableId);
+
+          if (order === CardOrders.POSITION) {
+            dispatch(entryActions.moveCard(id, listId, destination.index));
+          } else if (source.droppableId !== destination.droppableId) {
+            // Sorted lists decide on the place themselves, so only the list matters
+            dispatch(entryActions.moveCard(id, listId));
+          }
 
           break;
+        }
         default:
       }
     },
-    [dispatch],
+    [order, dispatch],
   );
 
   const handleAddListClick = useCallback(() => {
@@ -175,10 +185,8 @@ const KanbanContent = React.memo(() => {
                         className={styles.addListButton}
                         onClick={handleAddListClick}
                       >
-                        <PlusMathIcon className={styles.addListButtonIcon} />
-                        <span className={styles.addListButtonText}>
-                          {listIds.length > 0 ? t('action.addAnotherList') : t('action.addList')}
-                        </span>
+                        <Icon fitted name="plus" />
+                        {listIds.length > 0 ? t('action.addAnotherList') : t('action.addList')}
                       </button>
                     )}
                   </div>

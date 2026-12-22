@@ -3,28 +3,28 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
+/* Bubbles keep the two sides of the conversation apart; the name is enough to tell who is who */
+
 :global(#app) {
   .actions {
-    margin-left: 20px;
+    display: inline-flex;
+    gap: 12px;
   }
 
   .bubble {
-    background: #fff;
-    border-radius: 0 8px 8px;
-    box-shadow: 0 1px 2px -1px rgba(9, 30, 66, 0.25),
-      0 0 0 1px rgba(9, 30, 66, 0.08);
-    box-sizing: border-box;
+    background: var(--fill-1);
+    border-radius: 12px;
     display: inline-block;
-    line-height: 1;
-    max-width: 90%;
-    min-width: 40%;
+    max-width: 88%;
+    min-width: 200px;
     overflow: hidden;
-    padding: 8px 12px;
+    padding: 9px 13px;
   }
 
   .bubbleRight {
-    background: #dee7f4;
-    border-radius: 8px 0 8px 8px;
+    background: var(--accent-soft);
     float: right;
   }
 
@@ -32,36 +32,41 @@
     display: inline-block;
     line-height: 0;
     vertical-align: top;
-    width: calc(100% - 40px);
+    width: calc(100% - 42px);
+
+    > * {
+      line-height: normal;
+    }
   }
 
   .contentWithoutUser {
-    margin-left: 40px;
+    margin-left: 42px;
   }
 
   .date {
-    color: #6b808c;
-    font-size: 12px;
+    color: var(--text-2);
+    font-size: 11px;
   }
 
   .header {
-    color: #17394d;
-    display: flex;
-    font-weight: bold;
-    justify-content: space-between;
-    line-height: 20px;
-    margin-bottom: 4px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    margin-bottom: 2px;
   }
 
   .information {
+    align-items: center;
     display: flex;
+    gap: 16px;
     justify-content: space-between;
-    margin-top: 8px;
+    margin-top: 6px;
   }
 
   .user {
     display: inline-block;
-    padding: 4px 8px 4px 0;
+    padding: 2px 10px 4px 0;
     position: sticky;
     top: 0;
     vertical-align: top;

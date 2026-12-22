@@ -3,60 +3,20 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
 :global(#app) {
   .addButton {
-    background: transparent;
-    color: #fff;
-    margin-right: 0;
-    vertical-align: top;
+    @include mixins.bar-button;
 
-    &:hover {
-      background: rgba(34, 36, 38, 0.3);
-    }
+    font-weight: 400;
+    height: 30px;
+    justify-content: flex-start;
+    padding: 0 10px 0 16px;
+    width: 100%;
   }
 
-  .tabs {
-    display: flex;
-    height: 38px;
-    flex: 0 0 auto;
-    white-space: nowrap;
-  }
-
-  .tabsWrapper {
-    display: flex;
-    flex: 0 0 auto;
-    height: 56px;
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    @supports (-moz-appearance: none) {
-      scrollbar-color: rgba(0, 0, 0, 0.32) transparent;
-      scrollbar-width: thin;
-    }
-
-    &:hover {
-      height: 38px;
-    }
-
-    &::-webkit-scrollbar {
-      height: 5px;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      border-radius: 3px;
-    }
-  }
-
-  .wrapper {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.24);
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    height: 38px;
-    overflow: hidden;
+  .addButtonIcon {
+    font-size: 13px;
   }
 }

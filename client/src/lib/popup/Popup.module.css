@@ -5,21 +5,30 @@
 
 .closeButton {
   background: transparent !important;
-  box-shadow: none !important;
+  border-radius: 50% !important;
+  color: var(--text-2) !important;
+  height: 28px;
   margin: 0 !important;
-  padding: 10px 12px 10px 8px !important;
+  min-height: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
   position: absolute;
-  right: 0;
-  top: 0;
-  width: 40px;
-  z-index: 2000;
+  right: 10px;
+  top: 8px;
+  width: 28px;
+  z-index: 1;
+}
+
+.closeButton:hover {
+  background: var(--fill-2) !important;
+  color: var(--text) !important;
 }
 
 .wrapper {
-  border-radius: 3px !important;
-  border-width: 0 !important;
-  box-shadow: 0 8px 16px -4px rgba(9, 45, 66, 0.25),
-    0 0 0 1px rgba(9, 45, 66, 0.08) !important;
+  animation: app-pop 160ms var(--ease-out);
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: var(--shadow-pop) !important;
   margin-top: 6px !important;
   max-height: calc(100% - 70px);
   padding: 0 12px 12px !important;

@@ -3,104 +3,88 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
 :global(#app) {
   .attachment {
-    display: inline-block;
-    line-height: 0;
-    margin: 0 0 6px 0;
+    align-items: center;
+    display: inline-flex;
     max-width: 100%;
-    vertical-align: top;
   }
 
   .attachmentContent {
-    color: #6a808b;
+    @include mixins.ellipsis;
+
+    align-items: center;
+    color: var(--text-2);
+    display: inline-flex;
     font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    gap: 4px;
     line-height: 20px;
     max-width: 176px;
-    outline: none;
-    overflow: hidden;
-    padding: 0px 3px;
-    text-overflow: ellipsis;
-    transition: background 0.3s ease;
-    white-space: nowrap;
-  }
 
-  .attachmentLeft {
-    margin-right: 4px;
+    :global(i.icon) {
+      font-size: 13px;
+      margin: 0;
+    }
   }
 
   .attachments {
-    display: inline-block;
-    padding-bottom: 2px;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
   }
 
   .cover {
-    max-height: 340px;
+    display: block;
+    max-height: 300px;
     object-fit: cover;
-    transition: all .6s cubic-bezier(0.25, 0.1, 0.25, 1);
-    vertical-align: middle;
     width: 100%;
   }
 
   .coverWrapper {
-    border-radius: 3px 3px 0 0;
+    background: var(--fill-1);
     overflow: hidden;
   }
 
   .descriptionText {
-    color: #17394d;
-    font-size: 10px;
-    margin-bottom: 8px;
-    mask-image: linear-gradient(180deg, #000 60%, transparent);
-    -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent);
-    max-height: 100px;
-    overflow: hidden;
+    @include mixins.clamp(5);
+
+    color: var(--text-2);
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
   }
 
   .labels {
-    display: block;
-    margin-bottom: 4px;
-    max-width: 100%;
-    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
   }
 
   .name {
-    color: #17394d;
-    font-size: 16px;
-    font-weight: bold;
-    line-height: 20px;
-    margin: 0 0 8px;
-    text-transform: uppercase;
-    word-wrap: break-word;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
   }
 
   .nameClosed {
+    color: var(--text-2);
     text-decoration: line-through;
   }
 
   .notification {
-    background: #eb5a46;
-    color: #fff;
-    font-size: 12px;
-    line-height: 20px;
-    padding: 0px 6px;
-    border: none;
-    border-radius: 3px;
-    display: inline-block;
-    outline: none;
-    text-align: left;
-    transition: background 0.3s ease;
-    vertical-align: top;
+    @include mixins.badge;
   }
 
   .wrapper {
-    padding: 8px 8px 0;
-  }
-
-  :global(.card):hover {
-    .cover {
-      filter: brightness(1.1);
-      transform: scale(1.1) rotate(-2deg);
-    }
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 11px 12px;
   }
 }

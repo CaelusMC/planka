@@ -5,6 +5,7 @@
 
 import React, { useCallback } from 'react';
 import PropTypes from 'prop-types';
+import classNames from 'classnames';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Button, Icon, Menu } from 'semantic-ui-react';
@@ -12,9 +13,17 @@ import { Popup } from '../../../lib/custom-ui';
 
 import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
+import { useTheme } from '../../../hooks';
+import { ThemePreferences } from '../../../utils/theme';
 import { UserRoles } from '../../../constants/Enums';
 
 import styles from './UserActionsStep.module.scss';
+
+const THEME_LABELS = {
+  [ThemePreferences.LIGHT]: 'common.lightTheme',
+  [ThemePreferences.DARK]: 'common.darkTheme',
+  [ThemePreferences.SYSTEM]: 'common.systemTheme',
+};
 
 const UserActionsStep = React.memo(({ onClose }) => {
   const isLogouting = useSelector(selectors.selectIsLogouting);
@@ -29,6 +38,15 @@ const UserActionsStep = React.memo(({ onClose }) => {
 
   const dispatch = useDispatch();
   const [t] = useTranslation();
+
+  const [, themePreference, setThemePreference] = useTheme();
+
+  const handleThemeClick = useCallback(
+    ({ currentTarget: { value } }) => {
+      setThemePreference(value);
+    },
+    [setThemePreference],
+  );
 
   const handleSettingsClick = useCallback(() => {
     dispatch(entryActions.openUserSettingsModal());
@@ -73,6 +91,23 @@ const UserActionsStep = React.memo(({ onClose }) => {
         })}
       </Popup.Header>
       <Popup.Content>
+        <div className={styles.themes}>
+          {Object.values(ThemePreferences).map((preference) => (
+            <button
+              key={preference}
+              type="button"
+              value={preference}
+              aria-pressed={preference === themePreference}
+              className={classNames(
+                styles.theme,
+                preference === themePreference && styles.themeActive,
+              )}
+              onClick={handleThemeClick}
+            >
+              {t(THEME_LABELS[preference])}
+            </button>
+          ))}
+        </div>
         <Menu secondary vertical className={styles.menu}>
           <Menu.Item className={styles.menuItem} onClick={handleSettingsClick}>
             <Icon name="user circle" className={styles.menuItemIcon} />

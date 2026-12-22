@@ -3,51 +3,44 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
 :global(#app) {
   .author {
-    color: #17394d;
-    font-weight: bold;
+    color: var(--text);
+    font-weight: 600;
   }
 
   .button {
-    background: transparent;
-    box-shadow: none;
-    float: right;
-    height: 20px;
-    line-height: 20px;
-    margin: 0;
-    min-height: auto;
-    padding: 0;
-    transition: background 0.3s ease;
-    width: 20px;
+    @include mixins.icon-button(24px);
 
-    &:hover {
-      background: #e9e9e9;
-    }
+    float: right;
   }
 
   .content {
+    color: var(--text-2);
     display: inline-block;
-    font-size: 13px;
-    line-height: 20px;
+    line-height: 19px;
     min-height: 36px;
     overflow: hidden;
-    padding: 0 4px 0 8px;
+    overflow-wrap: anywhere;
+    padding: 0 6px 0 10px;
     vertical-align: top;
-    width: calc(100% - 56px);
-    word-break: break-word;
+    width: calc(100% - 60px);
   }
 
   .date {
-    color: #6b808c;
+    color: var(--text-3);
     font-size: 12px;
   }
 
   .wrapper {
-    padding: 12px;
+    border-radius: 10px;
+    padding: 10px;
+    transition: background var(--fast);
 
     &:hover {
-      background: #f0f0f0;
+      background: var(--fill-1);
     }
   }
 }

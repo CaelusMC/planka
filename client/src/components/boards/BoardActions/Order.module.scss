@@ -1,0 +1,18 @@
+/*!
+ * Copyright (c) 2024 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+@use "../../../styles/mixins";
+
+:global(#app) {
+  .button {
+    @include mixins.bar-button;
+  }
+
+  .buttonActive,
+  .buttonActive:hover {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+}

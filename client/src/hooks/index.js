@@ -12,6 +12,10 @@ import useSteps from './use-steps';
 import useModal from './use-modal';
 import useClosableModal from './use-closable-modal';
 import usePopupInClosableContext from './use-popup-in-closable-context';
+import useTheme from './use-theme';
+import useSidebar from './use-sidebar';
+import useBoardOrder from './use-board-order';
+import useSortedCardIds from './use-sorted-card-ids';
 
 export {
   useNestedRef,
@@ -23,4 +27,8 @@ export {
   useModal,
   useClosableModal,
   usePopupInClosableContext,
+  useTheme,
+  useSidebar,
+  useBoardOrder,
+  useSortedCardIds,
 };

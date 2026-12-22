@@ -4,7 +4,6 @@
  */
 
 import React from 'react';
-import classNames from 'classnames';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Icon } from 'semantic-ui-react';
@@ -13,7 +12,9 @@ import selectors from '../../../selectors';
 import { BoardContexts } from '../../../constants/Enums';
 import { BoardContextIcons } from '../../../constants/Icons';
 import Filters from './Filters';
+import Order from './Order';
 import RightSide from './RightSide';
+import ViewSwitch from './ViewSwitch';
 import BoardMemberships from '../../board-memberships/BoardMemberships';
 
 import styles from './BoardActions.module.scss';
@@ -41,26 +42,18 @@ const BoardActions = React.memo(() => {
 
   return (
     <div className={styles.wrapper}>
-      <div className={styles.actions}>
-        {withContextTitle && (
-          <div className={styles.action}>
-            <div className={styles.contextTitle}>
-              <Icon name={BoardContextIcons[boardContext]} className={styles.contextTitleIcon} />
-              {t(`common.${boardContext}`)}
-            </div>
-          </div>
-        )}
-        {withMemberships && (
-          <div className={styles.action}>
-            <BoardMemberships />
-          </div>
-        )}
-        <div className={styles.action}>
-          <Filters />
+      <ViewSwitch />
+      {withContextTitle && (
+        <div className={styles.contextTitle}>
+          <Icon name={BoardContextIcons[boardContext]} className={styles.contextTitleIcon} />
+          {t(`common.${boardContext}`)}
         </div>
-        <div className={classNames(styles.action, styles.actionRightSide)}>
-          <RightSide />
-        </div>
+      )}
+      <Filters />
+      <Order />
+      <div className={styles.rightSide}>
+        {withMemberships && <BoardMemberships />}
+        <RightSide />
       </div>
     </div>
   );

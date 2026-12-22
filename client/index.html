@@ -4,12 +4,30 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)" />
   <meta name="description" content="PLANKA is the kanban-style project mastering tool for everyone" />
   <title>Caelus Studios Board</title>
   <link rel="icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" href="/logo192.png" />
   <link rel="manifest" href="/manifest.json" />
+  <script>
+    // Resolve the theme before first paint; keep in step with src/utils/theme.js
+    (function () {
+      var theme;
+      try {
+        theme = localStorage.getItem('theme');
+      } catch (error) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    html { background: #f5f5f7; }
+    html[data-theme="dark"] { background: #161617; }
+  </style>
 </head>
 
 <body id="app"></body>

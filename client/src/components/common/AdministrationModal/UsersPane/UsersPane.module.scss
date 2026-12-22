@@ -5,7 +5,7 @@
 
 :global(#app) {
   .actions {
-    border-top: 1px solid rgba(34, 36, 38, 0.15);
+    border-top: 1px solid var(--line);
     padding-top: 1rem;
     text-align: right;
 
@@ -27,51 +27,25 @@
 
   .tableWrapper {
     container-type: inline-size;
-    margin-right: -2.5rem;
-    max-height: calc(100vh - 338px);
-    overflow: auto;
-    padding-right: 2.5rem;
-
-    @media (width < 768px) {
-      margin-right: -2rem;
-      max-height: calc(100vh - 296px);
-      padding-right: 2rem;
-    }
-
-    @media (768px <= width < 926px) {
-      max-height: calc(100vh - 310px);
-    }
-
-    @supports (-moz-appearance: none) {
-      scrollbar-color: rgba(0, 0, 0, 0.32) transparent;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      border-radius: 3px;
-    }
+    overflow-x: auto;
   }
 
   .toggleDeactivatedButton {
     background: transparent;
     box-shadow: none;
-    color: #6b808c;
+    color: var(--text-2);
     float: left;
     font-weight: normal;
     margin-left: auto;
     margin-right: 0;
     padding: 6px 11px;
     text-align: left;
-    text-decoration: underline;
     transition: none;
     white-space: nowrap;
 
     &:hover {
-      background: rgba(9, 30, 66, 0.08);
-      color: #092d42;
+      background: var(--fill-2);
+      color: var(--text);
     }
   }
 

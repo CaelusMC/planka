@@ -5,10 +5,9 @@
 
 import isEmail from 'validator/lib/isEmail';
 import React, { useCallback, useEffect, useMemo } from 'react';
-import classNames from 'classnames';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation, Trans } from 'react-i18next';
-import { Form, Grid, Header, Message } from 'semantic-ui-react';
+import { Form, Message } from 'semantic-ui-react';
 import { useDidUpdate, usePrevious, useToggle } from '../../../lib/hooks';
 import { Input } from '../../../lib/custom-ui';
 
@@ -181,93 +180,82 @@ const Content = React.memo(() => {
   }, [focusPasswordFieldState]);
 
   return (
-    <div className={classNames(styles.wrapper, styles.fullHeight)}>
-      <Grid verticalAlign="middle" className={styles.grid}>
-        <Grid.Column computer={6} tablet={16} mobile={16} className={styles.gridItem}>
-          <div className={styles.login}>
-            <div className={styles.form}>
-              <div className={styles.logoWrapper}>
-                <img src={logo} alt="" className={styles.logo} />
-              </div>
-              <Header
-                as="h1"
-                textAlign="center"
-                content={bootstrap.instanceName || 'CAELUSMC'}
-                className={styles.formTitle}
+    <div className={styles.wrapper}>
+      <main className={styles.login}>
+        <div className={styles.form}>
+          <img src={logo} alt="" className={styles.logo} />
+          <h1 className={styles.title}>{bootstrap.instanceName || 'CAELUSMC'}</h1>
+          <p className={styles.subtitle}>
+            {t('common.logIn', {
+              context: 'title',
+            })}
+          </p>
+          {message && (
+            <Message
+              {...{
+                [message.type]: true,
+              }}
+              visible
+              content={t(message.content)}
+              onDismiss={handleMessageDismiss}
+            />
+          )}
+          <Form size="large" onSubmit={handleSubmit}>
+            <div className={styles.field}>
+              <label htmlFor="emailOrUsername" className={styles.fieldLabel}>
+                {t('common.emailOrUsername')}
+              </label>
+              <Input
+                fluid
+                ref={handleEmailOrUsernameFieldRef}
+                id="emailOrUsername"
+                name="emailOrUsername"
+                value={data.emailOrUsername}
+                maxLength={256}
+                readOnly={isSubmitting}
+                className={styles.input}
+                onChange={handleFieldChange}
               />
-              <Header
-                as="h2"
-                textAlign="center"
-                content={t('common.logIn', {
-                  context: 'title',
-                })}
-                className={styles.formSubtitle}
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="password" className={styles.fieldLabel}>
+                {t('common.password')}
+              </label>
+              <Input.Password
+                fluid
+                ref={handlePasswordFieldRef}
+                id="password"
+                name="password"
+                value={data.password}
+                maxLength={256}
+                readOnly={isSubmitting}
+                className={styles.input}
+                onChange={handleFieldChange}
               />
-              {message && (
-                <Message
-                  {...{
-                    [message.type]: true,
-                  }}
-                  visible
-                  content={t(message.content)}
-                  onDismiss={handleMessageDismiss}
-                />
-              )}
-              <Form size="large" onSubmit={handleSubmit}>
-                <div className={styles.inputWrapper}>
-                  <div className={styles.inputLabel}>{t('common.emailOrUsername')}</div>
-                  <Input
-                    fluid
-                    ref={handleEmailOrUsernameFieldRef}
-                    name="emailOrUsername"
-                    value={data.emailOrUsername}
-                    maxLength={256}
-                    readOnly={isSubmitting}
-                    className={styles.input}
-                    onChange={handleFieldChange}
-                  />
-                </div>
-                <div className={styles.inputWrapper}>
-                  <div className={styles.inputLabel}>{t('common.password')}</div>
-                  <Input.Password
-                    fluid
-                    ref={handlePasswordFieldRef}
-                    name="password"
-                    value={data.password}
-                    maxLength={256}
-                    readOnly={isSubmitting}
-                    className={styles.input}
-                    onChange={handleFieldChange}
-                  />
-                </div>
-                <Form.Button
-                  fluid
-                  primary
-                  icon="right arrow"
-                  labelPosition="right"
-                  content={t('action.logIn')}
-                  loading={isSubmitting}
-                  disabled={isSubmitting}
-                />
-              </Form>
             </div>
-            <div className={styles.poweredBy}>
-              <p className={styles.poweredByText}>
-                <Trans i18nKey="common.poweredByPlanka">
-                  {'CaelusMC © 2026'}
-                </Trans>
-              </p>
-            </div>
-          </div>
-        </Grid.Column>
-        <Grid.Column
-          computer={10}
-          only="computer"
-          className={classNames(styles.gridItem, styles.cover)}
-        >
-          <div className={styles.coverOverlay} />
-        </Grid.Column>
-      </Grid>
+            <Form.Button
+              fluid
+              primary
+              className={styles.submitButton}
+              content={t('action.logIn')}
+              loading={isSubmitting}
+              disabled={isSubmitting}
+            />
+          </Form>
+        </div>
+        <p className={styles.poweredBy}>
+          <span>CaelusMC © 2026</span>
+          <span>
+            <Trans i18nKey="common.poweredByPlanka">
+              {'Powered by '}
+              <a href="https://github.com/plankanban/planka" target="_blank" rel="noreferrer">
+                PLANKA
+              </a>
+            </Trans>
+          </span>
+        </p>
+      </main>
+      <div className={styles.cover} />
       {step === AccessTokenSteps.ACCEPT_TERMS && <TermsModal />}
       {step === AccessTokenSteps.VERIFY_TOTP && <TotpChallengeModal />}
     </div>

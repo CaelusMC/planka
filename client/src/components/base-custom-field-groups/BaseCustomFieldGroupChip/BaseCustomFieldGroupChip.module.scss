@@ -15,20 +15,20 @@
   }
 
   .wrapper {
-    background: #dce0e4;
-    border-radius: 3px;
-    color: #6a808b;
+    background: var(--fill-2);
+    border-radius: var(--radius-s);
+    color: var(--text-2);
     display: inline-block;
     overflow: hidden;
     text-overflow: ellipsis;
-    transition: background 0.3s ease;
+    transition: background var(--fast), color var(--fast), opacity var(--fast);
     vertical-align: top;
     white-space: nowrap;
   }
 
   .wrapperHoverable:hover {
-    background: #d2d8dc;
-    color: #17394d;
+    background: var(--fill-3);
+    color: var(--text);
   }
 
   /* Sizes */

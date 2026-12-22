@@ -1,51 +1,50 @@
 /*!
- * Copyright (c) 2026 PLANKA Software GmbH
+ * Copyright (c) 2024 PLANKA Software GmbH
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
 :global(#app) {
   .button {
-    margin-top: 24px;
-    padding: 0.78571429em 1.5em 0.78571429em;
+    margin: 20px 0 0;
   }
 
   .message {
-    align-content: space-between;
     align-items: center;
-    color: #fff;
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
     justify-content: center;
-  }
-
-  .messageIcon {
-    margin-top: -84px;
-  }
-
-  .messageTitle {
-    font-size: 32px;
-    margin: 24px 0 8px;
-  }
-
-  .messageContent {
-    font-size: 18px;
-    line-height: 1.4;
-    margin: 4px 0 0;
+    min-height: 60vh;
+    padding: 24px;
     text-align: center;
   }
 
+  .messageContent {
+    color: var(--text-2);
+    max-width: 44ch;
+  }
+
+  .messageIcon {
+    color: var(--text-3);
+    font-size: 32px;
+  }
+
+  .messageTitle {
+    font-size: 20px;
+    margin: 16px 0 6px;
+  }
+
   .wrapper {
-    height: 100%;
-    margin-top: calc(116px + var(--promo-banner-height, 0px));
+    animation: app-fade 220ms var(--ease);
+    box-sizing: border-box;
+    flex: 1 0 auto;
+    margin-left: var(--sidebar-offset);
+    padding-top: var(--header-height);
+    transition: margin-left var(--medium);
   }
 
   .wrapperBoard {
-    margin-top: calc(174px + var(--promo-banner-height, 0px));
-  }
-
-  .wrapperBoardWithFavorites {
-    margin-top: calc(264px + var(--promo-banner-height, 0px));
+    padding-top: calc(var(--header-height) + var(--toolbar-height));
   }
 
   .wrapperFlex {
@@ -53,26 +52,12 @@
   }
 
   .wrapperLoader {
+    min-height: 100vh;
     position: relative;
   }
 
-  .wrapperProject {
-    margin-top: calc(98px + var(--promo-banner-height, 0px));
-  }
-
-  .wrapperProjectWithFavorites {
-    margin-top: calc(188px + var(--promo-banner-height, 0px));
-  }
-
-  .wrapperTransitioning {
-    transition: margin-top 0.2s ease;
-  }
-
   .wrapperVertical {
-    overflow: hidden;
-  }
-
-  .wrapperWithFavorites {
-    margin-top: calc(206px + var(--promo-banner-height, 0px));
+    flex-direction: column;
+    min-width: 0;
   }
 }

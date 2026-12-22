@@ -5,7 +5,7 @@
 
 :global(#app) {
   .item {
-    border-radius: 3px;
+    border-radius: var(--radius-s);
     margin-bottom: 24px;
   }
 }

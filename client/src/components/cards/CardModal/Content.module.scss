@@ -1,0 +1,162 @@
+/*!
+ * Copyright (c) 2024 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+@use "../../../styles/mixins";
+
+/* Shared by both card types: they differ in what they contain, not in how it is laid out */
+
+:global(#app) {
+  .content {
+    grid-area: content;
+    min-width: 0;
+    padding: 0 28px 28px;
+
+    @media (width < 768px) {
+      padding: 0 20px 24px;
+    }
+  }
+
+  .contentModule {
+    margin-bottom: 28px;
+    position: relative;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &:hover .editButton,
+    .editButton:focus-visible {
+      opacity: 1;
+    }
+  }
+
+  .cover {
+    border-radius: 10px;
+    cursor: zoom-in;
+    display: block;
+    max-height: 420px;
+    max-width: 100%;
+  }
+
+  .coverWrapper {
+    margin-bottom: 20px;
+  }
+
+  .cursorPointer {
+    cursor: pointer;
+  }
+
+  .descriptionButton {
+    background: var(--fill-1);
+    border: none;
+    border-radius: 10px;
+    color: var(--text-2);
+    cursor: pointer;
+    display: block;
+    font-family: inherit;
+    line-height: 20px;
+    min-height: 64px;
+    padding: 11px 14px 33px;
+    text-align: left;
+    transition: background var(--fast), color var(--fast);
+    width: 100%;
+
+    &:hover {
+      background: var(--fill-2);
+      color: var(--text);
+    }
+  }
+
+  .descriptionText {
+    min-height: 36px;
+  }
+
+  .draftChip {
+    background: var(--warning-soft);
+    border-radius: 6px;
+    color: var(--warning);
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    margin-left: 8px;
+    padding: 2px 8px;
+  }
+
+  .draftChipStandalone {
+    margin: 0 0 10px;
+  }
+
+  .editButton {
+    @include mixins.icon-button;
+
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 1;
+  }
+
+  .header {
+    grid-area: header;
+    min-width: 0;
+    padding: 24px 28px 16px;
+
+    @media (width < 768px) {
+      padding: 20px 60px 4px 20px;
+    }
+  }
+
+  .inspector {
+    grid-area: inspector;
+  }
+
+  .moduleHeader {
+    @include mixins.section-title;
+
+    margin-bottom: 4px;
+  }
+
+  .thumbnails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+
+    &::after {
+      content: "";
+      flex-grow: 10;
+    }
+  }
+
+  .title {
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 28px;
+    overflow-wrap: anywhere;
+  }
+
+  .titleLarge {
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    line-height: 34px;
+  }
+
+  .wrapper {
+    display: grid;
+    grid-template-areas: "header inspector" "content inspector";
+    grid-template-columns: minmax(0, 1fr) 256px;
+    grid-template-rows: auto 1fr;
+    min-height: 480px;
+
+    @media (width < 768px) {
+      grid-template-areas: "header" "inspector" "content";
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+    }
+  }
+}

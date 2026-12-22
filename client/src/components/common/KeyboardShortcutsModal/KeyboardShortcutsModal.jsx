@@ -22,6 +22,10 @@ const isLocaleKey = (token) => token.includes('.');
 
 const GROUPS = [
   {
+    titleKey: 'common.shortcutsEverywhere',
+    items: [{ keys: ['common.keyCtrlOrCmd', 'K'], labelKey: 'common.searchEverywhere' }],
+  },
+  {
     titleKey: 'common.shortcutsClipboard',
     items: [
       {

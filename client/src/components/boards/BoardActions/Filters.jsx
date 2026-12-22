@@ -53,8 +53,8 @@ const FilterListChip = React.memo(({ id, onClick }) => {
   }
 
   return (
-    <button type="button" className={styles.filterButton} onClick={handleClick}>
-      <span className={styles.filterLabel}>{list.name || t(`common.${list.type}`)}</span>
+    <button type="button" className={styles.filterChip} onClick={handleClick}>
+      {list.name || t(`common.${list.type}`)}
     </button>
   );
 });
@@ -443,43 +443,58 @@ const Filters = React.memo(() => {
   const isSearchActive = search || isSearchFocused;
   const isListView = board.view === BoardViews.LIST;
 
+  const isLabelFilterActive = labelIds.length > 0 || excludedLabelIds.length > 0;
+
   return (
     <>
-      <span className={styles.filter}>
+      <div className={styles.filter}>
         <BoardMembershipsPopup
           currentUserIds={userIds}
           title="common.filterByMembers"
           onUserSelect={handleUserSelect}
           onUserDeselect={handleUserDeselect}
         >
-          <button type="button" className={styles.filterButton}>
-            <span className={styles.filterTitle}>{`${t('common.members')}:`}</span>
-            {userIds.length === 0 && <span className={styles.filterLabel}>{t('common.all')}</span>}
+          <button
+            type="button"
+            className={classNames(
+              styles.filterButton,
+              userIds.length > 0 && styles.filterButtonActive,
+            )}
+          >
+            <Icon fitted name="user" />
+            {t('common.members')}
           </button>
         </BoardMembershipsPopup>
-        <button
-          type="button"
-          className={classNames(styles.filterButton, styles.filterLabel)}
-          onClick={handleNoMemberClick}
-        >
-          {t('common.noMember')}
-        </button>
-        {userIds.length === 0 && withCurrentUserSelector && (
-          <Tooltip content={t('action.filterByCurrentUser')}>
-            <button type="button" className={styles.filterButton} onClick={handleCurrentUserSelect}>
-              <span className={styles.filterLabel}>
-                <Icon fitted name="target" className={styles.filterLabelIcon} />
-              </span>
-            </button>
-          </Tooltip>
-        )}
         {userIds.map((userId) => (
           <span key={userId} className={styles.filterItem}>
             <UserAvatar id={userId} size="tiny" onClick={handleUserClick} />
           </span>
         ))}
-      </span>
-      <span className={styles.filter}>
+        {userIds.length === 0 && withCurrentUserSelector && (
+          <Tooltip content={t('action.filterByCurrentUser')}>
+            <button
+              type="button"
+              aria-label={t('action.filterByCurrentUser')}
+              className={styles.filterButton}
+              onClick={handleCurrentUserSelect}
+            >
+              <Icon fitted name="target" />
+            </button>
+          </Tooltip>
+        )}
+        <button
+          type="button"
+          aria-pressed={!!board.filterNoMember}
+          className={classNames(
+            styles.filterButton,
+            board.filterNoMember && styles.filterButtonActive,
+          )}
+          onClick={handleNoMemberClick}
+        >
+          {t('common.noMember')}
+        </button>
+      </div>
+      <div className={styles.filter}>
         <LabelsPopup
           currentIds={[]}
           currentModes={labelModes}
@@ -487,11 +502,15 @@ const Filters = React.memo(() => {
           title="common.filterByLabels"
           onModeChange={handleLabelModeChange}
         >
-          <button type="button" className={styles.filterButton}>
-            <span className={styles.filterTitle}>{`${t('common.labels')}:`}</span>
-            {labelIds.length === 0 && excludedLabelIds.length === 0 && (
-              <span className={styles.filterLabel}>{t('common.all')}</span>
+          <button
+            type="button"
+            className={classNames(
+              styles.filterButton,
+              isLabelFilterActive && styles.filterButtonActive,
             )}
+          >
+            <Icon fitted name="bookmark outline" />
+            {t('common.labels')}
           </button>
         </LabelsPopup>
         {labelIds.map((labelId) => (
@@ -504,54 +523,50 @@ const Filters = React.memo(() => {
             <LabelChip id={labelId} size="small" isExcluded onClick={handleLabelClick} />
           </span>
         ))}
-      </span>
+      </div>
       {isListView && (
-        <span className={styles.filter}>
+        <div className={styles.filter}>
           <ListsFilterPopup
             currentIds={listIds}
             title="common.filterByLists"
             onSelect={handleListSelect}
             onDeselect={handleListDeselect}
           >
-            <button type="button" className={styles.filterButton}>
-              <span className={styles.filterTitle}>{`${t('common.lists')}:`}</span>
-              {listIds.length === 0 && (
-                <span className={styles.filterLabel}>{t('common.all')}</span>
+            <button
+              type="button"
+              className={classNames(
+                styles.filterButton,
+                listIds.length > 0 && styles.filterButtonActive,
               )}
+            >
+              <Icon fitted name="columns" />
+              {t('common.lists')}
             </button>
           </ListsFilterPopup>
           {listIds.map((listId) => (
             <FilterListChip key={listId} id={listId} onClick={handleListDeselect} />
           ))}
-        </span>
+        </div>
       )}
-      <span className={styles.filter}>
-        <Input
-          ref={handleSearchFieldRef}
-          value={search}
-          placeholder={t('common.searchCards')}
-          maxLength={128}
-          icon={
-            isSearchActive ? (
-              <Icon link name="cancel" onClick={handleCancelSearchClick} />
-            ) : (
-              'search'
-            )
-          }
-          className={classNames(styles.search, !isSearchActive && styles.searchInactive)}
-          onFocus={handleSearchFocus}
-          onKeyDown={handleSearchKeyDown}
-          onChange={handleSearchChange}
-          onBlur={handleSearchBlur}
-        />
-      </span>
-      <span className={styles.filter}>
+      <Input
+        ref={handleSearchFieldRef}
+        value={search}
+        placeholder={t('common.searchCards')}
+        maxLength={128}
+        icon={
+          isSearchActive ? <Icon link name="cancel" onClick={handleCancelSearchClick} /> : 'search'
+        }
+        className={classNames(styles.search, !isSearchActive && styles.searchInactive)}
+        onFocus={handleSearchFocus}
+        onKeyDown={handleSearchKeyDown}
+        onChange={handleSearchChange}
+        onBlur={handleSearchBlur}
+      />
+      <div className={styles.filter}>
         {hasFilter && (
           <Tooltip content={t('common.clearFilter')}>
             <button type="button" className={styles.filterButton} onClick={handleClearClick}>
-              <span className={styles.filterLabel}>
-                <Icon fitted name="close" className={styles.filterLabelIcon} />
-              </span>
+              <Icon fitted name="close" />
             </button>
           </Tooltip>
         )}
@@ -560,9 +575,7 @@ const Filters = React.memo(() => {
         {!hasFilter && !!lastFilter && (
           <Tooltip content={t('common.restoreFilter')}>
             <button type="button" className={styles.filterButton} onClick={handleRestoreClick}>
-              <span className={styles.filterLabel}>
-                <Icon fitted name="undo" className={styles.filterLabelIcon} />
-              </span>
+              <Icon fitted name="undo" />
             </button>
           </Tooltip>
         )}
@@ -578,9 +591,7 @@ const Filters = React.memo(() => {
               })}
               className={styles.filterButton}
             >
-              <span className={styles.filterLabel}>
-                <Icon fitted name="bookmark outline" className={styles.filterLabelIcon} />
-              </span>
+              <Icon fitted name="bookmark outline" />
             </button>
           </SaveFilterPopup>
         )}
@@ -597,12 +608,10 @@ const Filters = React.memo(() => {
             })}
             className={styles.filterButton}
           >
-            <span className={styles.filterLabel}>
-              <Icon fitted name="bookmark" className={styles.filterLabelIcon} />
-            </span>
+            <Icon fitted name="bookmark" />
           </button>
         </SavedFiltersPopup>
-      </span>
+      </div>
     </>
   );
 });

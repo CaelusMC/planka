@@ -10,20 +10,20 @@
   }
 
   .field {
-    background: #fff;
-    border: 1px solid rgba(9, 30, 66, 0.08);
-    border-radius: 3px;
-    color: #17394d;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    color: var(--text);
     display: block;
     line-height: 1.5;
-    font-size: 14px;
+    font-size: 13px;
     margin-bottom: 4px;
     padding: 8px 12px;
     resize: none;
 
     :global {
       .menu {
-        border: 1px solid rgba(9, 30, 66, 0.08);
+        border: 1px solid var(--line);
       }
 
       .search {
@@ -35,19 +35,18 @@
   .toggleLinkingButton {
     background: transparent;
     box-shadow: none;
-    color: #6b808c;
+    color: var(--text-2);
     font-weight: normal;
     margin-left: auto;
     margin-right: 0;
     overflow: hidden;
     text-align: left;
-    text-decoration: underline;
     text-overflow: ellipsis;
     transition: none;
 
     &:hover {
-      background: rgba(9, 30, 66, 0.08);
-      color: #092d42;
+      background: var(--fill-2);
+      color: var(--text);
     }
   }
 

@@ -40,8 +40,10 @@ const ProjectBackground = React.memo(() => {
     <div
       className={classNames(
         styles.wrapper,
-        backgroundType === ProjectBackgroundTypes.GRADIENT &&
-          globalStyles[`background${upperFirst(camelCase(backgroundGradient))}`],
+        backgroundType === ProjectBackgroundTypes.GRADIENT && [
+          styles.wrapperTinted,
+          globalStyles[`tone${upperFirst(camelCase(backgroundGradient))}`],
+        ],
       )}
       style={{
         background: backgroundImageUrl && `url("${backgroundImageUrl}") center / cover`,

@@ -1,0 +1,150 @@
+/*!
+ * Copyright (c) 2024 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+@use "../../../styles/mixins";
+
+:global(#app) {
+  .brand {
+    align-items: center;
+    color: var(--text);
+    display: flex;
+    flex: 0 0 auto;
+    gap: 10px;
+    height: var(--header-height);
+    padding: 0 18px;
+  }
+
+  .brandLogo {
+    height: 28px;
+    object-fit: contain;
+    width: 28px;
+  }
+
+  .brandName {
+    @include mixins.ellipsis;
+
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .content {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 4px 10px 16px;
+  }
+
+  .homeLink {
+    align-items: center;
+    border-radius: var(--radius-s);
+    color: var(--text);
+    display: flex;
+    gap: 9px;
+    height: 34px;
+    padding: 0 8px;
+    transition: background var(--fast);
+
+    &:hover {
+      background: var(--fill-1);
+    }
+  }
+
+  .homeLinkActive,
+  .homeLinkActive:hover {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+
+  .homeLinkIcon {
+    font-size: 16px;
+    margin: 0 1px;
+  }
+
+  .scrim {
+    background: var(--scrim);
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: fixed;
+    transition: opacity var(--medium);
+    z-index: 3;
+  }
+
+  .scrimVisible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .section {
+    margin-top: 16px;
+  }
+
+  .sectionAction {
+    @include mixins.bar-button;
+
+    height: 24px;
+    margin-left: auto;
+    min-width: 24px;
+    padding: 0;
+  }
+
+  .sectionHeader {
+    align-items: center;
+    color: var(--text-2);
+    display: flex;
+    font-size: 12px;
+    font-weight: 500;
+    height: 28px;
+    padding: 0 4px 0 9px;
+    width: 100%;
+  }
+
+  .sectionHeaderToggle {
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-s);
+    cursor: pointer;
+    font-family: inherit;
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  .sectionToggleIcon {
+    font-size: 14px;
+    margin: 0 4px 0 auto;
+    transition: rotate var(--fast);
+  }
+
+  .sectionToggleIconCollapsed {
+    rotate: -90deg;
+  }
+
+  .wrapper {
+    background: var(--sidebar);
+    border-right: 1px solid var(--line);
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    left: 0;
+    position: fixed;
+    top: 0;
+    transition: translate var(--medium), visibility 240ms;
+    width: var(--sidebar-width);
+    z-index: 2;
+  }
+
+  .wrapperClosed {
+    translate: -100% 0;
+    visibility: hidden;
+  }
+
+  .wrapperOverlay {
+    width: min(300px, 86vw);
+    z-index: 4;
+  }
+}

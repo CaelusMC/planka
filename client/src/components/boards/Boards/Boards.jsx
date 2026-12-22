@@ -3,12 +3,11 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { DragDropContext, Droppable } from 'react-beautiful-dnd';
 import { useTranslation } from 'react-i18next';
-import { Button } from 'semantic-ui-react';
-import { Tooltip } from '../../../lib/custom-ui';
+import { Icon } from 'semantic-ui-react';
 import { closePopup, usePopup } from '../../../lib/popup';
 
 import selectors from '../../../selectors';
@@ -36,8 +35,6 @@ const Boards = React.memo(() => {
   const dispatch = useDispatch();
   const [t] = useTranslation();
 
-  const tabsWrapperRef = useRef(null);
-
   const handleDragStart = useCallback(() => {
     document.body.classList.add(globalStyles.dragging);
     closePopup();
@@ -56,39 +53,31 @@ const Boards = React.memo(() => {
     [dispatch],
   );
 
-  const handleWheel = useCallback(({ deltaY }) => {
-    tabsWrapperRef.current.scrollBy({
-      left: deltaY,
-    });
-  }, []);
-
   const AddBoardPopup = usePopup(AddBoardStep);
 
   return (
-    <div className={styles.wrapper} onWheel={handleWheel}>
-      <div ref={tabsWrapperRef} className={styles.tabsWrapper}>
-        <DragDropContext onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
-          <Droppable droppableId="boards" type={DroppableTypes.BOARD} direction="horizontal">
-            {({ innerRef, droppableProps, placeholder }) => (
-              // eslint-disable-next-line react/jsx-props-no-spreading
-              <div {...droppableProps} ref={innerRef} className={styles.tabs}>
-                {boardIds.map((boardId, index) => (
-                  <Item key={boardId} id={boardId} index={index} />
-                ))}
-                {placeholder}
-                {canAdd && (
-                  <AddBoardPopup>
-                    <Tooltip content={t('action.createBoard')}>
-                      <Button icon="plus" className={styles.addButton} />
-                    </Tooltip>
-                  </AddBoardPopup>
-                )}
-              </div>
-            )}
-          </Droppable>
-        </DragDropContext>
-      </div>
-    </div>
+    <>
+      <DragDropContext onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
+        <Droppable droppableId="boards" type={DroppableTypes.BOARD}>
+          {({ innerRef, droppableProps, placeholder }) => (
+            // eslint-disable-next-line react/jsx-props-no-spreading
+            <div {...droppableProps} ref={innerRef}>
+              {boardIds &&
+                boardIds.map((boardId, index) => <Item key={boardId} id={boardId} index={index} />)}
+              {placeholder}
+            </div>
+          )}
+        </Droppable>
+      </DragDropContext>
+      {canAdd && (
+        <AddBoardPopup>
+          <button type="button" className={styles.addButton}>
+            <Icon fitted name="plus" className={styles.addButtonIcon} />
+            {t('action.createBoard')}
+          </button>
+        </AddBoardPopup>
+      )}
+    </>
   );
 });
 

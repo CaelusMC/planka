@@ -3,40 +3,35 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
 :global(#app) {
   .actionsButton {
-    background: none;
-    box-shadow: none;
-    border-radius: 3px;
-    box-sizing: content-box;
-    color: #798d99;
-    display: inline-block;
-    margin: 0;
-    min-height: auto;
+    @include mixins.bar-button;
+
+    background: var(--surface);
+    height: 26px;
+    min-height: 26px;
+    min-width: 26px;
     opacity: 0;
-    outline: none;
-    padding: 4px;
+    padding: 0;
     position: absolute;
-    right: 2px;
-    top: 2px;
-    transition: background 85ms ease;
-    width: 20px;
-    z-index: 1000;
+    right: 5px;
+    top: 5px;
+    z-index: 1;
 
     &:hover {
-      background: #ebeef0;
-      color: #516b7a;
+      background: color-mix(in srgb, var(--surface) 88%, var(--text));
+    }
+
+    &:focus-visible {
+      opacity: 1;
     }
   }
 
   .content {
     cursor: pointer;
-
-    &:after {
-      clear: both;
-      content: "";
-      display: table;
-    }
+    display: block;
   }
 
   .contentCut {
@@ -44,20 +39,19 @@
   }
 
   .contentDisabled {
-    filter: saturate(0.5);
-    opacity: 0.64;
+    opacity: 0.6;
   }
 
   .wrapper {
-    background: #fff;
-    border-radius: 3px;
-    box-shadow: 0 1px 0 #ccc;
+    background: var(--surface);
+    border-radius: 10px;
+    box-shadow: var(--shadow-card);
     overflow: hidden;
     position: relative;
+    transition: background var(--fast);
 
     &:hover {
-      background: #f5f6f7;
-      border-bottom-color: rgba(9, 30, 66, 0.25);
+      background: color-mix(in srgb, var(--surface) 97%, var(--text));
 
       .actionsButton {
         opacity: 1;
@@ -65,28 +59,7 @@
     }
   }
 
-  .wrapperRecent:not(:hover) {
-    overflow: hidden;
-
-    &:after {
-      animation: slide 4s infinite 2s;
-      background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.64) 50%, rgba(128, 186, 232, 0) 99%, rgba(125, 185, 232, 0) 100%);
-      content: '';
-      height: 100%;
-      position: absolute;
-      top: 0;
-      transform: translateX(100%);
-      width: 100%;
-
-      @keyframes slide {
-        0% {
-          transform: translateX(-100%);
-        }
-
-        50% {
-          transform: translateX(100%);
-        }
-      }
-    }
+  .wrapperRecent {
+    box-shadow: inset 0 0 0 1.5px var(--accent-ring);
   }
 }

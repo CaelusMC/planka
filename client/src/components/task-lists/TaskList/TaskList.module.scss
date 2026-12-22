@@ -5,9 +5,10 @@
 
 :global(#app) {
   .count {
-    color: #8c8c8c;
-    font-size: 14px;
-    line-height: 14px;
+    color: var(--text-2);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
   }
 
   .progress {
@@ -15,46 +16,43 @@
   }
 
   .progressRow {
+    align-items: center;
     display: flex;
     gap: 12px;
-    justify-content: space-between;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
   }
 
   .progressWrapper {
-    padding: 3px 0;
-    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .taskButton {
+    align-items: center;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-s);
+    color: var(--text-2);
+    cursor: pointer;
+    display: flex;
+    font-family: inherit;
+    gap: 10px;
+    height: 34px;
+    margin: 0 -8px;
+    padding: 0 8px;
+    transition: background var(--fast), color var(--fast);
+    width: calc(100% + 16px);
+
+    &:hover {
+      background: var(--fill-1);
+      color: var(--text);
+    }
+  }
+
+  .taskButtonIcon {
+    margin: 0;
   }
 
   .tasks {
     min-height: 1px;
-  }
-
-  .taskButton {
-    background: transparent;
-    border: none;
-    border-radius: 3px;
-    color: #6b808c;
-    cursor: pointer;
-    display: block;
-    margin-top: 6px;
-    min-height: 54px;
-    outline: none;
-    padding: 8px 12px;
-    position: relative;
-    text-align: left;
-    text-decoration: none;
-    width: 100%;
-
-    &:hover {
-      background: rgba(9, 30, 66, 0.04);
-      color: #092d42;
-    }
-  }
-
-  .taskButtonText {
-    font-size: 14px;
-    position: absolute;
-    top: 12px;
   }
 }

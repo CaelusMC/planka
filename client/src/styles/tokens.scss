@@ -1,0 +1,124 @@
+/*!
+ * Copyright (c) 2024 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+// Single source of truth for color, shape, depth, motion and shell metrics.
+// Components read these variables only; nothing else in the app should name a raw color.
+
+:root {
+  color-scheme: light;
+
+  --font-sans: "Montserrat Variable", "Montserrat", system-ui, sans-serif;
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --icon-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Surfaces, from the canvas up */
+  --bg: #f5f5f7;
+  --sidebar: #efeff2;
+  --surface: #ffffff;
+  --surface-pop: #ffffff;
+  --column: #ebebef;
+
+  /* Translucent fills sit on any surface */
+  --fill-1: rgba(60, 60, 67, 0.05);
+  --fill-2: rgba(60, 60, 67, 0.09);
+  --fill-3: rgba(60, 60, 67, 0.16);
+  --line: rgba(60, 60, 67, 0.12);
+
+  --text: #1d1d1f;
+  --text-2: #626268;
+  --text-3: #8a8a90;
+
+  /* Brand */
+  --accent: #6b37ff;
+  --accent-hover: #5c28ee;
+  --accent-active: #4e1fd3;
+  --accent-text: #5c28ee;
+  --accent-soft: rgba(107, 55, 255, 0.1);
+  --accent-ring: rgba(107, 55, 255, 0.32);
+
+  /* Status */
+  --danger: #d1293d;
+  --danger-soft: rgba(209, 41, 61, 0.1);
+  --success: #1c7f4a;
+  --success-soft: rgba(28, 127, 74, 0.11);
+  --warning: #a85a00;
+  --warning-soft: rgba(196, 112, 0, 0.13);
+
+  /* Tinting of user-chosen colors (labels, lists, projects) */
+  --tint-fill: 15%;
+  --tint-text: 62%;
+
+  --scrim: rgba(20, 20, 24, 0.36);
+
+  /* Depth is reserved for layers that really float */
+  --shadow-card: 0 1px 2px rgba(20, 20, 30, 0.05);
+  --shadow-pop: 0 0 0 1px rgba(60, 60, 67, 0.08), 0 10px 30px rgba(20, 20, 30, 0.12);
+
+  --radius-xs: 6px;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 140ms var(--ease);
+  --medium: 240ms var(--ease-out);
+
+  --header-height: 52px;
+  --toolbar-height: 48px;
+  --sidebar-width: 248px;
+  --column-width: 284px;
+  --column-top: 16px;
+  --gutter: 20px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #161617;
+  --sidebar: #1c1c1e;
+  --surface: #29292c;
+  --surface-pop: #2a2a2d;
+  --column: #1f1f21;
+
+  --fill-1: rgba(235, 235, 245, 0.05);
+  --fill-2: rgba(235, 235, 245, 0.09);
+  --fill-3: rgba(235, 235, 245, 0.17);
+  --line: rgba(235, 235, 245, 0.11);
+
+  --text: #f5f5f7;
+  --text-2: #a9a9b0;
+  --text-3: #808087;
+
+  --accent: #6b37ff;
+  --accent-hover: #7c4dff;
+  --accent-active: #5c28ee;
+  --accent-text: #ab93ff;
+  --accent-soft: rgba(134, 96, 255, 0.2);
+  --accent-ring: rgba(134, 96, 255, 0.45);
+
+  --danger: #e5485a;
+  --danger-soft: rgba(229, 72, 90, 0.17);
+  --success: #3fae74;
+  --success-soft: rgba(63, 174, 116, 0.17);
+  --warning: #e39a3b;
+  --warning-soft: rgba(227, 154, 59, 0.17);
+
+  --tint-fill: 26%;
+  --tint-text: 48%;
+
+  --scrim: rgba(0, 0, 0, 0.56);
+
+  --shadow-card: none;
+  --shadow-pop: 0 0 0 1px rgba(235, 235, 245, 0.09), 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+@media only screen and (width < 768px) {
+  :root {
+    --gutter: 12px;
+  }
+}

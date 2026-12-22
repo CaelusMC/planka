@@ -297,7 +297,7 @@ const LabelsStep = React.memo(
                   className={classNames(
                     styles.chip,
                     currentIds.includes(item.id) ? styles.chipActive : styles.chipInactive,
-                    globalStyles[`background${upperFirst(camelCase(item.color))}`],
+                    globalStyles[`tone${upperFirst(camelCase(item.color))}`],
                   )}
                   onClick={() => handleChipToggle(item)}
                 >

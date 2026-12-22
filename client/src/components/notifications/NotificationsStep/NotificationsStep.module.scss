@@ -7,16 +7,15 @@
   .deleteAllButton {
     background: transparent;
     box-shadow: none;
-    color: #6b808c;
+    color: var(--text-2);
     font-weight: normal;
     margin-top: 8px;
     padding: 6px 11px;
-    text-decoration: underline;
     transition: none;
 
     &:hover {
-      background: rgba(9, 30, 66, 0.08);
-      color: #092d42;
+      background: var(--fill-2);
+      color: var(--text);
     }
   }
 
@@ -25,22 +24,7 @@
     max-height: 60vh;
     overflow-x: hidden;
     overflow-y: auto;
-
-    @supports (-moz-appearance: none) {
-      scrollbar-color: rgba(0, 0, 0, 0.32) transparent;
-      scrollbar-width: thin;
-    }
-
-    &::-webkit-scrollbar {
-      width: 5px;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      border-radius: 3px;
-    }
+    scrollbar-color: var(--fill-3) transparent;
+    scrollbar-width: thin;
   }
 }

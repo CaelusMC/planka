@@ -3,30 +3,27 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
 :global(#app) {
   .addButton {
-    background: rgba(0, 0, 0, 0.24);
+    @include mixins.icon-button(36px);
+
+    background: var(--fill-2);
     border-radius: 50%;
-    box-shadow: none;
-    color: #fff;
-    line-height: 36px;
-    margin: 0;
-    padding: 0;
-    transition: all 0.1s ease 0s;
-    vertical-align: top;
-    width: 36px;
 
     &:hover {
-      background: rgba(0, 0, 0, 0.32);
+      background: var(--fill-3);
     }
   }
 
   .user {
     line-height: 1;
-    margin: 0 -4px 0 0;
   }
 
   .wrapper {
     display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 }

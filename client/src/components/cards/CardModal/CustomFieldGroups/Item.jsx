@@ -5,7 +5,6 @@
 
 import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
-import classNames from 'classnames';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Button, Icon } from 'semantic-ui-react';
@@ -47,25 +46,24 @@ const Item = React.memo(({ id, dragHandleProps }) => {
 
   return (
     <div className={styles.wrapper}>
-      <div className={styles.moduleWrapper}>
-        <Icon name="sticky note outline" className={styles.moduleIcon} />
-        {/* eslint-disable-next-line react/jsx-props-no-spreading */}
-        <div {...dragHandleProps}>
-          <div className={classNames(styles.moduleHeader, canEdit && styles.moduleHeaderEditable)}>
-            {customFieldGroup.isPersisted && canEdit && (
+      {/* eslint-disable-next-line react/jsx-props-no-spreading */}
+      <div {...dragHandleProps}>
+        <div className={styles.moduleHeader}>
+          {customFieldGroup.isPersisted && canEdit && (
+            <div className={styles.actions}>
               <CustomFieldGroupPopup id={customFieldGroup.id}>
                 <Tooltip content={t('action.editGroup')}>
-                  <Button className={styles.editButton}>
+                  <Button className={styles.button}>
                     <Icon fitted name="pencil" size="small" />
                   </Button>
                 </Tooltip>
               </CustomFieldGroupPopup>
-            )}
-            <span className={styles.moduleHeaderTitle}>{customFieldGroup.name}</span>
-          </div>
+            </div>
+          )}
+          <span className={styles.moduleHeaderTitle}>{customFieldGroup.name}</span>
         </div>
-        <CustomFieldGroup id={id} />
       </div>
+      <CustomFieldGroup id={id} />
     </div>
   );
 });

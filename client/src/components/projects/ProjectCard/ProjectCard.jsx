@@ -3,186 +3,142 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
-import upperFirst from 'lodash/upperFirst';
-import camelCase from 'lodash/camelCase';
 import React, { useCallback, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router';
-import { Button, Icon } from 'semantic-ui-react';
+import { useTranslation } from 'react-i18next';
+import { Icon } from 'semantic-ui-react';
 
 import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import Paths from '../../../constants/Paths';
-import { ProjectBackgroundTypes } from '../../../constants/Enums';
+import ProjectTile from '../ProjectTile';
 import UserAvatar from '../../users/UserAvatar';
+import BoardLink from './BoardLink';
 
 import styles from './ProjectCard.module.scss';
-import globalStyles from '../../../styles.module.scss';
 
-const Sizes = {
-  SMALL: 'small',
-  LARGE: 'large',
-};
+const MAX_BOARDS = 4;
+const MAX_MANAGERS = 4;
 
-const ProjectCard = React.memo(
-  ({ id, size, isActive, withDescription, withTypeIndicator, withFavoriteButton, className }) => {
-    const selectProjectById = useMemo(() => selectors.makeSelectProjectById(), []);
+const ProjectCard = React.memo(({ id, withTypeIndicator }) => {
+  const selectProjectById = useMemo(() => selectors.makeSelectProjectById(), []);
+  const selectBoardIdsByProjectId = useMemo(() => selectors.makeSelectBoardIdsByProjectId(), []);
+  const selectProjectManagerById = useMemo(() => selectors.makeSelectProjectManagerById(), []);
 
-    const selectFirstBoardIdByProjectId = useMemo(
-      () => selectors.makeSelectFirstBoardIdByProjectId(),
-      [],
+  const selectManagerUserIdsByProjectId = useMemo(
+    () => selectors.makeSelectManagerUserIdsByProjectId(),
+    [],
+  );
+
+  const selectNotificationsTotalByProjectId = useMemo(
+    () => selectors.makeSelectNotificationsTotalByProjectId(),
+    [],
+  );
+
+  const project = useSelector((state) => selectProjectById(state, id));
+  const boardIds = useSelector((state) => selectBoardIdsByProjectId(state, id));
+  const managerUserIds = useSelector((state) => selectManagerUserIdsByProjectId(state, id));
+  const notificationsTotal = useSelector((state) => selectNotificationsTotalByProjectId(state, id));
+
+  const ownerProjectManager = useSelector(
+    (state) =>
+      project.ownerProjectManagerId &&
+      selectProjectManagerById(state, project.ownerProjectManagerId),
+  );
+
+  const dispatch = useDispatch();
+  const [t] = useTranslation();
+
+  const handleToggleFavoriteClick = useCallback(() => {
+    dispatch(
+      entryActions.updateProject(project.id, {
+        isFavorite: !project.isFavorite,
+      }),
     );
+  }, [project, dispatch]);
 
-    const selectNotificationsTotalByProjectId = useMemo(
-      () => selectors.makeSelectNotificationsTotalByProjectId(),
-      [],
-    );
+  const favoriteLabel = t(
+    project.isFavorite ? 'action.removeFromFavorites' : 'action.addToFavorites',
+  );
 
-    const selectProjectManagerById = useMemo(() => selectors.makeSelectProjectManagerById(), []);
-    const selectBackgroundImageById = useMemo(() => selectors.makeSelectBackgroundImageById(), []);
-
-    const project = useSelector((state) => selectProjectById(state, id));
-    const firstBoardId = useSelector((state) => selectFirstBoardIdByProjectId(state, id));
-
-    const notificationsTotal = useSelector((state) =>
-      selectNotificationsTotalByProjectId(state, id),
-    );
-
-    const ownerProjectManager = useSelector(
-      (state) =>
-        project.ownerProjectManagerId &&
-        selectProjectManagerById(state, project.ownerProjectManagerId),
-    );
-
-    const backgroundImageUrl = useSelector((state) => {
-      if (!project.backgroundType || project.backgroundType !== ProjectBackgroundTypes.IMAGE) {
-        return null;
-      }
-
-      const backgroundImage = selectBackgroundImageById(state, project.backgroundImageId);
-
-      if (!backgroundImage) {
-        return null;
-      }
-
-      return backgroundImage.thumbnailUrls.outside360;
-    });
-
-    const dispatch = useDispatch();
-
-    const handleToggleFavoriteClick = useCallback(() => {
-      dispatch(
-        entryActions.updateProject(project.id, {
-          isFavorite: !project.isFavorite,
-        }),
-      );
-    }, [project, dispatch]);
-
-    const withSidebar = withTypeIndicator || (withFavoriteButton && !project.isHidden);
-
-    return (
-      <div
-        className={classNames(
-          className,
-          styles.wrapper,
-          styles[`wrapper${upperFirst(size)}`],
-          project.isHidden && styles.wrapperHidden,
-        )}
-      >
-        <Link
-          to={
-            firstBoardId
-              ? Paths.BOARDS.replace(':id', firstBoardId)
-              : Paths.PROJECTS.replace(':id', id)
-          }
-          className={styles.content}
-        >
-          <div
-            className={classNames(
-              styles.cover,
-              project.backgroundType === ProjectBackgroundTypes.GRADIENT &&
-                globalStyles[`background${upperFirst(camelCase(project.backgroundGradient))}`],
-            )}
-            style={{
-              background: backgroundImageUrl && `url("${backgroundImageUrl}") center / cover`,
-            }}
-          />
-          {notificationsTotal > 0 && (
-            <span className={styles.notifications}>{notificationsTotal}</span>
-          )}
-          <div
-            className={classNames(styles.information, withSidebar && styles.informationWithSidebar)}
+  return (
+    <article className={classNames(styles.wrapper, project.isHidden && styles.wrapperHidden)}>
+      <div className={styles.header}>
+        <ProjectTile id={id} size="large" />
+        <h3 className={styles.title}>
+          {/* Stretched over the card in CSS, with the other controls above it */}
+          <Link
+            to={
+              boardIds.length > 0
+                ? Paths.BOARDS.replace(':id', boardIds[0])
+                : Paths.PROJECTS.replace(':id', id)
+            }
+            className={styles.link}
           >
-            <div
-              className={classNames(
-                styles.title,
-                isActive !== undefined && styles.titleActivatable,
-                isActive && styles.titleActive,
-              )}
-            >
-              {project.name}
-            </div>
-            {withDescription && project.description && (
-              <div className={styles.description}>{project.description}</div>
-            )}
-          </div>
-          {withTypeIndicator && (
-            <div
-              className={classNames(
-                styles.typeIndicator,
-                ownerProjectManager && styles.typeIndicatorWithUser,
-              )}
-            >
-              {ownerProjectManager ? (
-                <UserAvatar id={ownerProjectManager.userId} size="small" />
-              ) : (
-                <Icon
-                  fitted
-                  name="group"
-                  className={classNames(styles.icon, styles.typeIndicatorIcon)}
-                />
-              )}
-            </div>
-          )}
-        </Link>
-        {withFavoriteButton && !project.isHidden && (
-          <Button
+            {project.name}
+          </Link>
+        </h3>
+        {notificationsTotal > 0 && (
+          <span className={styles.notifications}>{notificationsTotal}</span>
+        )}
+        {!project.isHidden && (
+          <button
+            type="button"
+            title={favoriteLabel}
+            aria-label={favoriteLabel}
+            aria-pressed={project.isFavorite}
             className={classNames(
               styles.favoriteButton,
-              !project.isFavorite && styles.favoriteButtonAppearable,
+              project.isFavorite && styles.favoriteButtonActive,
             )}
             onClick={handleToggleFavoriteClick}
           >
-            <Icon
-              fitted
-              name={project.isFavorite ? 'star' : 'star outline'}
-              className={classNames(styles.icon, styles.favoriteButtonIcon)}
-            />
-          </Button>
+            <Icon fitted name={project.isFavorite ? 'star' : 'star outline'} />
+          </button>
         )}
       </div>
-    );
-  },
-);
+      {project.description && <p className={styles.description}>{project.description}</p>}
+      {boardIds.length > 0 && (
+        <div className={styles.boards}>
+          {boardIds.slice(0, MAX_BOARDS).map((boardId) => (
+            <BoardLink key={boardId} id={boardId} />
+          ))}
+          {boardIds.length > MAX_BOARDS && (
+            <span className={styles.moreBoards}>+{boardIds.length - MAX_BOARDS}</span>
+          )}
+        </div>
+      )}
+      <div className={styles.footer}>
+        {withTypeIndicator && !ownerProjectManager && (
+          <Icon fitted name="group" title={t('common.shared')} className={styles.typeIcon} />
+        )}
+        <span className={styles.managers}>
+          {managerUserIds.slice(0, MAX_MANAGERS).map((userId) => (
+            <UserAvatar key={userId} id={userId} size="tiny" className={styles.manager} />
+          ))}
+          {managerUserIds.length > MAX_MANAGERS && (
+            <span className={styles.moreManagers}>+{managerUserIds.length - MAX_MANAGERS}</span>
+          )}
+        </span>
+        <span title={t('common.boards')} className={styles.boardsTotal}>
+          <Icon fitted name="columns" />
+          {boardIds.length}
+        </span>
+      </div>
+    </article>
+  );
+});
 
 ProjectCard.propTypes = {
   id: PropTypes.string.isRequired,
-  size: PropTypes.oneOf(Object.values(Sizes)),
-  isActive: PropTypes.bool,
-  withDescription: PropTypes.bool,
   withTypeIndicator: PropTypes.bool,
-  withFavoriteButton: PropTypes.bool,
-  className: PropTypes.string.isRequired,
 };
 
 ProjectCard.defaultProps = {
-  size: Sizes.LARGE,
-  isActive: undefined,
-  withDescription: false,
   withTypeIndicator: false,
-  withFavoriteButton: false,
 };
 
 export default ProjectCard;

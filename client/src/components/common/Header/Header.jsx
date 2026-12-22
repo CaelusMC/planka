@@ -3,19 +3,21 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import classNames from 'classnames';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
-import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Icon, Menu } from 'semantic-ui-react';
+import { Icon } from 'semantic-ui-react';
 import { Tooltip } from '../../../lib/custom-ui';
-import { usePopup } from '../../../lib/popup';
+import { closePopup, usePopup } from '../../../lib/popup';
 
 import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
-import Paths from '../../../constants/Paths';
+import { useSidebar, useTheme } from '../../../hooks';
+import { ThemePreferences } from '../../../utils/theme';
 import { BoardMembershipRoles, BoardViews, UserRoles } from '../../../constants/Enums';
+import GlobalSearch from '../GlobalSearch';
+import ProjectTile from '../../projects/ProjectTile';
 import UserAvatar from '../../users/UserAvatar';
 import UserActionsStep from '../../users/UserActionsStep';
 import NotificationsStep from '../../notifications/NotificationsStep';
@@ -26,18 +28,15 @@ const POPUP_PROPS = {
   position: 'bottom right',
 };
 
+const SEARCH_SHORTCUT = /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K';
+
 const Header = React.memo(() => {
   const user = useSelector(selectors.selectCurrentUser);
   const project = useSelector(selectors.selectCurrentProject);
   const board = useSelector(selectors.selectCurrentBoard);
   const notificationIds = useSelector(selectors.selectNotificationIdsForCurrentUser);
-  const isFavoritesEnabled = useSelector(selectors.selectIsFavoritesEnabled);
   const isEditModeEnabled = useSelector(selectors.selectIsEditModeEnabled);
-
-  const withFavoritesToggler = useSelector(
-    // TODO: use selector instead?
-    (state) => selectors.selectFavoriteProjectIdsForCurrentUser(state).length > 0,
-  );
+  const isModalOpened = useSelector((state) => !!selectors.selectCurrentModal(state));
 
   const { withEditModeToggler, canEditProject } = useSelector((state) => {
     if (!project) {
@@ -73,12 +72,12 @@ const Header = React.memo(() => {
     };
   }, shallowEqual);
 
+  const { isOpen: isSidebarOpen, toggle: toggleSidebar } = useSidebar();
+  const [theme, , setThemePreference] = useTheme();
+
   const dispatch = useDispatch();
   const [t] = useTranslation();
-
-  const handleToggleFavoritesClick = useCallback(() => {
-    dispatch(entryActions.toggleFavorites(!isFavoritesEnabled));
-  }, [isFavoritesEnabled, dispatch]);
+  const [isSearchOpened, setIsSearchOpened] = useState(false);
 
   const handleToggleEditModeClick = useCallback(() => {
     dispatch(entryActions.toggleEditMode(!isEditModeEnabled));
@@ -92,92 +91,153 @@ const Header = React.memo(() => {
     dispatch(entryActions.openProjectSettingsModal());
   }, [canEditProject, dispatch]);
 
+  const handleToggleThemeClick = useCallback(() => {
+    setThemePreference(
+      theme === ThemePreferences.DARK ? ThemePreferences.LIGHT : ThemePreferences.DARK,
+    );
+  }, [theme, setThemePreference]);
+
+  const handleSearchOpen = useCallback(() => {
+    closePopup();
+    setIsSearchOpened(true);
+  }, []);
+
+  const handleSearchClose = useCallback(() => {
+    setIsSearchOpened(false);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) {
+        return;
+      }
+
+      // Another dialog keeps the keyboard; the Markdown editor in it uses this shortcut for links.
+      if (event.key.toLowerCase() === 'k' && !isModalOpened && !event.defaultPrevented) {
+        event.preventDefault();
+        handleSearchOpen();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isModalOpened, handleSearchOpen]);
+
   const NotificationsPopup = usePopup(NotificationsStep, POPUP_PROPS);
   const UserActionsPopup = usePopup(UserActionsStep, POPUP_PROPS);
 
+  const sidebarLabel = t(isSidebarOpen ? 'action.hideSidebar' : 'action.showSidebar');
+  const editModeLabel = t(isEditModeEnabled ? 'action.disableEditMode' : 'action.enableEditMode');
+
+  const themeLabel = t(
+    theme === ThemePreferences.DARK ? 'action.switchToLightTheme' : 'action.switchToDarkTheme',
+  );
+
   return (
-    <div className={styles.wrapper}>
-      {!project && (
-        <Link to={Paths.ROOT} className={classNames(styles.logo, styles.title)}>
-          PLANKA
-        </Link>
-      )}
-      <Menu inverted size="large" className={styles.menu}>
-        {project && (
-          <Menu.Menu position="left">
-            <Tooltip content={t('action.returnToProjects')}>
-              <Menu.Item
-                as={Link}
-                to={Paths.ROOT}
-                className={classNames(styles.item, styles.itemHoverable)}
-              >
-                <Icon fitted name="arrow left" />
-              </Menu.Item>
-            </Tooltip>
-            <Menu.Item className={classNames(styles.item, styles.title)}>
+    <header className={styles.wrapper}>
+      <Tooltip content={sidebarLabel}>
+        <button
+          type="button"
+          aria-label={sidebarLabel}
+          className={styles.button}
+          onClick={toggleSidebar}
+        >
+          <Icon fitted name="sidebar" />
+        </button>
+      </Tooltip>
+      <div className={styles.location}>
+        {project ? (
+          <>
+            <ProjectTile id={project.id} className={styles.projectTile} />
+            <span
+              title={project.name}
+              className={classNames(styles.projectName, board && styles.projectNameParent)}
+            >
               {project.name}
-              {canEditProject && (
-                <Tooltip content={t('common.openProjectSettings')}>
-                  <Button className={styles.editButton} onClick={handleProjectSettingsClick}>
-                    <Icon fitted name="pencil" size="small" />
-                  </Button>
-                </Tooltip>
-              )}
-            </Menu.Item>
-          </Menu.Menu>
+            </span>
+            {board && (
+              <>
+                <span aria-hidden className={styles.separator}>
+                  /
+                </span>
+                <h1 title={board.name} className={styles.boardName}>
+                  {board.name}
+                </h1>
+              </>
+            )}
+            {canEditProject && (
+              <Tooltip content={t('common.openProjectSettings')}>
+                <button
+                  type="button"
+                  aria-label={t('common.openProjectSettings')}
+                  className={styles.button}
+                  onClick={handleProjectSettingsClick}
+                >
+                  <Icon fitted name="setting" />
+                </button>
+              </Tooltip>
+            )}
+          </>
+        ) : (
+          <span className={styles.projectName}>{t('common.home')}</span>
         )}
-        <Menu.Menu position="right">
-          {withFavoritesToggler && (
-            <Tooltip
-              content={t(isFavoritesEnabled ? 'action.hideProjectList' : 'action.showProjectList')}
+      </div>
+      <button
+        type="button"
+        aria-label={t('common.searchEverywhere')}
+        className={styles.searchButton}
+        onClick={handleSearchOpen}
+      >
+        <Icon fitted name="search" />
+        <span className={styles.searchButtonText}>{t('common.searchEverywhere')}</span>
+        <kbd className={styles.searchButtonShortcut}>{SEARCH_SHORTCUT}</kbd>
+      </button>
+      <div className={styles.actions}>
+        {withEditModeToggler && (
+          <Tooltip content={editModeLabel}>
+            <button
+              type="button"
+              aria-label={editModeLabel}
+              aria-pressed={isEditModeEnabled}
+              className={classNames(styles.button, isEditModeEnabled && styles.buttonActive)}
+              onClick={handleToggleEditModeClick}
             >
-              <Menu.Item
-                className={classNames(styles.item, styles.itemHoverable)}
-                onClick={handleToggleFavoritesClick}
-              >
-                <Icon
-                  fitted
-                  name={isFavoritesEnabled ? 'star' : 'star outline'}
-                  className={classNames(isFavoritesEnabled && styles.itemIconEnabled)}
-                />
-              </Menu.Item>
-            </Tooltip>
-          )}
-          {withEditModeToggler && (
-            <Tooltip
-              content={t(isEditModeEnabled ? 'action.disableEditMode' : 'action.enableEditMode')}
+              <Icon fitted name={isEditModeEnabled ? 'unlock' : 'lock'} />
+            </button>
+          </Tooltip>
+        )}
+        <Tooltip content={themeLabel}>
+          <button
+            type="button"
+            aria-label={themeLabel}
+            className={classNames(styles.button, styles.themeButton)}
+            onClick={handleToggleThemeClick}
+          >
+            <Icon fitted name={theme === ThemePreferences.DARK ? 'sun outline' : 'moon outline'} />
+          </button>
+        </Tooltip>
+        <NotificationsPopup>
+          <Tooltip content={t('common.openNotifications')}>
+            <button
+              type="button"
+              aria-label={t('common.openNotifications')}
+              className={styles.button}
             >
-              <Menu.Item
-                className={classNames(styles.item, styles.itemHoverable)}
-                onClick={handleToggleEditModeClick}
-              >
-                <Icon
-                  fitted
-                  name={isEditModeEnabled ? 'unlock' : 'lock'}
-                  className={classNames(isEditModeEnabled && styles.itemIconEnabled)}
-                />
-              </Menu.Item>
-            </Tooltip>
-          )}
-          <NotificationsPopup>
-            <Tooltip content={t('common.openNotifications')}>
-              <Menu.Item className={classNames(styles.item, styles.itemHoverable)}>
-                <Icon fitted name="bell" />
-                {notificationIds.length > 0 && (
-                  <span className={styles.notification}>{notificationIds.length}</span>
-                )}
-              </Menu.Item>
-            </Tooltip>
-          </NotificationsPopup>
-          <UserActionsPopup>
-            <Menu.Item className={classNames(styles.item, styles.itemHoverable)}>
-              <span className={styles.userName}>{user.name}</span>
-              <UserAvatar id={user.id} size="small" />
-            </Menu.Item>
-          </UserActionsPopup>
-        </Menu.Menu>
-      </Menu>
-    </div>
+              <Icon fitted name="bell" />
+              {notificationIds.length > 0 && (
+                <span className={styles.notifications}>{notificationIds.length}</span>
+              )}
+            </button>
+          </Tooltip>
+        </NotificationsPopup>
+        <UserActionsPopup>
+          <button type="button" aria-label={user.name} className={styles.userButton}>
+            <UserAvatar id={user.id} size="small" />
+          </button>
+        </UserActionsPopup>
+      </div>
+      {isSearchOpened && <GlobalSearch onClose={handleSearchClose} />}
+    </header>
   );
 });
 

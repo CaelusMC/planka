@@ -119,7 +119,7 @@ const DueDateChip = React.memo(
         className={classNames(
           styles.wrapper,
           styles[`wrapper${upperFirst(size)}`],
-          !withStatusIcon && statusRef.current && styles[`wrapper${upperFirst(statusRef.current)}`],
+          statusRef.current && styles[`wrapper${upperFirst(statusRef.current)}`],
           onClick && styles.wrapperHoverable,
         )}
       >

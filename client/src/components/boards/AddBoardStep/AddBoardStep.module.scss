@@ -24,19 +24,18 @@
   .importButton {
     background: transparent;
     box-shadow: none;
-    color: #6b808c;
+    color: var(--text-2);
     font-weight: normal;
     margin-left: auto;
     margin-right: 0;
     overflow: hidden;
     text-align: left;
-    text-decoration: underline;
     text-overflow: ellipsis;
     transition: none;
 
     &:hover {
-      background: rgba(9, 30, 66, 0.08);
-      color: #092d42;
+      background: var(--fill-2);
+      color: var(--text);
     }
   }
 
@@ -45,9 +44,9 @@
   }
 
   .text {
-    color: #444444;
+    color: var(--text-2);
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 500;
     padding-bottom: 6px;
   }
 }

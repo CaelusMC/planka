@@ -7,17 +7,16 @@
   .button {
     background: transparent;
     box-shadow: none;
-    color: #6b808c;
+    color: var(--text-2);
     font-weight: normal;
     margin-top: 8px;
     padding: 6px 11px;
     text-align: left;
-    text-decoration: underline;
     transition: none;
 
     &:hover {
-      background: rgba(9, 30, 66, 0.08);
-      color: #092d42;
+      background: var(--fill-2);
+      color: var(--text);
     }
   }
 
@@ -27,13 +26,13 @@
   }
 
   .divider {
-    background: #eee;
+    background: var(--fill-2);
     border: 0;
     height: 1px;
   }
 
   .information {
-    color: #888888;
+    color: var(--text-2);
     margin-bottom: 8px;
   }
 
@@ -43,9 +42,9 @@
   }
 
   .name {
-    color: #212121;
-    font-size: 16px;
-    font-weight: bold;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
     line-height: 1.2;
     padding: 9px 28px 0 2px;
   }
@@ -63,8 +62,8 @@
   }
 
   .username {
-    color: #888888;
-    font-size: 14px;
+    color: var(--text-2);
+    font-size: 13px;
     line-height: 1.2;
     padding: 2px 0 2px 2px;
     word-wrap: break-word;

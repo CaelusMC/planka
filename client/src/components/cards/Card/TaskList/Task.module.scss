@@ -5,7 +5,7 @@
 
 :global(#app) {
   .icon {
-    color: rgba(9, 30, 66, 0.24);
+    color: var(--text-3);
   }
 
   .name {
@@ -15,22 +15,27 @@
   }
 
   .nameCompleted {
-    color: #aaa;
+    color: var(--text-3);
     text-decoration: line-through;
   }
 
   .wrapper {
-    display: block;
+    color: var(--text-2);
     font-size: 12px;
-    line-height: 14px;
-    overflow-wrap: break-word;
-    padding-bottom: 6px;
-    padding-left: 14px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    padding-left: 12px;
+    position: relative;
 
-    &:before {
-      content: "–";
+    &::before {
+      background: var(--fill-3);
+      border-radius: 50%;
+      content: "";
+      height: 5px;
+      left: 0;
       position: absolute;
-      left: 10px;
+      top: 0.4em;
+      width: 5px;
     }
   }
 }

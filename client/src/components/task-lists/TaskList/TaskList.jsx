@@ -8,7 +8,7 @@ import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Droppable } from 'react-beautiful-dnd';
-import { Progress } from 'semantic-ui-react';
+import { Icon, Progress } from 'semantic-ui-react';
 import { useDidUpdate } from '../../../lib/hooks';
 
 import selectors from '../../../selectors';
@@ -113,9 +113,8 @@ const TaskList = React.memo(({ id, isCompletedVisible }) => {
             className={styles.taskButton}
             onClick={handleAddClick}
           >
-            <span className={styles.taskButtonText}>
-              {tasks.length > 0 ? t('action.addAnotherTask') : t('action.addTask')}
-            </span>
+            <Icon fitted name="plus" className={styles.taskButtonIcon} />
+            {tasks.length > 0 ? t('action.addAnotherTask') : t('action.addTask')}
           </button>
         </AddTask>
       )}

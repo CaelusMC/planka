@@ -174,9 +174,9 @@ const Item = React.memo(({ id }) => {
   }
 
   return (
-    <Comment>
+    <Comment className={styles.wrapper}>
       <span className={styles.user}>
-        <UserAvatar id={activity.userId} />
+        <UserAvatar id={activity.userId} size="small" />
       </span>
       <div className={styles.content}>
         <div>{contentNode}</div>

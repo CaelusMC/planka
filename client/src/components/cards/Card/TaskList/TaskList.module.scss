@@ -3,36 +3,36 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../../styles/mixins";
+
 :global(#app) {
   .count {
-    color: #888;
-    font-size: 12px;
-    line-height: 12px;
-
-    &:after {
-      content: "";
-      opacity: 0.4;
-    }
+    align-items: center;
+    color: var(--text-2);
+    display: inline-flex;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    gap: 2px;
+    line-height: 16px;
   }
 
-  .countOpenable {
-    &:after {
-      margin-left: 2px;
-    }
+  .countClosed::after,
+  .countOpened::after {
+    @include mixins.mark(
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"),
+      12px
+    );
 
-    &:hover {
-      opacity: 0.75;
-    }
+    transition: rotate var(--fast);
   }
 
-  .countOpened:after {
-    background: url("data:image/gif;base64,R0lGODlhCwALAJEAAAAAAP///xUVFf///yH5BAEAAAMALAAAAAALAAsAAAIPnI+py+0/hJzz0IruwjsVADs=") no-repeat center right;
-    padding: 6px 6px 0px;
+  .countOpened::after {
+    rotate: 180deg;
   }
 
-  .countClosed:after {
-    background: url("data:image/gif;base64,R0lGODlhCwALAJEAAAAAAP///xUVFf///yH5BAEAAAMALAAAAAALAAsAAAIRnC2nKLnT4or00Puy3rx7VQAAOw==") no-repeat center right;
-    padding: 0 6px 6px;
+  .countOpenable:hover {
+    color: var(--text);
   }
 
   .progress {
@@ -40,22 +40,22 @@
   }
 
   .progressRow {
+    align-items: center;
     display: flex;
-    gap: 8px;
-    justify-content: space-between;
-    margin: 0 -8px;
-    padding: 0px 8px 8px;
+    gap: 10px;
   }
 
   .progressWrapper {
-    padding: 3px 0;
-    width: 100%;
+    flex: 1 1 auto;
   }
 
   .tasks {
-    color: #333;
+    animation: app-fade 180ms var(--ease);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
     list-style: none;
-    margin: -2px 0 0;
-    padding-left: 0;
+    margin: 0;
+    padding: 0;
   }
 }

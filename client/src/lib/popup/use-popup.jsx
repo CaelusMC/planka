@@ -19,6 +19,10 @@ export default (Step, { position, onOpen, onClose } = {}) => {
 
       const [stepParams, setStepParams] = useState(null);
 
+      // The element that was clicked. Left to itself, Semantic looks for the first DOM node under
+      // the trigger, which is the tooltip while a trigger wrapped in one is hovered.
+      const [anchor, setAnchor] = useState(null);
+
       const wrapperRef = useRef(null);
       const resizeObserverRef = useRef(null);
 
@@ -49,6 +53,8 @@ export default (Step, { position, onOpen, onClose } = {}) => {
       const handleTriggerClick = useCallback(
         (event) => {
           event.stopPropagation();
+          setAnchor(event.currentTarget);
+
           const { onClick } = children;
 
           if (onClick) {
@@ -99,6 +105,7 @@ export default (Step, { position, onOpen, onClose } = {}) => {
           wide
           ref={wrapperRef}
           trigger={tigger}
+          context={anchor || undefined}
           on="click"
           open={!!stepParams}
           position={position || 'bottom left'}

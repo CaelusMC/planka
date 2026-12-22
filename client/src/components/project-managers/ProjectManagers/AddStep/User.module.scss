@@ -3,11 +3,13 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../../styles/mixins";
+
 :global(#app) {
   .menuItem {
     background: transparent;
     border: none;
-    border-radius: 0.28571429rem;
+    border-radius: var(--radius-s);
     display: block;
     margin: 0;
     outline: 0;
@@ -20,7 +22,7 @@
       cursor: pointer;
 
       &:hover {
-        background: rgba(0, 0, 0, 0.05);
+        background: var(--fill-1);
       }
     }
   }
@@ -32,18 +34,8 @@
     width: calc(100% - 40px);
   }
 
-  .menuItemTextActive:before {
-    bottom: 2px;
-    color: #798d99;
-    content: "Г";
-    font-size: 18px;
-    font-weight: normal;
-    line-height: 36px;
-    position: absolute;
-    right: 2px;
-    text-align: center;
-    transform: rotate(-135deg);
-    width: 36px;
+  .menuItemTextActive::before {
+    @include mixins.picker-mark;
   }
 
   .user {

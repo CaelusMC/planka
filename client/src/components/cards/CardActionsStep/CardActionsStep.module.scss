@@ -10,7 +10,7 @@
   }
 
   .actionBarItem {
-    color: rgba(0, 0, 0, 0.87);
+    color: var(--text);
     cursor: pointer;
     display: flex;
     flex: 1;
@@ -21,12 +21,12 @@
     user-select: none;
 
     &:not(:last-child) {
-      border-right: 1px solid #eee;
+      border-right: 1px solid var(--line);
     }
 
     &:hover {
-      background: rgba(0, 0, 0, 0.05);
-      color: rgba(0, 0, 0, 0.95);
+      background: var(--fill-1);
+      color: var(--text);
     }
   }
 
@@ -40,23 +40,26 @@
   }
 
   .divider {
-    background: #eee;
+    background: var(--fill-2);
     border: 0;
     height: 1px;
   }
 
   .menu {
-    margin: 0 -12px -5px;
-    width: calc(100% + 24px);
+    margin: 0 -4px -4px;
+    width: calc(100% + 8px);
   }
 
   .menuItem {
+    align-items: center;
+    display: flex;
+    gap: 10px;
     margin: 0;
-    padding-left: 14px;
+    padding: 8px 10px;
   }
 
   .menuItemIcon {
-    float: left;
-    margin: 0 0.5em 0 0;
+    color: var(--text-2);
+    margin: 0;
   }
 }

@@ -3,9 +3,10 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
+import { Icon } from 'semantic-ui-react';
 
 import selectors from '../../../selectors';
 import { UserRoles } from '../../../constants/Enums';
@@ -16,7 +17,6 @@ const TRIAL_URL = 'https://planka.app/trial?ref=app-banner';
 const PRO_URL = 'https://planka.app/pro?ref=app-banner';
 const DISMISS_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
 const CYCLE_INTERVAL_MS = 8000;
-const CSS_VAR = '--promo-banner-height';
 
 // The first three are the only ones every locale translates, so they lead.
 const FEATURES = [
@@ -61,7 +61,6 @@ const PromoBanner = React.memo(() => {
   const [visible, setVisible] = useState(true);
   const [featureOffset] = useState(() => Math.floor(Math.random() * FEATURES.length));
 
-  const wrapperRef = useRef(null);
   const [t, i18n] = useTranslation();
   const { resolvedLanguage } = i18n;
 
@@ -85,18 +84,6 @@ const PromoBanner = React.memo(() => {
   // everyone else gets the overview, which leads on to the trial in its own time.
   // The landing path is what tells the two groups apart in the referral figures.
   const href = isAdmin ? TRIAL_URL : PRO_URL;
-
-  useEffect(() => {
-    if (dismissed) {
-      document.documentElement.style.removeProperty(CSS_VAR);
-      return undefined;
-    }
-
-    const height = wrapperRef.current ? wrapperRef.current.offsetHeight : 0;
-    document.documentElement.style.setProperty(CSS_VAR, `${height}px`);
-
-    return () => document.documentElement.style.removeProperty(CSS_VAR);
-  }, [dismissed]);
 
   useEffect(() => {
     if (dismissed) return undefined;
@@ -124,7 +111,7 @@ const PromoBanner = React.memo(() => {
   if (dismissed) return null;
 
   return (
-    <div ref={wrapperRef} className={styles.wrapper}>
+    <div className={styles.wrapper}>
       <a
         href={href}
         target="_blank"
@@ -132,7 +119,6 @@ const PromoBanner = React.memo(() => {
         className={`${styles.textLink} ${visible ? styles.textVisible : styles.textHidden}`}
       >
         {t(`common.${texts[textIndex]}`)}
-        <span className={styles.externalIcon}>↗</span>
       </a>
       <button
         type="button"
@@ -140,7 +126,7 @@ const PromoBanner = React.memo(() => {
         className={styles.closeButton}
         onClick={handleDismiss}
       >
-        ×
+        <Icon fitted name="close" />
       </button>
     </div>
   );

@@ -12,7 +12,7 @@ import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Draggable, Droppable } from 'react-beautiful-dnd';
 import { Button, Icon } from 'semantic-ui-react';
-import { useDidUpdate, useToggle, useTransitioning } from '../../../lib/hooks';
+import { useDidUpdate, useToggle } from '../../../lib/hooks';
 import { Tooltip } from '../../../lib/custom-ui';
 import { usePopup } from '../../../lib/popup';
 
@@ -23,12 +23,12 @@ import DroppableTypes from '../../../constants/DroppableTypes';
 import { recallListScroll, rememberListScroll } from '../../../utils/list-scroll-memory';
 import { BoardMembershipRoles, ListTypes } from '../../../constants/Enums';
 import { ListTypeIcons } from '../../../constants/Icons';
+import { useSortedCardIds } from '../../../hooks';
 import EditName from './EditName';
 import ActionsStep from './ActionsStep';
 import DraggableCard from '../../cards/DraggableCard';
 import AddCard from '../../cards/AddCard';
 import ArchiveCardsStep from '../../cards/ArchiveCardsStep';
-import PlusMathIcon from '../../../assets/images/plus-math-icon.svg?react';
 
 import styles from './List.module.scss';
 import globalStyles from '../../../styles.module.scss';
@@ -60,7 +60,6 @@ const List = React.memo(({ id, index }) => {
   const selectCardCountByListId = useMemo(() => selectors.makeSelectCardCountByListId(), []);
 
   const clipboard = useSelector(selectors.selectClipboard);
-  const isFavoritesActive = useSelector(selectors.selectIsFavoritesActiveForCurrentUser);
 
   // What the remembered positions belong to. They are kept for one project at a
   // time, so walking into another one starts clean rather than replaying where
@@ -68,9 +67,10 @@ const List = React.memo(({ id, index }) => {
   const projectId = useSelector((state) => selectors.selectPath(state).projectId);
 
   const list = useSelector((state) => selectListById(state, id));
-  const cardIds = useSelector((state) => selectFilteredCardIdsByListId(state, id));
+  const filteredCardIds = useSelector((state) => selectFilteredCardIdsByListId(state, id));
+  const cardIds = useSortedCardIds(filteredCardIds);
 
-  // Shown on the add-card button when the board asks for it. Counted over every
+  // Shown beside the name when the board asks for it. Counted over every
   // card the list holds, not the ones the filter leaves standing: a filter
   // hides cards, it does not remove them, and a number that fell as the filter
   // narrowed would say the list had emptied.
@@ -105,7 +105,6 @@ const List = React.memo(({ id, index }) => {
   const [scrollBottomState, scrollBottom] = useToggle();
   const [handleListMouseEnter, handleListMouseLeave] = useContext(BoardShortcutsContext);
 
-  const wrapperRef = useRef(null);
   const cardsWrapperRef = useRef(null);
 
   const handleCardCreate = useCallback(
@@ -160,12 +159,6 @@ const List = React.memo(({ id, index }) => {
   const handleEditNameClose = useCallback(() => {
     setIsEditNameOpened(false);
   }, []);
-
-  const handleWrapperTransitionEnd = useTransitioning(
-    wrapperRef,
-    styles.outerWrapperTransitioning,
-    [isFavoritesActive],
-  );
 
   // Put the list back where it was left, and keep noting where that is. The
   // restore runs before paint and only once per mount, so it never fights the
@@ -313,7 +306,7 @@ const List = React.memo(({ id, index }) => {
   }, [scrollBottomState]);
 
   const cardCountNode = showCardCounter && cardCount !== null && (
-    <span className={styles.addCardButtonCount}>{cardCount}</span>
+    <span className={styles.headerCount}>{cardCount}</span>
   );
 
   const ActionsPopup = usePopup(ActionsStep);
@@ -366,13 +359,10 @@ const List = React.memo(({ id, index }) => {
           onMouseLeave={handleListMouseLeave}
         >
           <div
-            ref={wrapperRef}
             className={classNames(
               styles.outerWrapper,
-              isFavoritesActive && styles.outerWrapperWithFavorites,
               list.color && globalStyles[`background${upperFirst(camelCase(list.color))}Soft`],
             )}
-            onTransitionEnd={handleWrapperTransitionEnd}
           >
             {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events,
                                          jsx-a11y/no-static-element-interactions */}
@@ -386,8 +376,7 @@ const List = React.memo(({ id, index }) => {
               ) : (
                 <div className={styles.headerName}>
                   {list.color && (
-                    <Icon
-                      name="circle"
+                    <span
                       className={classNames(
                         styles.headerNameColor,
                         globalStyles[`color${upperFirst(camelCase(list.color))}`],
@@ -395,23 +384,18 @@ const List = React.memo(({ id, index }) => {
                     />
                   )}
                   {list.name}
+                  {cardCountNode}
                 </div>
               )}
               {list.type !== ListTypes.ACTIVE && (
-                <Icon
-                  name={ListTypeIcons[list.type]}
-                  className={classNames(
-                    styles.headerIcon,
-                    list.isPersisted && (canEdit || canArchiveCards) && styles.headerIconHidable,
-                  )}
-                />
+                <Icon name={ListTypeIcons[list.type]} className={styles.headerIcon} />
               )}
               {list.isPersisted &&
                 (canEdit ? (
                   <ActionsPopup listId={id} onNameEdit={handleNameEdit} onCardAdd={handleCardAdd}>
                     <Tooltip content={t('common.openListActions')}>
                       <Button className={styles.headerButton}>
-                        <Icon fitted name="pencil" size="small" />
+                        <Icon fitted name="ellipsis horizontal" />
                       </Button>
                     </Tooltip>
                   </ActionsPopup>
@@ -420,7 +404,7 @@ const List = React.memo(({ id, index }) => {
                     <ArchiveCardsPopup listId={id}>
                       <Tooltip content={t('action.archiveCards')}>
                         <Button className={styles.headerButton}>
-                          <Icon fitted name="archive" size="small" />
+                          <Icon fitted name="archive" />
                         </Button>
                       </Tooltip>
                     </ArchiveCardsPopup>
@@ -435,18 +419,11 @@ const List = React.memo(({ id, index }) => {
                 <button
                   type="button"
                   disabled={!list.isPersisted}
-                  className={classNames(
-                    styles.addCardButton,
-                    list.color &&
-                      globalStyles[`background${upperFirst(camelCase(list.color))}Soft`],
-                  )}
+                  className={styles.addCardButton}
                   onClick={handleAddCardClick}
                 >
-                  {cardCountNode}
-                  <PlusMathIcon className={styles.addCardButtonIcon} />
-                  <span className={styles.addCardButtonText}>
-                    {cardIds.length > 0 ? t('action.addAnotherCard') : t('action.addCard')}
-                  </span>
+                  <Icon fitted name="plus" />
+                  {t('action.addCard')}
                 </button>
                 {clipboard && canPasteCard && (
                   <Tooltip content={t('action.paste')}>
@@ -456,7 +433,7 @@ const List = React.memo(({ id, index }) => {
                       className={classNames(styles.addCardButton, styles.paste)}
                       onClick={handlePasteCardClick}
                     >
-                      <Icon name="paste" />
+                      <Icon fitted name="paste" />
                     </button>
                   </Tooltip>
                 )}

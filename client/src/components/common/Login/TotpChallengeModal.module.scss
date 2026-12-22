@@ -5,14 +5,13 @@
 
 :global(#app) {
   .intro {
-    color: #444444;
+    color: var(--text);
     margin-bottom: 16px;
   }
 
   .codeInput {
-    font-family: 'JetBrains Mono', 'Menlo', 'Courier New', monospace;
-    font-size: 18px;
-    letter-spacing: 2px;
+    font-family: var(--font-mono);
+    font-size: 16px;
     text-align: center;
   }
 }

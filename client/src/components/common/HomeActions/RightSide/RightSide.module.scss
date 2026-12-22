@@ -3,50 +3,35 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../../styles/mixins";
+
 :global(#app) {
-  .action:not(:last-child) {
-    margin-right: 10px;
-  }
-
   .button {
-    background: rgba(0, 0, 0, 0.24);
-    border: none;
-    border-radius: 3px;
-    color: rgba(255, 255, 255, 0.72);
-    cursor: pointer;
-    display: inline-block;
-    font-size: 13px;
-    line-height: 20px;
-    outline: none;
-    padding: 8px 15px;
-    width: 43px;
-
-    &:hover {
-      background: rgba(0, 0, 0, 0.32);
-    }
+    @include mixins.bar-button;
   }
 
-  .buttonGroup {
-    .button {
-      border-radius: 0;
+  .buttonActive,
+  .buttonActive:hover {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
 
-      &:enabled {
-        background: rgba(0, 0, 0, 0.08);
+  .segment {
+    @include mixins.segment;
+  }
 
-        &:hover {
-          background: rgba(0, 0, 0, 0.12);
-        }
-      }
+  .segmentActive {
+    @include mixins.segment-active;
+  }
 
-      &:first-child {
-        border-top-left-radius: 3px;
-        border-bottom-left-radius: 3px;
-      }
+  .segmented {
+    @include mixins.segmented;
+  }
 
-      &:last-child {
-        border-top-right-radius: 3px;
-        border-bottom-right-radius: 3px;
-      }
-    }
+  .wrapper {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 }

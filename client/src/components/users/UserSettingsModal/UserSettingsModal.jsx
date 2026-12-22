@@ -6,10 +6,10 @@
 import React, { useCallback } from 'react';
 import { useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Tab } from 'semantic-ui-react';
 
 import entryActions from '../../../entry-actions';
 import { useClosableModal } from '../../../hooks';
+import SettingsLayout from '../../common/SettingsLayout';
 import AccountPane from './AccountPane';
 import PreferencesPane from './PreferencesPane';
 import NotificationsPane from './NotificationsPane';
@@ -53,16 +53,8 @@ const UserSettingsModal = React.memo(() => {
   ];
 
   return (
-    <ClosableModal open closeIcon size="small" centered={false} onClose={handleClose}>
-      <ClosableModal.Content>
-        <Tab
-          menu={{
-            secondary: true,
-            pointing: true,
-          }}
-          panes={panes}
-        />
-      </ClosableModal.Content>
+    <ClosableModal open closeIcon centered={false} onClose={handleClose}>
+      <SettingsLayout title={t('common.settings', { context: 'title' })} panes={panes} />
     </ClosableModal>
   );
 });

@@ -122,25 +122,20 @@ const ProjectContent = React.memo(({ cardId }) => {
     notificationsTotal > 0 ||
     listName;
 
-  const isCompact =
-    (labelIds.length === 0 || customFieldValueIds.length === 0) &&
-    taskListIds.length === 0 &&
-    !hasInformation;
-
   const usersNode =
     userIds.length > 0 || withCreator ? (
-      <span className={classNames(styles.attachments, styles.attachmentsRight)}>
+      <span className={styles.users}>
         {withCreator && (
           <>
-            <span className={classNames(styles.attachment, styles.attachmentRight)}>
-              <UserAvatar withCreatorIndicator id={card.creatorUserId} size="small" />
+            <span className={styles.user}>
+              <UserAvatar withCreatorIndicator id={card.creatorUserId} size="tiny" />
             </span>
             {userIds.length > 0 && <span className={styles.creatorDivider} />}
           </>
         )}
         {userIds.map((userId) => (
-          <span key={userId} className={classNames(styles.attachment, styles.attachmentRight)}>
-            <UserAvatar id={userId} size="small" />
+          <span key={userId} className={styles.user}>
+            <UserAvatar id={userId} size="tiny" />
           </span>
         ))}
       </span>
@@ -148,108 +143,106 @@ const ProjectContent = React.memo(({ cardId }) => {
 
   return (
     <div className={styles.wrapper}>
-      <div className={classNames(styles.name, card.isClosed && styles.nameClosed)}>{card.name}</div>
       {coverUrl && (
         <div className={styles.coverWrapper}>
           <img src={coverUrl} alt="" className={styles.cover} />
         </div>
       )}
+      <div className={classNames(styles.name, card.isClosed && styles.nameClosed)}>{card.name}</div>
       {labelIds.length > 0 && (
-        <span className={classNames(styles.labels, !isCompact && styles.labelsFull)}>
+        <span className={styles.labels}>
           {labelIds.map((labelId) => (
-            <span key={labelId} className={classNames(styles.attachment, styles.attachmentLeft)}>
+            <span key={labelId} className={styles.attachment}>
               <LabelChip id={labelId} size="tiny" />
             </span>
           ))}
         </span>
       )}
       {customFieldValueIds.length > 0 && (
-        <span className={classNames(styles.labels, !isCompact && styles.labelsFull)}>
+        <span className={styles.labels}>
           {customFieldValueIds.map((customFieldValueId) => (
-            <span
-              key={customFieldValueId}
-              className={classNames(styles.attachment, styles.attachmentLeft)}
-            >
+            <span key={customFieldValueId} className={styles.attachment}>
               <CustomFieldValueChip id={customFieldValueId} size="tiny" />
             </span>
           ))}
         </span>
       )}
-      {isCompact && usersNode}
       {taskListIds.map((taskListId) => (
         <TaskList key={taskListId} id={taskListId} />
       ))}
-      {hasInformation && (
-        <span className={styles.attachments}>
-          {notificationsTotal > 0 && (
-            <span
-              className={classNames(styles.attachment, styles.attachmentLeft, styles.notification)}
-            >
-              {notificationsTotal}
+      {(hasInformation || usersNode) && (
+        <div className={styles.footer}>
+          {hasInformation && (
+            <span className={styles.information}>
+              {notificationsTotal > 0 && (
+                <span className={classNames(styles.attachment, styles.notification)}>
+                  {notificationsTotal}
+                </span>
+              )}
+              {card.dueDate && (
+                <span className={styles.attachment}>
+                  <DueDateChip
+                    value={card.dueDate}
+                    size="tiny"
+                    isCompleted={card.isDueCompleted}
+                    withStatus={!card.isClosed}
+                  />
+                </span>
+              )}
+              {card.stopwatch && (
+                <span className={styles.attachment}>
+                  <StopwatchChip
+                    value={card.stopwatch}
+                    as="span"
+                    size="tiny"
+                    onClick={canEditStopwatch ? handleToggleStopwatchClick : undefined}
+                  />
+                </span>
+              )}
+              {listName && (
+                <span className={styles.attachment}>
+                  <span className={styles.attachmentContent}>
+                    <Icon name="columns" />
+                    {listName}
+                  </span>
+                </span>
+              )}
+              {card.description && (
+                <span className={styles.attachment}>
+                  <span className={styles.attachmentContent}>
+                    <Icon name="align left" />
+                  </span>
+                </span>
+              )}
+              {attachmentsTotal > 0 && (
+                <span className={styles.attachment}>
+                  <span className={styles.attachmentContent}>
+                    <Icon name="attach" />
+                    {attachmentsTotal}
+                  </span>
+                </span>
+              )}
+              {card.commentsTotal > 0 && (
+                <span className={styles.attachment}>
+                  <span className={styles.attachmentContent}>
+                    <Icon name="comment outline" />
+                    {card.commentsTotal}
+                  </span>
+                </span>
+              )}
+              {withAge && card.createdAt && (
+                <span className={styles.attachment}>
+                  <span className={styles.attachmentContent}>
+                    <Icon name="history" />
+                    <TimeAgo date={card.createdAt} />
+                  </span>
+                </span>
+              )}
             </span>
           )}
-          {card.dueDate && (
-            <span className={classNames(styles.attachment, styles.attachmentLeft)}>
-              <DueDateChip
-                value={card.dueDate}
-                size="tiny"
-                isCompleted={card.isDueCompleted}
-                withStatus={!card.isClosed}
-              />
-            </span>
-          )}
-          {card.stopwatch && (
-            <span className={classNames(styles.attachment, styles.attachmentLeft)}>
-              <StopwatchChip
-                value={card.stopwatch}
-                as="span"
-                size="tiny"
-                onClick={canEditStopwatch ? handleToggleStopwatchClick : undefined}
-              />
-            </span>
-          )}
-          {listName && (
-            <span className={classNames(styles.attachment, styles.attachmentLeft)}>
-              <span className={styles.attachmentContent}>
-                <Icon name="columns" />
-                {listName}
-              </span>
-            </span>
-          )}
-          {card.description && (
-            <span className={classNames(styles.attachment, styles.attachmentLeft)}>
-              <span className={styles.attachmentContent}>
-                <Icon name="align left" />
-              </span>
-            </span>
-          )}
-          {attachmentsTotal > 0 && (
-            <span className={classNames(styles.attachment, styles.attachmentLeft)}>
-              <span className={styles.attachmentContent}>
-                <Icon name="attach" />
-                {attachmentsTotal}
-              </span>
-            </span>
-          )}
-          {card.commentsTotal > 0 && (
-            <span className={classNames(styles.attachment, styles.attachmentLeft)}>
-              <span className={styles.attachmentContent}>
-                <Icon name="comment outline" />
-                {card.commentsTotal}
-              </span>
-            </span>
-          )}
-          {withAge && card.createdAt && (
-            <span className={classNames(styles.attachment, styles.attachmentLeft)}>
-              <span className={styles.attachmentContent}>
-                <Icon name="history" />
-                <TimeAgo date={card.createdAt} />
-              </span>
-            </span>
-          )}
-        </span>
+          {usersNode}
+        </div>
       )}
-      {!isCompact && usersNode}
     </div>
   );
 });

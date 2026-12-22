@@ -15,10 +15,10 @@
 
   // TODO: provide for different sizes
   .creatorIndicator {
-    background: #fff;
+    background: var(--surface);
     border-radius: 50%;
     bottom: 0;
-    color: #6a808b;
+    color: var(--text-2);
     font-size: 12px;
     height: 10px;
     line-height: 10px;
@@ -64,14 +64,14 @@
   }
 
   .wrapperMedium {
-    font-size: 14px;
+    font-size: 13px;
     height: 32px;
     padding: 10px 0;
     width: 32px;
   }
 
   .wrapperLarge {
-    font-size: 14px;
+    font-size: 13px;
     height: 36px;
     padding: 12px 0 10px;
     width: 36px;
@@ -87,30 +87,30 @@
   /* Backgrounds */
 
   .backgroundEmerald {
-    background: #2ecc71;
+    background: #2f9e6e;
   }
 
   .backgroundPeterRiver {
-    background: #3498db;
+    background: #3f7fc4;
   }
 
   .backgroundWisteria {
-    background: #8e44ad;
+    background: #8052b8;
   }
 
   .backgroundCarrot {
-    background: #e67e22;
+    background: #c4722c;
   }
 
   .backgroundAlizarin {
-    background: #e74c3c;
+    background: #c9505a;
   }
 
   .backgroundTurquoise {
-    background: #1abc9c;
+    background: #23948c;
   }
 
   .backgroundMidnightBlue {
-    background: #2c3e50;
+    background: #4a5878;
   }
 }

@@ -3,17 +3,16 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../../styles/mixins";
+
 :global(#app) {
   .actions {
+    align-items: center;
     display: flex;
     gap: 2px;
     position: absolute;
-    right: 0;
-    top: 4px;
-  }
-
-  .actionsEditable {
     right: 4px;
+    top: 3px;
   }
 
   .assigneeUserAvatar {
@@ -21,43 +20,29 @@
   }
 
   .button {
-    background: transparent;
-    box-shadow: none;
-    line-height: 28px;
-    margin: 0;
-    min-height: auto;
+    @include mixins.icon-button;
+
     opacity: 0;
-    padding: 0;
-    width: 28px;
 
-    &:hover {
-      background: rgba(9, 30, 66, 0.08);
-    }
-  }
-
-  .checkboxWrapper {
-    display: inline-block;
-    padding: 10px 15px 0px 8px;
-    position: absolute;
-    text-align: center;
-    top: 0;
-    left: 0;
-    vertical-align: top;
-    z-index: 2000;
-    line-height: 1;
-    height: 100%;
-  }
-
-  .contentHoverable:hover {
-    background: rgba(9, 30, 66, 0.04);
-
-    .button {
+    &:focus-visible {
       opacity: 1;
     }
   }
 
+  .checkboxWrapper {
+    left: 8px;
+    line-height: 1;
+    position: absolute;
+    top: 8px;
+    z-index: 1;
+  }
+
+  .contentHoverable:hover .button {
+    opacity: 1;
+  }
+
   .icon {
-    color: rgba(9, 30, 66, 0.24);
+    color: var(--text-3);
     margin-right: 8px;
   }
 
@@ -68,33 +53,26 @@
   }
 
   .nameCompleted {
-    color: #aaa;
+    color: var(--text-3);
     text-decoration: line-through;
   }
 
   .task {
-    display: inline-block;
+    display: block;
     overflow: hidden;
-    overflow-wrap: break-word;
-    padding: 8px 0;
-    vertical-align: top;
+    overflow-wrap: anywhere;
     white-space: pre-wrap;
-    width: 100%;
   }
 
   .text {
-    background: transparent;
-    border-radius: 3px;
-    color: #17394d;
-    display: inline-block;
-    font-size: 15px;
-    line-height: 1.5;
-    min-height: 32px;
-    padding: 0 34px 0 40px;
-    width: 100%;
+    color: var(--text);
+    display: block;
+    line-height: 20px;
+    min-height: 34px;
+    padding: 7px 34px 7px 36px;
 
     &.textLinked {
-      padding-right: 0px;
+      padding-right: 8px;
     }
   }
 
@@ -102,7 +80,7 @@
     padding-right: 68px;
 
     &.textLinked {
-      padding-right: 34px;
+      padding-right: 38px;
     }
   }
 
@@ -111,15 +89,20 @@
   }
 
   .wrapper {
-    border-radius: 3px;
+    border-radius: var(--radius-s);
     cursor: auto;
-    margin-left: -40px;
-    min-height: 32px;
+    margin: 0 -8px;
     position: relative;
-    width: calc(100% + 40px);
+    transition: background var(--fast);
+
+    &:hover {
+      background: var(--fill-1);
+    }
   }
 
-  .wrapperDragging {
-    background: rgba(247, 246, 247, 0.8);
+  .wrapperDragging,
+  .wrapperDragging:hover {
+    background: var(--surface-pop);
+    box-shadow: var(--shadow-pop);
   }
 }

@@ -5,35 +5,38 @@
 
 .backButton {
   background: transparent !important;
-  box-shadow: none !important;
-  left: 0;
+  border-radius: 50% !important;
+  color: var(--text-2) !important;
+  height: 28px;
+  left: 10px;
   margin: 0 !important;
-  padding: 10px 8px 10px 12px !important;
+  min-height: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
   position: absolute;
-  top: 0;
-  width: 40px;
-  z-index: 2000;
+  top: 8px;
+  width: 28px;
+  z-index: 1;
+}
+
+.backButton:hover {
+  background: var(--fill-2) !important;
+  color: var(--text) !important;
 }
 
 .content {
-  border-bottom: 1px solid #eee;
-  font-size: 14px;
-  font-weight: normal;
-  left: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
   line-height: 20px;
-  margin: 0 12px;
   overflow: hidden;
-  padding: 12px 28px 8px;
-  position: absolute;
-  right: 0;
+  padding: 12px 40px;
   text-overflow: ellipsis;
-  top: 0;
   white-space: nowrap;
 }
 
 .wrapper {
-  height: 40px;
-  margin: 0 -12px 8px !important;
+  margin: 0 -12px !important;
   position: relative;
   text-align: center;
 }

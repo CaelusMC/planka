@@ -19,18 +19,18 @@
   }
 
   .testLog {
-    border: 1px solid rgba(9, 30, 66, 0.13);
-    border-radius: 3px;
-    color: #333;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    color: var(--text);
     line-height: 1.4;
     padding: 8px 12px;
     width: 100%;
   }
 
   .text {
-    color: #444444;
+    color: var(--text-2);
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 500;
     padding-bottom: 6px;
   }
 

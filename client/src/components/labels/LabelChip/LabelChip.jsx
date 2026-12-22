@@ -35,7 +35,7 @@ const LabelChip = React.memo(({ id, size, isExcluded, onClick }) => {
         styles[`wrapper${upperFirst(size)}`],
         isExcluded && styles.wrapperExcluded,
         onClick && styles.wrapperHoverable,
-        globalStyles[`background${upperFirst(camelCase(label.color))}`],
+        globalStyles[`tone${upperFirst(camelCase(label.color))}`],
       )}
     >
       {label.name || '\u00A0'}

@@ -8,13 +8,17 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
+import { useBoardOrder, useSortedCardIds } from '../../../hooks';
+import { CardOrders } from '../../../utils/card-orders';
 import { BoardViews } from '../../../constants/Enums';
 import GridView from './GridView';
 import ListView from './ListView';
 
 const FiniteContent = React.memo(() => {
   const board = useSelector(selectors.selectCurrentBoard);
-  const cardIds = useSelector(selectors.selectFilteredCardIdsForCurrentBoard);
+  const filteredCardIds = useSelector(selectors.selectFilteredCardIdsForCurrentBoard);
+  const cardIds = useSortedCardIds(filteredCardIds);
+  const [order] = useBoardOrder();
   const canAddCard = useSelector((state) => !!selectors.selectFirstKanbanListId(state));
 
   const dispatch = useDispatch();
@@ -46,7 +50,7 @@ const FiniteContent = React.memo(() => {
   return (
     <View
       cardIds={cardIds}
-      isReorderingEnabled={board.view === BoardViews.LIST}
+      isReorderingEnabled={board.view === BoardViews.LIST && order === CardOrders.POSITION}
       onCardCreate={canAddCard ? handleCardCreate : undefined}
       onCardPaste={canAddCard ? handleCardPaste : undefined}
     />

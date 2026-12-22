@@ -1,0 +1,65 @@
+/*!
+ * Copyright (c) 2024 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+@use "../../../styles/mixins";
+
+:global(#app) {
+  .content {
+    display: grid;
+    grid-template-columns: 212px minmax(0, 1fr);
+    min-height: 460px;
+
+    :global(.tab) {
+      animation: app-fade 180ms var(--ease);
+      border: none;
+      margin: 0;
+      padding: 4px 28px 28px;
+    }
+
+    @media (width < 768px) {
+      display: block;
+
+      :global(.tab) {
+        padding: 16px 20px 24px;
+      }
+    }
+  }
+
+  .menu {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0 12px 20px 16px;
+
+    :global(.item) {
+      align-self: stretch;
+      font-weight: 500;
+      margin: 0;
+      padding: 8px 10px;
+    }
+
+    @media (width < 768px) {
+      @include mixins.hide-scrollbar;
+
+      flex-direction: row;
+      overflow-x: auto;
+      padding: 0 16px;
+
+      :global(.item) {
+        flex: 0 0 auto;
+      }
+    }
+  }
+
+  .title {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 26px;
+    margin: 0;
+    padding: 22px 60px 18px 26px;
+  }
+}

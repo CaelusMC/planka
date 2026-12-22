@@ -10,4 +10,9 @@
     width: 100%;
     z-index: -1;
   }
+
+  /* Enough of the project's color to recognize it, not enough to compete with the cards */
+  .wrapperTinted {
+    background: color-mix(in oklab, var(--c) 7%, var(--bg));
+  }
 }

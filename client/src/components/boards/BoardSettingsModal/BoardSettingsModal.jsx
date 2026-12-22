@@ -6,11 +6,11 @@
 import React, { useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Tab } from 'semantic-ui-react';
 
 import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import { useClosableModal } from '../../../hooks';
+import SettingsLayout from '../../common/SettingsLayout';
 import GeneralPane from './GeneralPane';
 import PreferencesPane from './PreferencesPane';
 import NotificationsPane from './NotificationsPane';
@@ -51,17 +51,12 @@ const BoardSettingsModal = React.memo(() => {
   ];
 
   return (
-    <ClosableModal closeIcon size="small" centered={false} onClose={handleClose}>
-      <ClosableModal.Content>
-        <Tab
-          menu={{
-            secondary: true,
-            pointing: true,
-          }}
-          panes={panes}
-          defaultActiveIndex={openPreferences ? 1 : undefined}
-        />
-      </ClosableModal.Content>
+    <ClosableModal closeIcon centered={false} onClose={handleClose}>
+      <SettingsLayout
+        title={t('common.boardSettings', { context: 'title' })}
+        panes={panes}
+        defaultActiveIndex={openPreferences ? 1 : undefined}
+      />
     </ClosableModal>
   );
 });

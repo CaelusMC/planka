@@ -10,7 +10,7 @@
   }
 
   .information {
-    color: #888888;
+    color: var(--text-2);
     margin-bottom: 8px;
   }
 
@@ -20,9 +20,9 @@
   }
 
   .name {
-    color: #212121;
-    font-size: 16px;
-    font-weight: bold;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
     line-height: 1.2;
     padding: 9px 28px 0 2px;
   }
@@ -39,8 +39,8 @@
   }
 
   .username {
-    color: #888888;
-    font-size: 14px;
+    color: var(--text-2);
+    font-size: 13px;
     line-height: 1.2;
     padding: 2px 0 2px 2px;
     word-wrap: break-word;

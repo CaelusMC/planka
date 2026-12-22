@@ -90,7 +90,7 @@ const Item = React.memo(
                   ((!isFilterModeEnabled && isActive) || mode === LabelFilterModes.INCLUDE) &&
                     styles.nameActive,
                   mode === LabelFilterModes.EXCLUDE && styles.nameExcluded,
-                  globalStyles[`background${upperFirst(camelCase(label.color))}`],
+                  globalStyles[`tone${upperFirst(camelCase(label.color))}`],
                 )}
                 onClick={handleToggleClick}
               >

@@ -6,11 +6,11 @@
 import React, { useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Tab } from 'semantic-ui-react';
 
 import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import { useClosableModal } from '../../../hooks';
+import SettingsLayout from '../../common/SettingsLayout';
 import GeneralPane from './GeneralPane';
 import ManagersPane from './ManagersPane';
 import BackgroundPane from './BackgroundPane';
@@ -72,21 +72,15 @@ const ProjectSettingsModal = React.memo(() => {
   return (
     <ClosableModal
       closeIcon
-      size="small"
       centered={false}
       dimmer={isBackgroundPaneActive && { className: styles.dimmerTransparent }}
       onClose={handleClose}
     >
-      <ClosableModal.Content>
-        <Tab
-          menu={{
-            secondary: true,
-            pointing: true,
-          }}
-          panes={panes}
-          onTabChange={handleTabChange}
-        />
-      </ClosableModal.Content>
+      <SettingsLayout
+        title={t('common.projectSettings', { context: 'title' })}
+        panes={panes}
+        onTabChange={handleTabChange}
+      />
     </ClosableModal>
   );
 });

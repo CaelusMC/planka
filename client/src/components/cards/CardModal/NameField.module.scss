@@ -6,22 +6,23 @@
 :global(#app) {
   .field {
     background: transparent;
-    border: 1px solid transparent;
-    border-radius: 3px;
-    box-shadow: none;
-    color: #17394d;
-    font-weight: bold;
-    margin: -5px;
+    border: none;
+    border-radius: var(--radius-s);
+    color: var(--text);
+    display: block;
+    font-family: inherit;
+    font-weight: 600;
+    margin: -4px -8px;
+    outline: none;
     overflow: hidden;
-    padding: 4px;
+    padding: 4px 8px;
     resize: none;
-    width: 100%;
+    transition: background var(--fast);
+    width: calc(100% + 16px);
 
+    &:hover,
     &:focus {
-      background: #fff;
-      border-color: #5ba4cf;
-      box-shadow: 0 0 2px 0 #5ba4cf;
-      outline: 0;
+      background: var(--fill-1);
     }
   }
 
@@ -29,11 +30,13 @@
 
   .fieldMedium {
     font-size: 20px;
-    line-height: 24px;
+    letter-spacing: -0.015em;
+    line-height: 28px;
   }
 
   .fieldLarge {
-    font-size: 28px;
+    font-size: 26px;
+    letter-spacing: -0.02em;
     line-height: 34px;
   }
 }

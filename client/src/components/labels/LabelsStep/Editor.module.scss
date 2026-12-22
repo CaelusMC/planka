@@ -3,65 +3,35 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
 :global(#app) {
   .colorButton {
-    margin: 0;
-    position: relative;
-
-    &:hover {
-      opacity: 0.9;
-    }
+    @include mixins.swatch;
   }
 
-  .colorButtonActive:before {
-    color: #ffffff;
-    content: "Г";
-    font-size: 16px;
-    line-height: 32px;
-    position: absolute;
-    right: calc(50% - 5px);
-    text-align: center;
-    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
-    top: calc(50% - 17px);
-    transform: rotate(-135deg);
+  .colorButtonActive {
+    @include mixins.swatch-active;
   }
 
   .colorButtons {
+    @include mixins.scroll-area;
+
     display: grid;
     gap: 6px;
     grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
-    margin-bottom: 12px;
-    max-height: 60vh;
-    overflow-y: auto;
-
-    @supports (-moz-appearance: none) {
-      scrollbar-color: rgba(0, 0, 0, 0.32) transparent;
-      scrollbar-width: thin;
-    }
-
-    &::-webkit-scrollbar {
-      width: 9px;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background-clip: padding-box;
-      border-left: 0.25em transparent solid;
-      border-radius: 3px;
-    }
+    margin: 0 -4px 10px;
+    padding: 4px;
   }
 
   .field {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
   .text {
-    color: #444444;
+    color: var(--text-2);
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 500;
     padding-bottom: 6px;
   }
 }

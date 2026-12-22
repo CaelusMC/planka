@@ -5,7 +5,6 @@
 
 import groupBy from 'lodash/groupBy';
 import React, { useMemo } from 'react';
-import classNames from 'classnames';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Button } from 'semantic-ui-react';
@@ -44,7 +43,7 @@ const BoardMemberships = React.memo(() => {
   return (
     <>
       {boardMemberships.length > 0 && (
-        <div className={classNames(styles.segment, styles.groups)}>
+        <div className={styles.groups}>
           {[BoardMembershipRoles.EDITOR, BoardMembershipRoles.VIEWER].map(
             (role) =>
               boardMembershipsByRole[role] && (
@@ -61,7 +60,7 @@ const BoardMemberships = React.memo(() => {
       {canAdd && (
         <AddPopup>
           <Tooltip content={t('action.addMember')}>
-            <Button icon="add user" className={classNames(styles.segment, styles.addButton)} />
+            <Button icon="add user" className={styles.addButton} />
           </Tooltip>
         </AddPopup>
       )}

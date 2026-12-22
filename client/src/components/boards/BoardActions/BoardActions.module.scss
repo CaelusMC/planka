@@ -3,55 +3,41 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
 :global(#app) {
-  .action {
+  .contextTitle {
     align-items: center;
     display: flex;
     flex: 0 0 auto;
-
-    &:first-child {
-      padding-left: 20px;
-    }
-
-    &:last-child {
-      padding-right: 20px;
-    }
-
-    &:not(:last-child) {
-      margin-right: 20px;
-    }
-  }
-
-  .actionRightSide {
-    margin-left: auto;
-  }
-
-  .actions {
-    display: flex;
-    height: 46px;
-  }
-
-  .contextTitle {
-    background: rgba(0, 0, 0, 0.08);
-    border-radius: 3px;
-    color: #fff;
-    line-height: 34px;
-    padding: 2px 14px;
+    font-weight: 600;
+    gap: 8px;
   }
 
   .contextTitleIcon {
-    margin-right: 8px;
+    color: var(--text-2);
+    margin: 0;
+  }
+
+  .rightSide {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+    margin-left: auto;
+    padding-left: 12px;
   }
 
   .wrapper {
+    @include mixins.hide-scrollbar;
+
+    align-items: center;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 8px;
+    height: var(--toolbar-height);
     overflow-x: auto;
     overflow-y: hidden;
-    -ms-overflow-style: none;
-    padding: 15px 0;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
+    padding: 0 var(--gutter);
   }
 }

@@ -3,6 +3,8 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
 :global(#app) {
   .button {
     white-space: nowrap;
@@ -10,44 +12,36 @@
 
   .controls {
     display: flex;
+    gap: 6px;
   }
 
-  .field {
+  .field,
+  .field:hover,
+  .field:focus {
+    background: transparent;
     border: none;
-    margin-bottom: 4px;
-    outline: none;
-    overflow: hidden;
+    box-shadow: none;
+    display: block;
+    font-weight: 500;
+    line-height: 1.4;
     padding: 0;
-    resize: none;
     width: 100%;
   }
 
   .fieldWrapper {
-    background: #fff;
-    border-radius: 3px;
-    box-shadow: 0 1px 0 #ccc;
+    background: var(--surface);
+    border-radius: 10px;
+    box-shadow: 0 0 0 2px var(--accent);
     margin-bottom: 8px;
-    min-height: 20px;
-    padding: 6px 8px 2px;
+    padding: 10px 11px;
   }
 
   .selectTypeButton {
-    background: transparent;
-    box-shadow: none;
-    color: #6b808c;
-    font-weight: normal;
-    margin-left: auto;
-    margin-right: 0;
-    overflow: hidden;
-    text-align: left;
-    text-decoration: underline;
-    text-overflow: ellipsis;
-    transition: none;
+    @include mixins.bar-button;
+    @include mixins.ellipsis;
 
-    &:hover {
-      background: rgba(9, 30, 66, 0.08);
-      color: #092d42;
-    }
+    flex: 0 1 auto;
+    margin-left: auto;
   }
 
   .selectTypeButtonIcon {

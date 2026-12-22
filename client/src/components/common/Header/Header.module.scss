@@ -3,108 +3,160 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
 :global(#app) {
-  .editButton {
-    background: transparent;
-    box-shadow: none;
-    color: #fff;
-    font-size: 15px;
-    line-height: 34px;
-    margin-left: 8px;
-    opacity: 0;
-    padding: 0;
-    width: 34px;
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.08);
-    }
-  }
-
-  .item {
-    cursor: auto;
-    user-select: auto;
-
-    &:before {
-      background: none;
-    }
-
-    &:active,
-    &:hover {
-      background: transparent;
-      color: rgba(255, 255, 255, 0.9);
-
-      .editButton {
-        opacity: 1;
-      }
-    }
-  }
-
-  .itemHoverable:hover {
-    cursor: pointer;
-    background: rgba(0, 0, 0, 0.32);
-  }
-
-  .itemIconEnabled {
-    color: #bdff22;
-  }
-
-  .logo {
-    color: #fff;
+  .actions {
+    align-items: center;
+    display: flex;
     flex: 0 0 auto;
-    letter-spacing: 3.5px;
-    line-height: 50px;
-    padding: 0 16px;
-    text-transform: uppercase;
+    gap: 2px;
+  }
 
-    &:before {
-      background: none;
+  .boardName {
+    @include mixins.ellipsis;
+
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .button {
+    @include mixins.bar-button;
+
+    padding: 0;
+    position: relative;
+
+    :global(i.icon) {
+      font-size: 16px;
     }
   }
 
-  .menu {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    color: #fff;
-    flex: 1 1 auto;
-    height: 50px;
-    margin: 0;
-    width: 100%;
+  .buttonActive,
+  .buttonActive:hover {
+    background: var(--accent-soft);
+    color: var(--accent-text);
   }
 
-  .notification {
-    background: #eb5a46;
-    border-radius: 8px;
-    color: #fff;
-    display: inline-block;
-    font-size: 14px;
-    font-weight: bold;
-    height: 16px;
-    left: 22px;
-    line-height: 16px;
-    min-width: 16px;
+  .location {
+    align-items: center;
+    display: flex;
+    flex: 1 1 0;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .notifications {
+    @include mixins.badge;
+
+    line-height: 14px;
+    min-width: 14px;
+    padding: 0 4px;
     position: absolute;
-    text-align: center;
-    top: 8px;
+    right: 1px;
+    top: 2px;
   }
 
-  .title {
-    font-size: 20px;
-    font-weight: bold;
+  .projectName {
+    @include mixins.ellipsis;
+
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
-  .userName {
-    margin-right: 10px;
+  .projectNameParent {
+    color: var(--text-2);
+    font-weight: 500;
 
-    @media only screen and (width < 768px) {
+    @media (width < 768px) {
       display: none;
     }
   }
 
-  .wrapper {
-    background: rgba(0, 0, 0, 0.24);
+  .searchButton {
+    align-items: center;
+    background: var(--fill-2);
+    border: none;
+    border-radius: 9px;
+    color: var(--text-2);
+    cursor: pointer;
     display: flex;
+    flex: 0 1 340px;
+    font-family: inherit;
+    font-size: 13px;
+    gap: 8px;
+    height: 32px;
+    min-width: 0;
+    padding: 0 8px 0 10px;
+    transition: background var(--fast);
+
+    &:hover {
+      background: var(--fill-3);
+    }
+
+    @media (width < 768px) {
+      background: transparent;
+      flex: 0 0 32px;
+      justify-content: center;
+      padding: 0;
+    }
+  }
+
+  .searchButtonShortcut {
+    color: var(--text-3);
     flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+
+    @media (width < 768px) {
+      display: none;
+    }
+  }
+
+  .searchButtonText {
+    @include mixins.ellipsis;
+
+    flex: 1 1 auto;
+    text-align: left;
+
+    @media (width < 768px) {
+      display: none;
+    }
+  }
+
+  .separator {
+    color: var(--text-3);
+
+    @media (width < 768px) {
+      display: none;
+    }
+  }
+
+  .themeButton {
+    @media (width < 480px) {
+      display: none;
+    }
+  }
+
+  .userButton {
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-left: 6px;
+    padding: 0;
+  }
+
+  .wrapper {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    height: var(--header-height);
+    padding: 0 var(--gutter) 0 calc(var(--gutter) - 8px);
+
+    @media (width < 768px) {
+      gap: 4px;
+    }
   }
 }

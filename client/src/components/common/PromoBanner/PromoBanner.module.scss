@@ -1,60 +1,50 @@
 /*!
- * Copyright (c) 2026 PLANKA Software GmbH
+ * Copyright (c) 2024 PLANKA Software GmbH
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
 :global(#app) {
-  .wrapper {
-    align-items: center;
-    background: rgba(0, 0, 0, 0.18);
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    padding: 5px 16px;
-  }
+  .closeButton {
+    @include mixins.bar-button;
 
-  .textLink {
-    color: #fff;
-    cursor: pointer;
-    flex: 1 1 auto;
-    font-size: 13px;
-    text-align: center;
-    text-decoration: none;
+    height: 26px;
+    min-width: 26px;
+    padding: 0;
 
-    &:hover {
-      color: #bdff22;
+    :global(i.icon) {
+      font-size: 13px;
     }
-  }
-
-  .externalIcon {
-    font-size: 11px;
-    margin-left: 4px;
-    opacity: 0.7;
-    vertical-align: super;
-  }
-
-  .textVisible {
-    opacity: 1;
-    transition: opacity 0.4s ease;
   }
 
   .textHidden {
     opacity: 0;
-    transition: opacity 0.4s ease;
   }
 
-  .closeButton {
-    background: transparent;
-    border: none;
-    color: rgba(255, 255, 255, 0.45);
-    cursor: pointer;
+  .textLink {
+    color: var(--text-2);
+    flex: 1 1 auto;
+    font-size: 12px;
+    line-height: 1.4;
+    transition: color var(--fast), opacity 400ms ease;
+
+    &:hover {
+      color: var(--accent-text);
+    }
+  }
+
+  .textVisible {
+    opacity: 1;
+  }
+
+  .wrapper {
+    align-items: flex-start;
+    border-top: 1px solid var(--line);
+    display: flex;
     flex: 0 0 auto;
-    font-size: 18px;
-    line-height: 1;
-    padding: 0 2px;
-  }
-
-  .closeButton:hover {
-    color: rgba(255, 255, 255, 0.9);
+    gap: 6px;
+    min-height: 58px;
+    padding: 12px 10px 12px 18px;
   }
 }

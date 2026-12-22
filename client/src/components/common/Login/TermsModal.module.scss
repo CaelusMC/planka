@@ -9,7 +9,7 @@
   }
 
   .confirmations {
-    border-color: #5aac44;
+    border-color: var(--line);
     border-width: 2px;
     box-shadow: none;
     display: flex;
@@ -18,7 +18,7 @@
   }
 
   .confirmationCheckbox {
-    font-weight: bold;
+    font-weight: 600;
   }
 
   .language {

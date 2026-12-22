@@ -5,15 +5,15 @@
 
 :global(#app) {
   .dropzone {
-    background: white;
-    font-size: 20px;
-    font-weight: bold;
+    background: var(--surface-pop);
+    font-size: 17px;
+    font-weight: 600;
     inset: 0;
     line-height: 30px;
-    opacity: 0.7;
+    opacity: 0.92;
     position: absolute;
     text-align: center;
-    z-index: 2001;
+    z-index: 2;
   }
 
   .dropzoneText {

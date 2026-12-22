@@ -23,7 +23,6 @@ import globalStyles from '../../../styles.module.scss';
 import Card from '../../cards/Card';
 import DraggableCard from '../../cards/DraggableCard';
 import AddCard from '../../cards/AddCard';
-import PlusMathIcon from '../../../assets/images/plus-math-icon.svg?react';
 
 import styles from './ListView.module.scss';
 
@@ -174,10 +173,8 @@ const ListView = React.memo(
                 className={styles.addCardButton}
                 onClick={handleAddCardClick}
               >
-                <PlusMathIcon className={styles.addCardButtonIcon} />
-                <span className={styles.addCardButtonText}>
-                  {onCardCreate ? t('action.addCard') : t('common.atLeastOneListMustBePresent')}
-                </span>
+                <Icon fitted name="plus" />
+                {onCardCreate ? t('action.addCard') : t('common.atLeastOneListMustBePresent')}
               </Button>
               {onCardPaste && clipboard && canPasteCard && (
                 <Tooltip content={t('action.paste')}>
@@ -197,7 +194,7 @@ const ListView = React.memo(
         {isCardsFetching !== undefined && isAllCardsFetched !== undefined && (
           <div className={styles.loaderWrapper}>
             {isCardsFetching ? (
-              <Loader active inverted inline="centered" size="small" />
+              <Loader active inline="centered" size="small" />
             ) : (
               !isAllCardsFetched && <div ref={inViewRef} />
             )}

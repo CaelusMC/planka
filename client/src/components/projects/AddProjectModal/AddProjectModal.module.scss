@@ -3,29 +3,17 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
 :global(#app) {
   .field {
     margin-bottom: 14px;
   }
 
   .selectTypeButton {
-    background: transparent;
-    box-shadow: none;
-    color: #6b808c;
-    float: right;
-    font-weight: normal;
-    margin-left: auto;
-    margin-right: 0;
-    padding: 6px 11px;
-    text-align: left;
-    text-decoration: underline;
-    transition: none;
-    white-space: nowrap;
+    @include mixins.bar-button;
 
-    &:hover {
-      background: rgba(246, 225, 189, 0.08);
-      color: #fff;
-    }
+    float: right;
   }
 
   .selectTypeButtonIcon {
@@ -33,6 +21,9 @@
   }
 
   .text {
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 500;
     padding-bottom: 6px;
   }
 }

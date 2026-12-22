@@ -3,6 +3,6 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
-import Favorites from './Favorites';
+import ErrorScreen from './ErrorScreen';
 
-export default Favorites;
+export default ErrorScreen;

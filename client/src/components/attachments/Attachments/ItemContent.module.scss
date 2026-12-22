@@ -25,21 +25,21 @@
     width: 28px;
 
     &:hover {
-      background: rgba(9, 30, 66, 0.08);
+      background: var(--fill-2);
     }
   }
 
   .information {
     display: block;
-    color: #6b808c;
+    color: var(--text-2);
     line-height: 20px;
     margin-bottom: 6px;
   }
 
   .name {
-    color: #17394d;
-    font-size: 14px;
-    font-weight: bold;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
     line-height: 20px;
     word-wrap: break-word;
   }
@@ -47,7 +47,7 @@
   .option {
     background: none;
     border: none;
-    color: #6b808c;
+    color: var(--text-2);
     cursor: pointer;
     outline: none;
     padding: 0;
@@ -57,7 +57,7 @@
     }
 
     &:hover {
-      color: #172b4d;
+      color: var(--text);
     }
   }
 
@@ -71,14 +71,14 @@
 
   .options {
     display: block;
-    color: #6b808c;
+    color: var(--text-2);
     line-height: 20px;
   }
 
   .thumbnail {
     align-items: center;
-    background: rgba(9, 30, 66, 0.04);
-    border-radius: 3px;
+    background: var(--fill-1);
+    border-radius: var(--radius-s);
     display: flex;
     height: 80px;
     justify-content: center;
@@ -89,18 +89,17 @@
   }
 
   .thumbnailExtension {
-    color: #5e6c84;
+    color: var(--text-2);
     display: block;
-    font-size: 18px;
-    font-weight: bold;
+    font-size: 16px;
+    font-weight: 600;
     overflow: hidden;
     padding: 0 20px 0 20px;
     text-overflow: ellipsis;
-    text-transform: uppercase;
   }
 
   .thumbnailLabel {
-    border-color: rgba(29, 46, 63, 0.8);
+    border-color: var(--line);
 
     i {
       cursor: inherit;
@@ -115,7 +114,7 @@
 
     &:hover {
       .details {
-        background: rgba(9, 30, 66, 0.04);
+        background: var(--fill-1);
       }
 
       .editButton {
@@ -125,6 +124,6 @@
   }
 
   .wrapperSubmitting {
-    background: rgba(9, 30, 66, 0.04);
+    background: var(--fill-1);
   }
 }

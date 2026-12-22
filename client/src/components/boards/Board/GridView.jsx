@@ -14,12 +14,17 @@ import { useWindowWidth } from '../../../lib/hooks';
 import { Masonry, Tooltip } from '../../../lib/custom-ui';
 
 import selectors from '../../../selectors';
+import { useSidebar } from '../../../hooks';
 import { BoardMembershipRoles } from '../../../constants/Enums';
 import Card from '../../cards/Card';
 import AddCard from '../../cards/AddCard';
-import PlusMathIcon from '../../../assets/images/plus-math-icon.svg?react';
 
 import styles from './GridView.module.scss';
+
+// In step with the layout tokens in styles/tokens.scss
+const SIDEBAR_WIDTH = 248;
+const PADDING = 20;
+const MIN_COLUMN_WIDTH = 270;
 
 const GridView = React.memo(
   ({ cardIds, isCardsFetching, isAllCardsFetched, onCardsFetch, onCardCreate, onCardPaste }) => {
@@ -38,6 +43,7 @@ const GridView = React.memo(
     const [t] = useTranslation();
     const [isAddCardOpened, setIsAddCardOpened] = useState(false);
     const windowWidth = useWindowWidth();
+    const { isOpen: isSidebarOpen, isOverlay: isSidebarOverlay } = useSidebar();
 
     const [inViewRef] = useInView({
       threshold: 1,
@@ -56,11 +62,14 @@ const GridView = React.memo(
       setIsAddCardOpened(false);
     }, []);
 
-    const columns = Math.floor(windowWidth / 300); // TODO: move to constant?
+    const contentWidth =
+      windowWidth - (isSidebarOpen && !isSidebarOverlay ? SIDEBAR_WIDTH : 0) - 2 * PADDING;
+
+    const columns = Math.max(1, Math.floor(contentWidth / MIN_COLUMN_WIDTH));
 
     return (
       <div className={styles.wrapper}>
-        <Masonry columns={columns} spacing={20}>
+        <Masonry columns={columns} spacing={12}>
           {canAddCard &&
             (onCardCreate && isAddCardOpened ? (
               <div className={styles.card}>
@@ -75,10 +84,8 @@ const GridView = React.memo(
                     className={styles.addCardButton}
                     onClick={handleAddCardClick}
                   >
-                    <PlusMathIcon className={styles.addCardButtonIcon} />
-                    <span className={styles.addCardButtonText}>
-                      {onCardCreate ? t('action.addCard') : t('common.atLeastOneListMustBePresent')}
-                    </span>
+                    <Icon fitted name="plus" />
+                    {onCardCreate ? t('action.addCard') : t('common.atLeastOneListMustBePresent')}
                   </Button>
                   {onCardPaste && clipboard && canPasteCard && (
                     <Tooltip content={t('action.paste')}>
@@ -104,7 +111,7 @@ const GridView = React.memo(
         {isCardsFetching !== undefined && isAllCardsFetched !== undefined && (
           <div className={styles.loaderWrapper}>
             {isCardsFetching ? (
-              <Loader active inverted inline="centered" size="small" />
+              <Loader active inline="centered" size="small" />
             ) : (
               !isAllCardsFetched && <div ref={inViewRef} />
             )}

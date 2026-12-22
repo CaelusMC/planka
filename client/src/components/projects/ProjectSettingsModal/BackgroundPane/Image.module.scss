@@ -3,23 +3,31 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../../styles/mixins";
+
 :global(#app) {
   .deleteButton {
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: none;
-    line-height: 1;
-    margin: 0;
-    min-height: 24px;
+    @include mixins.icon-button(26px);
+
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
     opacity: 0;
-    padding: 0;
     position: absolute;
-    right: 4px;
-    top: 4px;
-    width: 24px;
+    right: 5px;
+    top: 5px;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+    }
+
+    &:focus-visible {
+      opacity: 1;
+    }
   }
 
   .label {
-    border-color: rgba(29, 46, 63, 0.8);
+    border-color: var(--accent);
 
     i {
       cursor: inherit;
@@ -27,17 +35,14 @@
   }
 
   .wrapper {
-    border-radius: 3px;
+    border-radius: 10px;
     cursor: pointer;
-    height: 74px;
+    height: 80px;
+    overflow: hidden;
     position: relative;
 
-    &:hover {
-      opacity: 0.9;
-
-      .deleteButton {
-        opacity: 1;
-      }
+    &:hover .deleteButton {
+      opacity: 1;
     }
   }
 }

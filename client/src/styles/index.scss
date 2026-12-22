@@ -3,6 +3,8 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
-import GhostError from './GhostError';
-
-export default GhostError;
+@use "tokens";
+@use "base";
+@use "semantic";
+@use "icons";
+@use "vendors";

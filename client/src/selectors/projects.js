@@ -100,6 +100,26 @@ export const makeSelectNotificationsTotalByProjectId = () =>
 
 export const selectNotificationsTotalByProjectId = makeSelectNotificationsTotalByProjectId();
 
+export const makeSelectManagerUserIdsByProjectId = () =>
+  createSelector(
+    orm,
+    (_, id) => id,
+    ({ Project }, id) => {
+      const projectModel = Project.withId(id);
+
+      if (!projectModel) {
+        return projectModel;
+      }
+
+      return projectModel
+        .getManagersQuerySet()
+        .toModelArray()
+        .map((projectManagerModel) => projectManagerModel.user.id);
+    },
+  );
+
+export const selectManagerUserIdsByProjectId = makeSelectManagerUserIdsByProjectId();
+
 export const makeSelectIsProjectWithIdAvailableForCurrentUser = () =>
   createSelector(
     orm,
@@ -322,6 +342,8 @@ export default {
   selectFirstBoardIdByProjectId,
   makeSelectNotificationsTotalByProjectId,
   selectNotificationsTotalByProjectId,
+  makeSelectManagerUserIdsByProjectId,
+  selectManagerUserIdsByProjectId,
   makeSelectIsProjectWithIdAvailableForCurrentUser,
   selectIsProjectWithIdAvailableForCurrentUser,
   makeSelectIsProjectWithIdExternalAccessibleForCurrentUser,

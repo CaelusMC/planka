@@ -3,12 +3,18 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
 :global(#app) {
+  .button {
+    @include mixins.segment;
+  }
+
+  .buttonActive {
+    @include mixins.segment-active;
+  }
+
   .wrapper {
-    background: rgba(0, 0, 0, 0.16);
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 10px 20px 0;
+    @include mixins.segmented;
   }
 }

@@ -17,9 +17,9 @@
   }
 
   .text {
-    color: #444444;
+    color: var(--text-2);
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 500;
     padding-bottom: 6px;
   }
 }

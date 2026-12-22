@@ -12,23 +12,28 @@ import { ThemeProvider, ToasterProvider } from '@gravity-ui/uikit';
 import { toaster } from '@gravity-ui/uikit/toaster-singleton';
 import { ReduxRouter } from '../../lib/redux-router';
 
+import { useTheme } from '../../hooks';
 import Paths from '../../constants/Paths';
 import Login from './Login';
 import Core from './Core';
-import GhostError from './GhostError';
+import ErrorScreen from './ErrorScreen';
 
+import '@fontsource-variable/montserrat/wght.css';
 import 'react-datepicker/dist/react-datepicker.css';
 import 'photoswipe/dist/photoswipe.css';
 import '@gravity-ui/uikit/styles/styles.css';
 import '../../lib/custom-ui/styles.css';
 
+import '../../styles/index.scss';
 import '../../styles.module.scss';
 
 function Root({ store, history }) {
+  const [theme] = useTheme();
+
   return (
     <Provider store={store}>
       <ReduxRouter history={history}>
-        <ThemeProvider theme="light">
+        <ThemeProvider theme={theme}>
           <ToasterProvider toaster={toaster}>
             <Routes>
               <Route path={Paths.LOGIN} element={<Login />} />
@@ -36,7 +41,7 @@ function Root({ store, history }) {
               <Route path={Paths.PROJECTS} element={<Core />} />
               <Route path={Paths.BOARDS} element={<Core />} />
               <Route path={Paths.CARDS} element={<Core />} />
-              <Route path="*" element={<GhostError />} />
+              <Route path="*" element={<ErrorScreen />} />
             </Routes>
           </ToasterProvider>
         </ThemeProvider>

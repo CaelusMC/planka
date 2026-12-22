@@ -1,0 +1,85 @@
+/*!
+ * Copyright (c) 2024 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+@use "../../../styles/mixins";
+
+:global(#app) {
+  .boards {
+    animation: app-fade 180ms var(--ease);
+    padding: 1px 0 6px 19px;
+  }
+
+  .link {
+    align-items: center;
+    color: var(--text);
+    display: flex;
+    flex: 1 1 auto;
+    gap: 9px;
+    height: 34px;
+    min-width: 0;
+    padding-left: 6px;
+  }
+
+  .name {
+    @include mixins.ellipsis;
+
+    flex: 1 1 auto;
+  }
+
+  .notifications {
+    @include mixins.badge;
+  }
+
+  .row {
+    align-items: center;
+    border-radius: var(--radius-s);
+    display: flex;
+    transition: background var(--fast);
+
+    &:hover {
+      background: var(--fill-1);
+
+      .toggle {
+        opacity: 1;
+      }
+    }
+  }
+
+  .rowCurrent {
+    .name {
+      font-weight: 600;
+    }
+
+    .toggle {
+      opacity: 1;
+    }
+  }
+
+  .toggle {
+    @include mixins.bar-button;
+
+    height: 26px;
+    margin: 0 4px;
+    min-width: 26px;
+    opacity: 0;
+    padding: 0;
+
+    &:focus-visible {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      opacity: 1;
+    }
+  }
+
+  .toggleIcon {
+    transition: rotate var(--fast);
+  }
+
+  .toggleIconExpanded {
+    rotate: 90deg;
+  }
+}

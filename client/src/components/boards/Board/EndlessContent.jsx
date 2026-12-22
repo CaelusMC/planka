@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
+import { useSortedCardIds } from '../../../hooks';
 import { BoardViews } from '../../../constants/Enums';
 import GridView from './GridView';
 import ListView from './ListView';
@@ -15,7 +16,8 @@ import ListView from './ListView';
 const EndlessContent = React.memo(() => {
   const board = useSelector(selectors.selectCurrentBoard);
   const { isCardsFetching, isAllCardsFetched } = useSelector(selectors.selectCurrentList);
-  const cardIds = useSelector(selectors.selectFilteredCardIdsForCurrentList);
+  const filteredCardIds = useSelector(selectors.selectFilteredCardIdsForCurrentList);
+  const cardIds = useSortedCardIds(filteredCardIds);
 
   const dispatch = useDispatch();
 

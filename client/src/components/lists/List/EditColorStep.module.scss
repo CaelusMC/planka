@@ -3,58 +3,24 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
 :global(#app) {
   .clearButton {
-    background: transparent;
-    box-shadow: none;
-    color: #6b808c;
-    font-weight: normal;
-    margin-top: 8px;
-    padding: 6px 11px;
-    text-align: left;
-    text-decoration: underline;
-    transition: background 0.3s ease;
-
-    &:hover {
-      background: #e9e9e9;
-    }
+    margin-top: 10px;
   }
 
   .colorButton {
-    float: left;
-    height: 40px;
-    margin: 4px;
-    padding: 0;
-    position: relative;
-    width: 49.6px;
-
-    &:hover {
-      opacity: 0.9;
-    }
+    @include mixins.swatch;
   }
 
-  .colorButtonActive:before {
-    bottom: 3px;
-    color: #ffffff;
-    content: "Г";
-    font-size: 18px;
-    line-height: 36px;
-    position: absolute;
-    right: 6px;
-    text-align: center;
-    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
-    top: 0;
-    transform: rotate(-135deg);
-    width: 36px;
+  .colorButtonActive {
+    @include mixins.swatch-active;
   }
 
   .colorButtons {
-    margin: -4px;
-
-    &:after {
-      clear: both;
-      content: "";
-      display: table;
-    }
+    display: grid;
+    gap: 6px;
+    grid-template-columns: repeat(5, 1fr);
   }
 }

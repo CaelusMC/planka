@@ -5,8 +5,8 @@
 
 :global(#app) {
   .wrapperSubmitting {
-    background: rgba(9, 30, 66, 0.04);
-    border-radius: 3px;
+    background: var(--fill-1);
+    border-radius: var(--radius-s);
     height: 74px;
     position: relative;
   }

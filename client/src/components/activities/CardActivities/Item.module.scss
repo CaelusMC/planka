@@ -5,28 +5,29 @@
 
 :global(#app) {
   .author {
-    color: #17394d;
-    font-weight: bold;
+    color: var(--text);
+    font-weight: 600;
   }
 
   .content {
-    border-bottom: 1px solid #092d4221;
-    display: inline-block;
+    color: var(--text-2);
+    flex: 1 1 auto;
     line-height: 20px;
-    padding-bottom: 14px;
-    vertical-align: top;
-    width: calc(100% - 40px);
-    word-wrap: break-word;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: 3px 0 12px 12px;
   }
 
   .date {
-    color: #6b808c;
+    color: var(--text-3);
     font-size: 12px;
   }
 
   .user {
-    display: inline-block;
-    padding: 4px 8px 0 0;
-    vertical-align: top;
+    flex: 0 0 auto;
+  }
+
+  .wrapper {
+    display: flex;
   }
 }

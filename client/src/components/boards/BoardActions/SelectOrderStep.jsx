@@ -7,41 +7,40 @@ import React, { useCallback } from 'react';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { Icon, Menu } from 'semantic-ui-react';
-import { Popup } from '../../../../lib/custom-ui';
+import { Popup } from '../../../lib/custom-ui';
 
-import { ProjectOrders } from '../../../../constants/Enums';
-import { ProjectOrderIcons } from '../../../../constants/Icons';
+import { CardOrders } from '../../../utils/card-orders';
 
 import styles from './SelectOrderStep.module.scss';
+
+export const LABEL_BY_ORDER = {
+  [CardOrders.POSITION]: 'common.manualOrder',
+  [CardOrders.DUE_DATE]: 'common.dueDateOrder',
+  [CardOrders.NAME]: 'common.nameOrder',
+  [CardOrders.NEWEST]: 'common.newestOrder',
+};
 
 const SelectOrderStep = React.memo(({ value, onSelect, onClose }) => {
   const [t] = useTranslation();
 
   const handleSelectClick = useCallback(
     (_, { value: nextValue }) => {
-      if (nextValue !== value) {
-        onSelect(nextValue);
-      }
-
+      onSelect(nextValue);
       onClose();
     },
-    [value, onSelect, onClose],
+    [onSelect, onClose],
   );
 
   return (
     <>
       <Popup.Header>
-        {t('common.selectOrder', {
+        {t('common.sortCards', {
           context: 'title',
         })}
       </Popup.Header>
       <Popup.Content>
         <Menu secondary vertical className={styles.menu}>
-          {[
-            ProjectOrders.BY_DEFAULT,
-            ProjectOrders.ALPHABETICALLY,
-            ProjectOrders.BY_CREATION_TIME,
-          ].map((order) => (
+          {Object.values(CardOrders).map((order) => (
             <Menu.Item
               key={order}
               value={order}
@@ -49,18 +48,19 @@ const SelectOrderStep = React.memo(({ value, onSelect, onClose }) => {
               className={styles.menuItem}
               onClick={handleSelectClick}
             >
-              <Icon name={ProjectOrderIcons[order]} className={styles.menuItemIcon} />
-              {t(`common.${order}`)}
+              {t(LABEL_BY_ORDER[order])}
+              {order === value && <Icon fitted name="check" className={styles.menuItemIcon} />}
             </Menu.Item>
           ))}
         </Menu>
+        <p className={styles.hint}>{t('common.sortingIsVisibleOnlyToYou')}</p>
       </Popup.Content>
     </>
   );
 });
 
 SelectOrderStep.propTypes = {
-  value: PropTypes.string.isRequired,
+  value: PropTypes.oneOf(Object.values(CardOrders)).isRequired,
   onSelect: PropTypes.func.isRequired,
   onClose: PropTypes.func.isRequired,
 };

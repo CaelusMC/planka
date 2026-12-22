@@ -5,15 +5,13 @@
 
 import React from 'react';
 import PropTypes from 'prop-types';
-import classNames from 'classnames';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Grid, Icon } from 'semantic-ui-react';
+import { Icon } from 'semantic-ui-react';
 
 import selectors from '../../../selectors';
 import { isUserAdminOrProjectOwner } from '../../../utils/record-helpers';
 import ProjectCard from '../../projects/ProjectCard';
-import PlusIcon from '../../../assets/images/plus-icon.svg?react';
 
 import styles from './Projects.module.scss';
 
@@ -26,46 +24,30 @@ const Projects = React.memo(({ ids, title, titleIcon, withTypeIndicator, onAdd }
   const [t] = useTranslation();
 
   return (
-    <div className={classNames(styles.wrapper, !title && styles.wrapperWithoutTitle)}>
+    <section className={styles.wrapper}>
       {title && (
-        <div className={styles.title}>
-          {titleIcon && <Icon name={titleIcon} className={styles.titleIcon} />}
+        <h2 className={styles.title}>
+          {titleIcon && <Icon fitted name={titleIcon} className={styles.titleIcon} />}
           {t(title, {
             context: 'title',
           })}
-        </div>
+        </h2>
       )}
-      <Grid>
+      <div className={styles.grid}>
         {ids.map((id) => (
-          <Grid.Column key={id} className={styles.column}>
-            <ProjectCard
-              withDescription
-              withFavoriteButton
-              id={id}
-              withTypeIndicator={withTypeIndicator}
-              className={styles.card}
-            />
-          </Grid.Column>
+          <ProjectCard key={id} id={id} withTypeIndicator={withTypeIndicator} />
         ))}
         {onAdd && canAdd && (
-          <Grid.Column className={styles.column}>
-            <button
-              type="button"
-              className={classNames(styles.card, styles.addButton)}
-              onClick={onAdd}
-            >
-              <div className={styles.addButtonCover} />
-              <div className={styles.addButtonTitleWrapper}>
-                <div className={styles.addButtonTitle}>
-                  <PlusIcon className={styles.addButtonTitleIcon} />
-                  {t('action.createProject')}
-                </div>
-              </div>
-            </button>
-          </Grid.Column>
+          <button type="button" className={styles.addButton} onClick={onAdd}>
+            <Icon fitted name="plus" />
+            {t('action.createProject')}
+          </button>
         )}
-      </Grid>
-    </div>
+      </div>
+      {ids.length === 0 && !(onAdd && canAdd) && (
+        <p className={styles.empty}>{t('common.noProjectsToShow')}</p>
+      )}
+    </section>
   );
 });
 

@@ -5,43 +5,43 @@
 
 :global(#app) {
   .content {
-    color: #fff;
-    font-size: 16px;
-    line-height: 1.4;
+    color: var(--text-2);
+    line-height: 1.45;
 
     a {
-      color: #fff;
+      color: var(--accent-text);
       cursor: pointer;
-      text-decoration: underline;
+      font-weight: 500;
     }
   }
 
   .header {
-    color: #fff;
-    font-size: 24px;
-    font-weight: bold;
-    line-height: 1.2;
-    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 4px;
   }
 
   .wrapper {
-    border-radius: 4px;
+    animation: app-rise 240ms var(--ease-out);
+    background: var(--surface-pop);
+    border-radius: 14px;
     bottom: 20px;
+    box-shadow: var(--shadow-pop);
     max-width: calc(100% - 40px);
-    padding: 12px 18px;
+    padding: 14px 18px;
     position: fixed;
     right: 20px;
-    width: 390px;
+    width: 360px;
     z-index: 10001;
   }
 
-  .wrapperError {
-    background: #cf513d;
-    box-shadow: #6e2f1a 0 1px 0;
+  .wrapperError .header {
+    color: var(--danger);
   }
 
-  .wrapperInfo {
-    background: #2185d0;
-    box-shadow: rgba(34, 36, 38, 0.15) 0 1px 0;
+  .wrapperInfo .header {
+    color: var(--accent-text);
   }
 }

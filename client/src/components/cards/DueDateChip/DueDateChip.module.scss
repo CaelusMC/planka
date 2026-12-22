@@ -3,68 +3,52 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+@use "../../../styles/mixins";
+
 :global(#app) {
   .button {
     background: transparent;
     border: none;
     cursor: pointer;
     display: inline-block;
-    outline: none;
     padding: 0;
   }
 
   .statusIcon {
-    line-height: 1;
     margin: 0 0 0 8px;
   }
 
   .wrapper {
-    background: #dce0e4;
-    border-radius: 3px;
-    color: #6a808b;
+    background: var(--fill-2);
+    color: var(--text-2);
     display: inline-block;
-    transition: background 0.3s ease;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    transition: background var(--fast), color var(--fast);
     white-space: nowrap;
   }
 
   .wrapperHoverable:hover {
-    background: #d2d8dc;
-    color: #17394d;
+    background: var(--fill-3);
+    color: var(--text);
   }
 
-  /* Sizes */
-
-  .wrapperTiny {
-    font-size: 12px;
-    line-height: 20px;
-    padding: 0px 6px;
-  }
-
-  .wrapperSmall {
-    font-size: 12px;
-    line-height: 20px;
-    padding: 2px 8px;
-  }
-
-  .wrapperMedium {
-    line-height: 20px;
-    padding: 6px 12px;
-  }
+  @include mixins.chip-sizes;
 
   /* Statuses */
 
   .wrapperDueSoon {
-    background: #f2711c;
-    color: #fff;
+    background: var(--warning-soft);
+    color: var(--warning);
   }
 
   .wrapperOverdue {
-    background: #db2828;
-    color: #fff;
+    background: var(--danger-soft);
+    color: var(--danger);
   }
 
   .wrapperCompleted {
-    background: #21ba45;
-    color: #fff;
+    background: var(--success-soft);
+    color: var(--success);
   }
 }

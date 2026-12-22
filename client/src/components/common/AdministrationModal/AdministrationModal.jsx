@@ -3,15 +3,14 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
-import React, { useCallback, useState } from 'react';
-import classNames from 'classnames';
+import React, { useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Modal, Tab } from 'semantic-ui-react';
 
 import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import { useClosableModal } from '../../../hooks';
+import SettingsLayout from '../SettingsLayout';
 import UsersPane from './UsersPane';
 import SmtpPane from './SmtpPane';
 import WebhooksPane from './WebhooksPane';
@@ -23,15 +22,10 @@ const AdministrationModal = React.memo(() => {
 
   const dispatch = useDispatch();
   const [t] = useTranslation();
-  const [activeTabIndex, setActiveTabIndex] = useState(0);
 
   const handleClose = useCallback(() => {
     dispatch(entryActions.closeModal());
   }, [dispatch]);
-
-  const handleTabChange = useCallback((_, { activeIndex }) => {
-    setActiveTabIndex(activeIndex);
-  }, []);
 
   const [ClosableModal] = useClosableModal();
 
@@ -58,26 +52,9 @@ const AdministrationModal = React.memo(() => {
     render: () => <WebhooksPane />,
   });
 
-  const isUsersPaneActive = activeTabIndex === 0;
-
   return (
-    <ClosableModal
-      closeIcon
-      size={isUsersPaneActive ? 'large' : 'small'}
-      centered={false}
-      className={classNames(isUsersPaneActive && styles.wrapperUsers)}
-      onClose={handleClose}
-    >
-      <Modal.Content>
-        <Tab
-          menu={{
-            secondary: true,
-            pointing: true,
-          }}
-          panes={panes}
-          onTabChange={handleTabChange}
-        />
-      </Modal.Content>
+    <ClosableModal closeIcon centered={false} className={styles.wrapper} onClose={handleClose}>
+      <SettingsLayout title={t('common.administration', { context: 'title' })} panes={panes} />
     </ClosableModal>
   );
 });

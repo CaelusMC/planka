@@ -4,70 +4,71 @@
  */
 
 :global(#app) {
-  .modal {
-    width: 520px !important;
-    max-width: 96vw !important;
-  }
-
   .content {
-    padding: 24px 28px 28px !important;
-  }
-
-  .title {
-    color: #17394d;
-    font-size: 17px;
-    font-weight: 700;
-    margin: 0 0 18px;
-  }
-
-  .groups {
-    columns: 2;
-    column-gap: 28px;
+    padding: 24px 28px 28px;
   }
 
   .group {
     break-inside: avoid;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
 
   .groupTitle {
-    color: #8c8c8c;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    margin-bottom: 8px;
-    text-transform: uppercase;
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 6px;
   }
 
-  .row {
-    align-items: baseline;
-    display: flex;
-    gap: 10px;
-    margin-bottom: 7px;
+  .groups {
+    column-gap: 36px;
+    columns: 2;
+
+    @media (width < 560px) {
+      columns: 1;
+    }
+  }
+
+  .key {
+    background: var(--fill-2);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 20px;
+    min-width: 22px;
+    padding: 0 6px;
+    text-align: center;
   }
 
   .keys {
     display: inline-flex;
     flex: none;
     gap: 3px;
-    width: 92px;
-  }
-
-  .key {
-    background: var(--surface-sunken, rgba(0, 0, 0, 0.06));
-    border: 1px solid var(--alpha-navy-10, rgba(0, 0, 0, 0.12));
-    border-radius: 4px;
-    color: #6b808c;
-    font-family: inherit;
-    font-size: 11px;
-    line-height: 1.4;
-    min-width: 18px;
-    padding: 1px 5px;
-    text-align: center;
   }
 
   .label {
-    color: #6b808c;
-    font-size: 13px;
+    flex: 1 1 auto;
+  }
+
+  .modal {
+    max-width: calc(100vw - 32px);
+    width: 580px;
+  }
+
+  .row {
+    align-items: center;
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 12px;
+    min-height: 32px;
+  }
+
+  .title {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 20px;
   }
 }

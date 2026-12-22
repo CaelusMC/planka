@@ -83,19 +83,16 @@ const StoryContent = React.memo(({ cardId }) => {
         {labelIds.length > 0 && (
           <span className={styles.labels}>
             {labelIds.map((labelId) => (
-              <span key={labelId} className={classNames(styles.attachment, styles.attachmentLeft)}>
+              <span key={labelId} className={styles.attachment}>
                 <LabelChip id={labelId} size="tiny" />
               </span>
             ))}
           </span>
         )}
         {customFieldValueIds.length > 0 && (
-          <span className={classNames(styles.labels)}>
+          <span className={styles.labels}>
             {customFieldValueIds.map((customFieldValueId) => (
-              <span
-                key={customFieldValueId}
-                className={classNames(styles.attachment, styles.attachmentLeft)}
-              >
+              <span key={customFieldValueId} className={styles.attachment}>
                 <CustomFieldValueChip id={customFieldValueId} size="tiny" />
               </span>
             ))}
@@ -111,7 +108,7 @@ const StoryContent = React.memo(({ cardId }) => {
               <span
                 className={classNames(
                   styles.attachment,
-                  styles.attachmentLeft,
+
                   styles.notification,
                 )}
               >
@@ -119,7 +116,7 @@ const StoryContent = React.memo(({ cardId }) => {
               </span>
             )}
             {listName && (
-              <span className={classNames(styles.attachment, styles.attachmentLeft)}>
+              <span className={styles.attachment}>
                 <span className={styles.attachmentContent}>
                   <Icon name="columns" />
                   {listName}
@@ -127,7 +124,7 @@ const StoryContent = React.memo(({ cardId }) => {
               </span>
             )}
             {attachmentsTotal > 0 && (
-              <span className={classNames(styles.attachment, styles.attachmentLeft)}>
+              <span className={styles.attachment}>
                 <span className={styles.attachmentContent}>
                   <Icon name="attach" />
                   {attachmentsTotal}
@@ -135,7 +132,7 @@ const StoryContent = React.memo(({ cardId }) => {
               </span>
             )}
             {withAge && card.createdAt && (
-              <span className={classNames(styles.attachment, styles.attachmentLeft)}>
+              <span className={styles.attachment}>
                 <span className={styles.attachmentContent}>
                   <Icon name="history" />
                   <TimeAgo date={card.createdAt} />

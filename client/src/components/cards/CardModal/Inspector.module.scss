@@ -1,0 +1,182 @@
+/*!
+ * Copyright (c) 2024 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+@use "../../../styles/mixins";
+
+:global(#app) {
+  .action {
+    @include mixins.bar-button;
+
+    color: var(--text);
+    font-weight: 400;
+    gap: 10px;
+    justify-content: flex-start;
+    margin: 0 -8px;
+    min-width: 0;
+    width: calc(100% + 16px);
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    @media (width < 768px) {
+      background: var(--fill-1);
+      margin: 0;
+      max-width: 100%;
+      width: auto;
+    }
+  }
+
+  .actionDanger:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+
+    .actionIcon {
+      color: inherit;
+    }
+  }
+
+  .actionIcon {
+    color: var(--text-2);
+  }
+
+  .actionText {
+    @include mixins.ellipsis;
+  }
+
+  .addButton {
+    @include mixins.icon-button(24px);
+  }
+
+  .addRow {
+    align-items: center;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    color: var(--text-2);
+    cursor: pointer;
+    display: flex;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    height: 32px;
+    justify-content: space-between;
+    margin: 0 -8px;
+    padding: 0 6px 0 8px;
+    transition: background var(--fast), color var(--fast);
+    width: calc(100% + 16px);
+
+    &:hover {
+      background: var(--fill-2);
+      color: var(--text);
+    }
+  }
+
+  .addRowIcon {
+    margin-right: 4px;
+  }
+
+  .group {
+    & + .group {
+      border-top: 1px solid var(--line);
+      margin-top: 14px;
+      padding-top: 12px;
+    }
+
+    @media (width < 768px) {
+      & + .group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+    }
+  }
+
+  .groupTitle {
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 28px;
+
+    @media (width < 768px) {
+      flex: 0 0 100%;
+    }
+  }
+
+  .list {
+    align-items: center;
+    background: var(--fill-2);
+    border: none;
+    border-radius: var(--radius-s);
+    color: var(--text);
+    display: flex;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    gap: 8px;
+    height: 32px;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    padding: 0 10px;
+    width: 100%;
+  }
+
+  .listIcon {
+    color: var(--text-2);
+  }
+
+  .listName {
+    @include mixins.ellipsis;
+  }
+
+  .listSelectable {
+    cursor: pointer;
+    transition: background var(--fast);
+
+    &:hover {
+      background: var(--fill-3);
+    }
+  }
+
+  .property {
+    margin-bottom: 6px;
+  }
+
+  .propertyHeader {
+    align-items: center;
+    color: var(--text-2);
+    display: flex;
+    font-size: 12px;
+    font-weight: 500;
+    height: 28px;
+    justify-content: space-between;
+  }
+
+  .propertyValue {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 28px;
+  }
+
+  .sticky {
+    padding: 20px 20px 20px;
+    position: sticky;
+    top: 0;
+  }
+
+  .wrapper {
+    background: var(--fill-1);
+    border-radius: 0 var(--radius-l) var(--radius-l) 0;
+    min-width: 0;
+
+    @media (width < 768px) {
+      background: transparent;
+    }
+  }
+}

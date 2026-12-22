@@ -51,55 +51,46 @@ const Item = React.memo(({ id, index, isCompletedVisible, onCompletedVisibleTogg
           <div
             {...draggableProps} // eslint-disable-line react/jsx-props-no-spreading
             ref={innerRef}
-            className={classNames(styles.wrapper, styles.wrapperDragging)}
+            className={classNames(styles.wrapper, isDragging && styles.wrapperDragging)}
           >
-            <div className={styles.moduleWrapper}>
-              <Icon name="check square outline" className={styles.moduleIcon} />
-              {/* eslint-disable-next-line react/jsx-props-no-spreading */}
-              <div {...dragHandleProps}>
-                <div
-                  className={classNames(
-                    styles.moduleHeader,
-                    withActions && styles.moduleHeaderWithActions,
-                    taskList.hideCompletedTasks && canEdit && styles.both,
-                  )}
-                >
-                  {taskList.isPersisted && withActions && (
-                    <div className={classNames(styles.actions)}>
-                      {taskList.hideCompletedTasks && (
-                        <Tooltip
-                          content={t(
-                            isCompletedVisible ? 'common.hideCompletedTasks' : 'action.showActive',
-                          )}
+            {/* eslint-disable-next-line react/jsx-props-no-spreading */}
+            <div {...dragHandleProps}>
+              <div className={styles.moduleHeader}>
+                {taskList.isPersisted && withActions && (
+                  <div className={styles.actions}>
+                    {taskList.hideCompletedTasks && (
+                      <Tooltip
+                        content={t(
+                          isCompletedVisible ? 'common.hideCompletedTasks' : 'action.showActive',
+                        )}
+                      >
+                        <Button
+                          className={styles.button}
+                          onClick={handleToggleCompletedVisibleClick}
                         >
-                          <Button
-                            className={styles.button}
-                            onClick={handleToggleCompletedVisibleClick}
-                          >
-                            <Icon
-                              fitted
-                              name={isCompletedVisible ? 'eye slash' : 'eye'}
-                              size="small"
-                            />
+                          <Icon
+                            fitted
+                            name={isCompletedVisible ? 'eye slash' : 'eye'}
+                            size="small"
+                          />
+                        </Button>
+                      </Tooltip>
+                    )}
+                    {canEdit && (
+                      <EditPopup taskListId={taskList.id}>
+                        <Tooltip content={t('action.edit', { context: 'title' })}>
+                          <Button className={styles.button}>
+                            <Icon fitted name="pencil" size="small" />
                           </Button>
                         </Tooltip>
-                      )}
-                      {canEdit && (
-                        <EditPopup taskListId={taskList.id}>
-                          <Tooltip content={t('action.edit', { context: 'title' })}>
-                            <Button className={styles.button}>
-                              <Icon fitted name="pencil" size="small" />
-                            </Button>
-                          </Tooltip>
-                        </EditPopup>
-                      )}
-                    </div>
-                  )}
-                  <span className={styles.moduleHeaderTitle}>{taskList.name}</span>
-                </div>
+                      </EditPopup>
+                    )}
+                  </div>
+                )}
+                <span className={styles.moduleHeaderTitle}>{taskList.name}</span>
               </div>
-              <TaskList id={id} isCompletedVisible={isCompletedVisible} />
             </div>
+            <TaskList id={id} isCompletedVisible={isCompletedVisible} />
           </div>
         );
 

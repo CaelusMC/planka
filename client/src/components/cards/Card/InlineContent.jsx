@@ -57,19 +57,17 @@ const InlineContent = React.memo(({ cardId }) => {
   return (
     <div className={styles.wrapper}>
       <span className={styles.attachments}>
-        <UserAvatar withCreatorIndicator id={card.creatorUserId} />
+        <UserAvatar withCreatorIndicator id={card.creatorUserId} size="tiny" />
       </span>
       {(notificationsTotal > 0 || listName) && (
         <span className={styles.attachments}>
           {notificationsTotal > 0 && (
-            <span
-              className={classNames(styles.attachment, styles.attachmentLeft, styles.notification)}
-            >
+            <span className={classNames(styles.attachment, styles.notification)}>
               {notificationsTotal}
             </span>
           )}
           {listName && (
-            <span className={classNames(styles.attachment, styles.attachmentLeft)}>
+            <span className={styles.attachment}>
               <span className={styles.attachmentContent}>
                 <Icon name="columns" />
                 {listName}
@@ -81,7 +79,7 @@ const InlineContent = React.memo(({ cardId }) => {
       {labelIds.length > 0 && (
         <span className={classNames(styles.attachments, styles.hidable)}>
           {labelIds.map((labelId) => (
-            <span key={labelId} className={classNames(styles.attachment, styles.attachmentLeft)}>
+            <span key={labelId} className={styles.attachment}>
               <LabelChip id={labelId} size="tiny" />
             </span>
           ))}

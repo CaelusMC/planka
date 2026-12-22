@@ -4,26 +4,23 @@
  */
 
 import React from 'react';
-import classNames from 'classnames';
+import { useTranslation } from 'react-i18next';
 
 import Filters from './Filters';
 import RightSide from './RightSide';
 
 import styles from './HomeActions.module.scss';
 
-const HomeActions = React.memo(() => (
-  <div className={styles.wrapper}>
-    <div className={styles.content}>
-      <div className={styles.actions}>
-        <div className={classNames(styles.action, styles.actionFilters)}>
-          <Filters />
-        </div>
-        <div className={classNames(styles.action, styles.actionRightSide)}>
-          <RightSide />
-        </div>
-      </div>
+const HomeActions = React.memo(() => {
+  const [t] = useTranslation();
+
+  return (
+    <div className={styles.wrapper}>
+      <h1 className={styles.title}>{t('common.projects')}</h1>
+      <Filters />
+      <RightSide />
     </div>
-  </div>
-));
+  );
+});
 
 export default HomeActions;
