@@ -4,6 +4,8 @@
  */
 
 import { call, put, select } from 'redux-saga/effects';
+import toast from 'react-hot-toast';
+import { replace } from '../../../lib/redux-router';
 
 import request from '../request';
 import requests from '../requests';
@@ -11,10 +13,58 @@ import selectors from '../../../selectors';
 import actions from '../../../actions';
 import api from '../../../api';
 import i18n from '../../../i18n';
+import { getDiscordMessageKey, parseDiscordAuthResult } from '../../../utils/discord-auth-result';
 import { removeAccessToken } from '../../../utils/access-token-storage';
 import { forgetBoardViews } from '../../../utils/board-view-memory';
 import { forgetListScrolls } from '../../../utils/list-scroll-memory';
 import { removeLoginRedirect, setLoginRedirect } from '../../../utils/login-redirect-storage';
+import Paths from '../../../constants/Paths';
+import ToastTypes from '../../../constants/ToastTypes';
+
+function* showDiscordAuthMessage(params) {
+  yield call(toast, {
+    params,
+    type: ToastTypes.MESSAGE,
+  });
+}
+
+// A linking that went through Discord ends in a full page load, and its outcome
+// arrives in the address
+function* handleDiscordAuthResult() {
+  const result = yield call(parseDiscordAuthResult, window.location.search);
+
+  if (!result) {
+    return;
+  }
+
+  yield put(replace(Paths.ROOT));
+
+  if (result.isLinked) {
+    yield call(showDiscordAuthMessage, {
+      messageKey: 'common.discordAccountLinkedSuccessfully',
+      isPositive: true,
+    });
+  } else if (result.errorCode) {
+    yield call(showDiscordAuthMessage, {
+      messageKey: getDiscordMessageKey(result.errorCode),
+    });
+  }
+}
+
+export function* linkDiscordAccount() {
+  let url;
+  try {
+    ({ item: url } = yield call(request, api.linkDiscordAccount));
+  } catch {
+    yield call(showDiscordAuthMessage, {
+      messageKey: getDiscordMessageKey('failed'),
+    });
+
+    return;
+  }
+
+  window.location.assign(url);
+}
 
 export function* initializeCore() {
   const { item: bootstrap } = yield call(request, api.getBootstrap); // TODO: handle error
@@ -79,6 +129,8 @@ export function* initializeCore() {
       notificationServices,
     ),
   );
+
+  yield call(handleDiscordAuthResult);
 }
 
 export function* changeCoreLanguage(language) {
@@ -161,5 +213,6 @@ export default {
   toggleEditMode,
   focusBoardFilter,
   updateHomeView,
+  linkDiscordAccount,
   logout,
 };

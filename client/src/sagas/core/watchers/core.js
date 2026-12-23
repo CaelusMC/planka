@@ -20,6 +20,7 @@ export default function* coreWatchers() {
     takeEvery(EntryActionTypes.HOME_VIEW_UPDATE, ({ payload: { value } }) =>
       services.updateHomeView(value),
     ),
+    takeEvery(EntryActionTypes.DISCORD_ACCOUNT_LINK, () => services.linkDiscordAccount()),
     takeEvery(EntryActionTypes.LOGOUT, ({ payload: { revokeAccessToken } }) =>
       services.logout(revokeAccessToken),
     ),

@@ -18,6 +18,7 @@ import EditUserUsernameStep from '../EditUserUsernameStep';
 import EditUserEmailStep from '../EditUserEmailStep';
 import EditUserPasswordStep from '../EditUserPasswordStep';
 import UserAvatar from '../UserAvatar';
+import DiscordSection from './DiscordSection';
 
 import styles from './AccountPane.module.scss';
 
@@ -113,6 +114,7 @@ const AccountPane = React.memo(() => {
           )}
         </>
       )}
+      <DiscordSection />
     </Tab.Pane>
   );
 });

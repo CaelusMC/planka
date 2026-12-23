@@ -170,6 +170,20 @@
     top: 0;
   }
 
+  .valueButton {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    font-family: inherit;
+    padding: 0;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
   .wrapper {
     background: var(--fill-1);
     border-radius: 0 var(--radius-l) var(--radius-l) 0;

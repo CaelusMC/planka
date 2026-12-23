@@ -9,6 +9,7 @@ import { useSelector } from 'react-redux';
 import selectors from '../../../selectors';
 import { HomeViews } from '../../../constants/Enums';
 import HomeActions from '../HomeActions';
+import Dashboard from './Dashboard';
 import GridProjectsView from './GridProjectsView';
 import GroupedProjectsView from './GroupedProjectsView';
 
@@ -32,6 +33,7 @@ const Home = React.memo(() => {
 
   return (
     <div className={styles.wrapper}>
+      <Dashboard />
       <HomeActions />
       <View />
     </div>

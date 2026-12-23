@@ -15,6 +15,8 @@ import styles from './SelectOrderStep.module.scss';
 
 export const LABEL_BY_ORDER = {
   [CardOrders.POSITION]: 'common.manualOrder',
+  [CardOrders.PRIORITY_DESC]: 'common.priorityDescOrder',
+  [CardOrders.PRIORITY_ASC]: 'common.priorityAscOrder',
   [CardOrders.DUE_DATE]: 'common.dueDateOrder',
   [CardOrders.NAME]: 'common.nameOrder',
   [CardOrders.NEWEST]: 'common.newestOrder',

@@ -24,10 +24,16 @@ module.exports = function defineCurrentUserHook(sails) {
       httpOnlyToken: httpOnlyToken || null,
     });
 
-  const getUserByApiKey = (apiKey) => {
-    const apiKeyHash = sails.helpers.utils.hash(apiKey);
+  const getUserByApiKey = (apiKey) => sails.helpers.utils.resolveApiKey(apiKey);
 
-    return User.qm.getOneActiveByApiKeyHash(apiKeyHash);
+  // Leaves the request without a user and lets `is-authenticated` say why
+  const handleAccessUnavailable = (error, req) => {
+    if (error.code !== 'accessUnavailable') {
+      throw error;
+    }
+
+    req.isAccessUnavailable = true;
+    return null;
   };
 
   return {
@@ -58,7 +64,7 @@ module.exports = function defineCurrentUserHook(sails) {
                 const sessionAndUser = await getSessionAndUserByAccessToken(
                   accessToken,
                   httpOnlyToken,
-                );
+                ).tolerate((error) => handleAccessUnavailable(error, req));
 
                 if (sessionAndUser) {
                   const { session, user } = sessionAndUser;
@@ -79,7 +85,9 @@ module.exports = function defineCurrentUserHook(sails) {
                 }
               }
             } else if (apiKey) {
-              const user = await getUserByApiKey(apiKey);
+              const user = await getUserByApiKey(apiKey).tolerate((error) =>
+                handleAccessUnavailable(error, req),
+              );
 
               if (user) {
                 if (user.language) {
@@ -105,7 +113,7 @@ module.exports = function defineCurrentUserHook(sails) {
               const sessionAndUser = await getSessionAndUserByAccessToken(
                 accessToken,
                 httpOnlyToken,
-              );
+              ).tolerate((error) => handleAccessUnavailable(error, req));
 
               if (sessionAndUser) {
                 const { session, user } = sessionAndUser;
@@ -119,7 +127,9 @@ module.exports = function defineCurrentUserHook(sails) {
               const { [API_KEY_HEADER_NAME]: apiKey } = req.headers;
 
               if (apiKey) {
-                const user = await getUserByApiKey(apiKey);
+                const user = await getUserByApiKey(apiKey).tolerate((error) =>
+                  handleAccessUnavailable(error, req),
+                );
 
                 if (user) {
                   req.currentUser = user;

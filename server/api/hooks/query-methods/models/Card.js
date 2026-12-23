@@ -40,11 +40,13 @@ const getByListId = async (listId, { exceptIdOrIds, sort = ['position', 'id'] } 
 
 const getByEndlessListId = async (
   listId,
-  { before, search, userIds, labelIds, excludedLabelIds },
+  { before, search, userIds, labelIds, excludedLabelIds, priorities },
 ) => {
   const hasExcludedLabelIds = excludedLabelIds && excludedLabelIds.length > 0;
 
-  if (search || userIds || labelIds || hasExcludedLabelIds) {
+  const hasPriorities = priorities && priorities.length > 0;
+
+  if (search || userIds || labelIds || hasExcludedLabelIds || hasPriorities) {
     if (userIds && userIds.length === 0) {
       return [];
     }
@@ -125,6 +127,15 @@ const getByEndlessListId = async (
         WHERE excluded_card_label.card_id = card.id
           AND excluded_card_label.label_id IN (${inValues.join(', ')})
       )`;
+    }
+
+    if (hasPriorities) {
+      const inValues = priorities.map((priority) => {
+        queryValues.push(priority);
+        return `$${queryValues.length}`;
+      });
+
+      query += ` AND COALESCE(card.priority, 'none') IN (${inValues.join(', ')})`;
     }
 
     // Must match the cursor built from the last returned card, otherwise the

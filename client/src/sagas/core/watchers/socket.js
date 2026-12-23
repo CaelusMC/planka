@@ -29,6 +29,10 @@ const createSocketEventsChannel = () =>
       emit(entryActions.handleBootstrapUpdate(item));
     };
 
+    const handleDashboardInvalidate = () => {
+      emit(entryActions.handleDashboardInvalidate());
+    };
+
     const handleConfigUpdate = ({ item }) => {
       emit(entryActions.handleConfigUpdate(item));
     };
@@ -300,6 +304,8 @@ const createSocketEventsChannel = () =>
 
     socket.on('bootstrapUpdate', handleBootstrapUpdate);
 
+    socket.on('dashboardInvalidate', handleDashboardInvalidate);
+
     socket.on('configUpdate', handleConfigUpdate);
 
     socket.on('webhookCreate', handleWebhookCreate);
@@ -396,6 +402,8 @@ const createSocketEventsChannel = () =>
       socket.off('logout', handleLogout);
 
       socket.off('bootstrapUpdate', handleBootstrapUpdate);
+
+      socket.off('dashboardInvalidate', handleDashboardInvalidate);
 
       socket.off('configUpdate', handleConfigUpdate);
 

@@ -98,6 +98,8 @@ const getOneActiveByApiKeyHash = (apiKeyHash) =>
     isDeactivated: false,
   });
 
+const getOneByDiscordId = (discordId) => User.findOne({ discordId });
+
 const updateOne = async (criteria, values) => {
   const { activeUsersLimit } = await InternalConfig.qm.getOneMain();
   const enforceActiveLimit = values.isDeactivated === false && activeUsersLimit !== null;
@@ -200,6 +202,7 @@ module.exports = {
   getOneByEmail,
   getOneActiveByEmailOrUsername,
   getOneActiveByApiKeyHash,
+  getOneByDiscordId,
   updateOne,
   deleteOne,
 };

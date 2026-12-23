@@ -16,6 +16,7 @@ const bytes = require('bytes');
 const sails = require('sails');
 
 const version = require('../version');
+const { getRecheckSeconds } = require('../utils/discord');
 
 const envToNumber = (value) => {
   if (!value) {
@@ -165,6 +166,20 @@ module.exports.custom = {
   appriseBlockedSchemas: envToArray(process.env.APPRISE_BLOCKED_SCHEMAS),
 
   gravatarBaseUrl: process.env.GRAVATAR_BASE_URL,
+
+  discordAuthEnabled: process.env.DISCORD_AUTH_ENABLED === 'true',
+  discordAuthEnforced: process.env.DISCORD_AUTH_ENFORCE === 'true',
+  discordClientId: process.env.DISCORD_CLIENT_ID,
+  discordClientSecret: process.env.DISCORD_CLIENT_SECRET,
+  discordRedirectUri: process.env.DISCORD_REDIRECT_URI,
+  discordGuildId: process.env.DISCORD_GUILD_ID,
+  discordAllowedRoleIds: envToArray(process.env.DISCORD_ALLOWED_ROLE_IDS),
+  discordMembershipRecheckSeconds: getRecheckSeconds(
+    process.env.DISCORD_MEMBERSHIP_RECHECK_SECONDS,
+  ),
+  discordTokenEncryptionKey: process.env.DISCORD_TOKEN_ENCRYPTION_KEY,
+  discordApiBaseUrl: 'https://discord.com/api/v10',
+  discordAuthorizeUrl: 'https://discord.com/oauth2/authorize',
 
   /* Internal */
 

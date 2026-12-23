@@ -62,6 +62,12 @@
  *                 nullable: true
  *                 description: Whether the due date is completed
  *                 example: false
+ *               priority:
+ *                 type: string
+ *                 enum: [urgent, high, medium, low]
+ *                 nullable: true
+ *                 description: Priority of the card, `null` for none
+ *                 example: high
  *               stopwatch:
  *                 type: object
  *                 required:
@@ -153,6 +159,12 @@ module.exports = {
       type: 'boolean',
       allowNull: true,
     },
+    priority: {
+      type: 'string',
+      isNotEmptyString: true,
+      isIn: Object.values(Card.Priorities),
+      allowNull: true,
+    },
     stopwatch: {
       type: 'json',
       custom: isStopwatch,
@@ -198,6 +210,7 @@ module.exports = {
       'description',
       'dueDate',
       'isDueCompleted',
+      'priority',
       'stopwatch',
     ]);
 

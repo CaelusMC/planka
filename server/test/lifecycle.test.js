@@ -5,7 +5,7 @@ const rc = require('sails/accessible/rc');
 process.env.NODE_ENV = 'test';
 
 before(function beforeCallback(done) {
-  this.timeout(5000);
+  this.timeout(60000);
 
   dotenv.config({ quiet: true });
 

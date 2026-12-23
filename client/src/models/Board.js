@@ -8,6 +8,7 @@ import { attr, fk, many } from 'redux-orm';
 import BaseModel from './BaseModel';
 import buildSearchParts from '../utils/build-search-parts';
 import filterCardLabels from '../utils/filter-card-labels';
+import filterCardPriorities from '../utils/filter-card-priorities';
 import { isListKanban } from '../utils/record-helpers';
 import { recallBoardView } from '../utils/board-view-memory';
 import ActionTypes from '../constants/ActionTypes';
@@ -70,6 +71,9 @@ export default class extends BaseModel {
     filterUsers: many('User', 'filterBoards'),
     filterLabels: many('Label', 'filterBoards'),
     filterExcludedLabels: many('Label', 'filterExcludedBoards'),
+    filterPriorities: attr({
+      getDefault: () => [],
+    }),
     filterNoMember: attr({
       getDefault: () => false,
     }),
@@ -312,6 +316,12 @@ export default class extends BaseModel {
         });
 
         break;
+      case ActionTypes.PRIORITIES_FILTER_IN_BOARD_UPDATE:
+        Board.withId(payload.boardId).update({
+          filterPriorities: payload.priorities,
+        });
+
+        break;
       case ActionTypes.NO_MEMBER_TO_BOARD_FILTER_SET: {
         const boardModel = Board.withId(payload.boardId);
         boardModel.filterUsers.clear();
@@ -439,6 +449,8 @@ export default class extends BaseModel {
     if (filterLabelIds.length > 0 || filterExcludedLabelIds.length > 0) {
       cardModels = filterCardLabels(cardModels, filterLabelIds, filterExcludedLabelIds);
     }
+
+    cardModels = filterCardPriorities(cardModels, this.filterPriorities);
 
     // The three filters below are independent of one another and compose: a
     // board can be narrowed to unassigned cards AND to a set of lists at the

@@ -64,6 +64,13 @@
  *         schema:
  *           type: string
  *           example: 1357158568008091268,1357158568008091269
+ *       - name: priorities
+ *         in: query
+ *         required: false
+ *         description: Comma-separated priorities to filter by, `none` for cards without one
+ *         schema:
+ *           type: string
+ *           example: urgent,high,none
  *     responses:
  *       200:
  *         description: Cards retrieved successfully
@@ -179,6 +186,9 @@ const isBefore = (value) => {
   return true;
 };
 
+const isPriorities = (value) =>
+  _.difference(value.split(','), [...Object.values(Card.Priorities), 'none']).length === 0;
+
 module.exports = {
   inputs: {
     listId: {
@@ -197,6 +207,11 @@ module.exports = {
     userIds: idsInput,
     labelIds: idsInput,
     excludedLabelIds: idsInput,
+    priorities: {
+      type: 'string',
+      maxLength: 128,
+      custom: isPriorities,
+    },
   },
 
   exits: {
@@ -282,6 +297,7 @@ module.exports = {
       userIds: filterUserIds,
       labelIds: filterLabelIds,
       excludedLabelIds: filterExcludedLabelIds,
+      priorities: inputs.priorities && _.uniq(inputs.priorities.split(',')),
     });
 
     const cardIds = sails.helpers.utils.mapRecords(cards);

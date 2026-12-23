@@ -59,6 +59,7 @@ const isFilterMeaningful = (filter) =>
     (filter.labelIds && filter.labelIds.length > 0) ||
     (filter.excludedLabelIds && filter.excludedLabelIds.length > 0) ||
     (filter.listIds && filter.listIds.length > 0) ||
+    (filter.priorities && filter.priorities.length > 0) ||
     !!filter.noMember ||
     (filter.search && filter.search.length > 0));
 
@@ -70,6 +71,7 @@ const normalizeFilter = (filter) => ({
   search: filter.search || '',
   excludedLabelIds: filter.excludedLabelIds || [],
   listIds: filter.listIds || [],
+  priorities: filter.priorities || [],
   noMember: !!filter.noMember,
 });
 

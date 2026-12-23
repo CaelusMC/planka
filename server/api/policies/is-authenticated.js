@@ -5,6 +5,10 @@
 
 module.exports = async function isAuthenticated(req, res, proceed) {
   if (!req.currentUser) {
+    if (req.isAccessUnavailable) {
+      return res.serviceUnavailable('Access cannot be verified right now');
+    }
+
     // TODO: provide separate error for API keys?
     return res.unauthorized('Access token is missing, invalid or expired');
   }

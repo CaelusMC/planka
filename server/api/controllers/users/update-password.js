@@ -141,7 +141,8 @@ module.exports = {
     }
 
     if (inputs.id === currentUser.id) {
-      const isCurrentPasswordValid = await bcrypt.compare(inputs.currentPassword, user.password);
+      const isCurrentPasswordValid =
+        !!user.password && (await bcrypt.compare(inputs.currentPassword, user.password));
 
       if (!isCurrentPasswordValid) {
         throw Errors.INVALID_CURRENT_PASSWORD;

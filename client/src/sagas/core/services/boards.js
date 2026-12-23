@@ -225,6 +225,13 @@ export function* searchInCurrentBoard(value) {
   yield put(actions.searchInBoard(boardId, value, currentListId));
 }
 
+export function* updatePrioritiesFilterInCurrentBoard(priorities) {
+  const { boardId } = yield select(selectors.selectPath);
+  const currentListId = yield select(selectors.selectCurrentListId);
+
+  yield put(actions.updatePrioritiesFilterInBoard(boardId, priorities, currentListId));
+}
+
 export function* deleteBoard(id) {
   const currentBoard = yield select(selectors.selectCurrentBoard);
 
@@ -285,6 +292,7 @@ export default {
   updateBoardView,
   updateViewInCurrentBoard,
   searchInCurrentBoard,
+  updatePrioritiesFilterInCurrentBoard,
   deleteBoard,
   handleBoardDelete,
   setNoMemberToFilterInCurrentBoard,

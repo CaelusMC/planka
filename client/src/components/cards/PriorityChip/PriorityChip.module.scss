@@ -1,0 +1,53 @@
+/*!
+ * Copyright (c) 2024 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+:global(#app) {
+  // The text is the level's colour pulled towards the text colour of the theme,
+  // which keeps even the yellow one readable on light and on dark
+  .wrapper {
+    align-items: center;
+    background: color-mix(in srgb, var(--priority) 16%, transparent);
+    border-radius: 6px;
+    color: color-mix(in srgb, var(--priority) 45%, var(--text));
+    display: inline-flex;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .icon {
+    color: color-mix(in srgb, var(--priority) 80%, var(--text));
+    font-size: 1em;
+  }
+
+  .wrapperTiny {
+    font-size: 12px;
+    gap: 3px;
+    line-height: 20px;
+    padding: 0 6px 0 4px;
+  }
+
+  .wrapperSmall {
+    font-size: 13px;
+    gap: 4px;
+    line-height: 28px;
+    padding: 0 10px 0 8px;
+  }
+
+  .wrapperUrgent {
+    --priority: #ef4444;
+  }
+
+  .wrapperHigh {
+    --priority: #f97316;
+  }
+
+  .wrapperMedium {
+    --priority: #eab308;
+  }
+
+  .wrapperLow {
+    --priority: #3b82f6;
+  }
+}

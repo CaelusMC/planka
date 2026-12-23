@@ -3,6 +3,8 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+const { isEnabled, isEnforced } = require('../../../utils/discord');
+
 module.exports = {
   sync: true,
 
@@ -27,6 +29,11 @@ module.exports = {
         activeUsersLimit: inputs.internalConfig.activeUsersLimit,
         customerPanelUrl: sails.config.custom.customerPanelUrl,
       });
+    }
+
+    if (isEnabled()) {
+      data.isDiscordAuthEnabled = true;
+      data.isDiscordAuthEnforced = isEnforced();
     }
 
     if (sails.config.custom.demoMode) {

@@ -1,0 +1,75 @@
+/*!
+ * Copyright (c) 2024 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+@use "../../../../styles/mixins";
+
+:global(#app) {
+  .context {
+    @include mixins.ellipsis;
+
+    color: var(--text-2);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .empty {
+    color: var(--text-2);
+    margin: 0;
+    padding: 20px 0;
+  }
+
+  .facts {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+
+    @media only screen and (width < 768px) {
+      flex-basis: 100%;
+      justify-content: flex-start;
+    }
+  }
+
+  .list {
+    list-style: none;
+    margin: 0 -8px;
+    padding: 0;
+  }
+
+  .name {
+    @include mixins.ellipsis;
+
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  .row {
+    align-items: center;
+    border-radius: var(--radius-s);
+    color: var(--text);
+    display: flex;
+    gap: 4px 12px;
+    padding: 7px 8px;
+    transition: background var(--fast);
+
+    &:hover {
+      background: var(--fill-1);
+      color: var(--text);
+    }
+
+    @media only screen and (width < 768px) {
+      flex-wrap: wrap;
+    }
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 180px;
+    flex-direction: column;
+    min-width: 0;
+  }
+}

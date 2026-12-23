@@ -16,7 +16,7 @@ const HomeActions = React.memo(() => {
 
   return (
     <div className={styles.wrapper}>
-      <h1 className={styles.title}>{t('common.projects')}</h1>
+      <h2 className={styles.title}>{t('common.projectsAndBoards')}</h2>
       <Filters />
       <RightSide />
     </div>

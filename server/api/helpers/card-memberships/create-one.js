@@ -61,6 +61,8 @@ module.exports = {
       inputs.request,
     );
 
+    sails.helpers.dashboard.invalidate(inputs.board.id);
+
     const webhooks = await Webhook.qm.getAll();
 
     sails.helpers.utils.sendWebhooks.with({

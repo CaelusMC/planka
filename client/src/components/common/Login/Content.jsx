@@ -4,10 +4,10 @@
  */
 
 import isEmail from 'validator/lib/isEmail';
-import React, { useCallback, useEffect, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation, Trans } from 'react-i18next';
-import { Form, Message } from 'semantic-ui-react';
+import { Button, Form, Message } from 'semantic-ui-react';
 import { useDidUpdate, usePrevious, useToggle } from '../../../lib/hooks';
 import { Input } from '../../../lib/custom-ui';
 
@@ -17,6 +17,8 @@ import actions from '../../../actions';
 import { useForm, useNestedRef } from '../../../hooks';
 import { isUsername } from '../../../utils/validator';
 import AccessTokenSteps from '../../../constants/AccessTokenSteps';
+import Config from '../../../constants/Config';
+import DiscordIcon from '../DiscordIcon';
 import TermsModal from './TermsModal';
 import TotpChallengeModal from './TotpChallengeModal';
 
@@ -27,6 +29,13 @@ import styles from './Content.module.scss';
 const createMessage = (error) => {
   if (!error) {
     return error;
+  }
+
+  if (error.messageKey) {
+    return {
+      type: 'error',
+      content: error.messageKey,
+    };
   }
 
   switch (error.message) {
@@ -59,6 +68,21 @@ const createMessage = (error) => {
       return {
         type: 'error',
         content: 'common.usernameAlreadyInUse',
+      };
+    case 'Discord login required':
+      return {
+        type: 'error',
+        content: 'common.discordLoginRequired',
+      };
+    case 'Discord unavailable':
+      return {
+        type: 'warning',
+        content: 'common.discordUnavailable',
+      };
+    case 'Invalid Discord login ticket':
+      return {
+        type: 'error',
+        content: 'common.discordLoginExpired',
       };
     case 'Active users limit reached':
       return {
@@ -121,6 +145,12 @@ const Content = React.memo(() => {
 
   const message = useMemo(() => createMessage(error), [error]);
   const [focusPasswordFieldState, focusPasswordField] = useToggle();
+  const [isLeavingForDiscord, setIsLeavingForDiscord] = useState(false);
+
+  // While Discord is mandatory the password is only for the emergency account
+  const [isPasswordFormOpened, setIsPasswordFormOpened] = useState(
+    !bootstrap.isDiscordAuthEnforced,
+  );
 
   const [emailOrUsernameFieldRef, handleEmailOrUsernameFieldRef] = useNestedRef('inputRef');
   const [passwordFieldRef, handlePasswordFieldRef] = useNestedRef('inputRef');
@@ -150,9 +180,41 @@ const Content = React.memo(() => {
     dispatch(entryActions.clearAuthenticateError());
   }, [dispatch]);
 
+  const handleDiscordClick = useCallback(() => {
+    setIsLeavingForDiscord(true);
+    window.location.assign(`${Config.BASE_PATH}/api/auth/discord`);
+  }, []);
+
+  const handlePasswordFormOpen = useCallback(() => {
+    setIsPasswordFormOpened(true);
+  }, []);
+
   useEffect(() => {
-    emailOrUsernameFieldRef.current.focus();
-  }, [emailOrUsernameFieldRef]);
+    if (
+      isPasswordFormOpened &&
+      !(bootstrap.isDiscordAuthEnabled && !bootstrap.isDiscordAuthEnforced)
+    ) {
+      emailOrUsernameFieldRef.current.focus();
+    }
+  }, [
+    bootstrap.isDiscordAuthEnabled,
+    bootstrap.isDiscordAuthEnforced,
+    isPasswordFormOpened,
+    emailOrUsernameFieldRef,
+  ]);
+
+  // Coming back with the browser's own button restores the page as it was left
+  useEffect(() => {
+    const handlePageShow = () => {
+      setIsLeavingForDiscord(false);
+    };
+
+    window.addEventListener('pageshow', handlePageShow);
+
+    return () => {
+      window.removeEventListener('pageshow', handlePageShow);
+    };
+  }, []);
 
   useDidUpdate(() => {
     if (wasSubmitting && !isSubmitting && error) {
@@ -200,48 +262,77 @@ const Content = React.memo(() => {
               onDismiss={handleMessageDismiss}
             />
           )}
-          <Form size="large" onSubmit={handleSubmit}>
-            <div className={styles.field}>
-              <label htmlFor="emailOrUsername" className={styles.fieldLabel}>
-                {t('common.emailOrUsername')}
-              </label>
-              <Input
+          {bootstrap.isDiscordAuthEnabled && (
+            <>
+              <Button
                 fluid
-                ref={handleEmailOrUsernameFieldRef}
-                id="emailOrUsername"
-                name="emailOrUsername"
-                value={data.emailOrUsername}
-                maxLength={256}
-                readOnly={isSubmitting}
-                className={styles.input}
-                onChange={handleFieldChange}
-              />
-            </div>
-            <div className={styles.field}>
-              <label htmlFor="password" className={styles.fieldLabel}>
-                {t('common.password')}
-              </label>
-              <Input.Password
+                type="button"
+                size="large"
+                loading={isLeavingForDiscord || (isSubmitting && !data.password)}
+                disabled={isLeavingForDiscord || isSubmitting}
+                className={styles.discordButton}
+                onClick={handleDiscordClick}
+              >
+                <DiscordIcon className={styles.discordIcon} />
+                {t('action.logInWithDiscord')}
+              </Button>
+              {isPasswordFormOpened ? (
+                <div className={styles.separator}>{t('common.or')}</div>
+              ) : (
+                <button
+                  type="button"
+                  className={styles.passwordFormButton}
+                  onClick={handlePasswordFormOpen}
+                >
+                  {t('action.logInAsAdministrator')}
+                </button>
+              )}
+            </>
+          )}
+          {isPasswordFormOpened && (
+            <Form size="large" onSubmit={handleSubmit}>
+              <div className={styles.field}>
+                <label htmlFor="emailOrUsername" className={styles.fieldLabel}>
+                  {t('common.emailOrUsername')}
+                </label>
+                <Input
+                  fluid
+                  ref={handleEmailOrUsernameFieldRef}
+                  id="emailOrUsername"
+                  name="emailOrUsername"
+                  value={data.emailOrUsername}
+                  maxLength={256}
+                  readOnly={isSubmitting}
+                  className={styles.input}
+                  onChange={handleFieldChange}
+                />
+              </div>
+              <div className={styles.field}>
+                <label htmlFor="password" className={styles.fieldLabel}>
+                  {t('common.password')}
+                </label>
+                <Input.Password
+                  fluid
+                  ref={handlePasswordFieldRef}
+                  id="password"
+                  name="password"
+                  value={data.password}
+                  maxLength={256}
+                  readOnly={isSubmitting}
+                  className={styles.input}
+                  onChange={handleFieldChange}
+                />
+              </div>
+              <Form.Button
                 fluid
-                ref={handlePasswordFieldRef}
-                id="password"
-                name="password"
-                value={data.password}
-                maxLength={256}
-                readOnly={isSubmitting}
-                className={styles.input}
-                onChange={handleFieldChange}
+                primary
+                className={styles.submitButton}
+                content={t('action.logIn')}
+                loading={isSubmitting}
+                disabled={isSubmitting}
               />
-            </div>
-            <Form.Button
-              fluid
-              primary
-              className={styles.submitButton}
-              content={t('action.logIn')}
-              loading={isSubmitting}
-              disabled={isSubmitting}
-            />
-          </Form>
+            </Form>
+          )}
         </div>
         <p className={styles.poweredBy}>
           <span>CaelusMC © 2026</span>

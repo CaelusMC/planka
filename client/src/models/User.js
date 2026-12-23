@@ -95,6 +95,12 @@ export default class extends BaseModel {
     totpRecoveryCodesRemaining: attr(),
     isDeactivated: attr(),
     lockedFieldNames: attr(),
+    isPasswordless: attr(),
+    discordId: attr(),
+    discordUsername: attr(),
+    discordDisplayName: attr(),
+    discordAccessStatus: attr(),
+    discordAvatarUrl: attr(),
     isAvatarUpdating: attr({
       getDefault: () => false,
     }),

@@ -104,13 +104,19 @@ const SecurityPane = React.memo(() => {
         </>
       ) : (
         <>
-          <p className={styles.intro}>{t('common.twoFactor_intro')}</p>
-          <Button
-            primary
-            icon="shield"
-            content={t('action.enable2fa')}
-            onClick={handleEnableClick}
-          />
+          <p className={styles.intro}>
+            {t(
+              user.isPasswordless ? 'common.twoFactorIsManagedOnDiscord' : 'common.twoFactor_intro',
+            )}
+          </p>
+          {!user.isPasswordless && (
+            <Button
+              primary
+              icon="shield"
+              content={t('action.enable2fa')}
+              onClick={handleEnableClick}
+            />
+          )}
         </>
       )}
 

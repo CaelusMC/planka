@@ -3,6 +3,8 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+const { buildAvatarUrl } = require('../../../utils/discord');
+
 module.exports = {
   sync: true,
 
@@ -30,6 +32,8 @@ module.exports = {
         'termsAcceptedAt',
         'totpSecret',
         'totpRecoveryCodes',
+        'discordAvatar',
+        'discordLastVerifiedAt',
       ]),
       avatar: inputs.record.avatar && {
         url: `${sails.config.custom.baseUrl}/user-avatars/${inputs.record.avatar.uploadedFileId}/original.${inputs.record.avatar.extension}`,
@@ -47,6 +51,12 @@ module.exports = {
       data.gravatarUrl = gravatarUrl;
     }
 
+    const discordAvatarUrl = buildAvatarUrl(inputs.record);
+
+    if (discordAvatarUrl) {
+      data.discordAvatarUrl = discordAvatarUrl;
+    }
+
     if (inputs.user) {
       const isForCurrentUser = inputs.record.id === inputs.user.id;
       const isForAdmin = inputs.user.role === User.Roles.ADMIN;
@@ -59,6 +69,13 @@ module.exports = {
           lockedFieldNames.push('email', 'password', 'role', 'name', 'username');
         } else if (isDefaultAdmin) {
           lockedFieldNames.push('email', 'password', 'name', 'role', 'username');
+        }
+
+        // An account created by a Discord login has no password to confirm these
+        // changes with
+        if (isForCurrentUser && !inputs.record.password) {
+          lockedFieldNames.push('email', 'password', 'username');
+          data.isPasswordless = true;
         }
 
         Object.assign(data, {

@@ -136,6 +136,15 @@ const searchInBoard = (id, value, currentListId) => ({
   },
 });
 
+const updatePrioritiesFilterInBoard = (boardId, priorities, currentListId) => ({
+  type: ActionTypes.PRIORITIES_FILTER_IN_BOARD_UPDATE,
+  payload: {
+    boardId,
+    priorities,
+    currentListId,
+  },
+});
+
 const deleteBoard = (id) => ({
   type: ActionTypes.BOARD_DELETE,
   payload: {
@@ -173,6 +182,7 @@ export default {
   handleBoardUpdate,
   updateBoardContext,
   searchInBoard,
+  updatePrioritiesFilterInBoard,
   deleteBoard,
   handleBoardDelete,
 };

@@ -22,6 +22,11 @@ export const AutoLogoutModes = {
   HOURS_12: '12h',
 };
 
+export const DashboardScopes = {
+  PERSONAL: 'personal',
+  OVERVIEW: 'overview',
+};
+
 export const HomeViews = {
   GRID_PROJECTS: 'gridProjects',
   GROUPED_PROJECTS: 'groupedProjects',
@@ -71,6 +76,13 @@ export const BoardContexts = {
 export const BoardMembershipRoles = {
   EDITOR: 'editor',
   VIEWER: 'viewer',
+};
+
+export const CardPriorities = {
+  URGENT: 'urgent',
+  HIGH: 'high',
+  MEDIUM: 'medium',
+  LOW: 'low',
 };
 
 export const LabelFilterModes = {

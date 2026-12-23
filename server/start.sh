@@ -162,6 +162,8 @@ load_secret SECRET_KEY
 load_secret DEFAULT_ADMIN_PASSWORD
 load_secret S3_SECRET_ACCESS_KEY
 load_secret SMTP_PASSWORD
+load_secret DISCORD_CLIENT_SECRET
+load_secret DISCORD_TOKEN_ENCRYPTION_KEY
 
 ensure_runtime_directories
 

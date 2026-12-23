@@ -14,6 +14,7 @@ import markdownToText from '../../../utils/markdown-to-text';
 import { BoardViews } from '../../../constants/Enums';
 import UserAvatar from '../../users/UserAvatar';
 import LabelChip from '../../labels/LabelChip';
+import PriorityChip from '../PriorityChip';
 
 import styles from './InlineContent.module.scss';
 
@@ -59,11 +60,16 @@ const InlineContent = React.memo(({ cardId }) => {
       <span className={styles.attachments}>
         <UserAvatar withCreatorIndicator id={card.creatorUserId} size="tiny" />
       </span>
-      {(notificationsTotal > 0 || listName) && (
+      {(notificationsTotal > 0 || listName || card.priority) && (
         <span className={styles.attachments}>
           {notificationsTotal > 0 && (
             <span className={classNames(styles.attachment, styles.notification)}>
               {notificationsTotal}
+            </span>
+          )}
+          {card.priority && (
+            <span className={styles.attachment}>
+              <PriorityChip value={card.priority} size="tiny" />
             </span>
           )}
           {listName && (

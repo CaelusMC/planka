@@ -7,6 +7,7 @@ import ActionTypes from '../constants/ActionTypes';
 
 const initialState = {
   isInitializing: true,
+  isAccessUnavailable: false,
   bootstrap: null,
 };
 
@@ -48,6 +49,11 @@ export default (state = initialState, { type, payload }) => {
       return {
         ...state,
         bootstrap: payload.bootstrap,
+      };
+    case ActionTypes.ACCESS_AVAILABILITY_CHANGE:
+      return {
+        ...state,
+        isAccessUnavailable: payload.isUnavailable,
       };
     case ActionTypes.USER_UPDATE_HANDLE:
       if (payload.bootstrap) {

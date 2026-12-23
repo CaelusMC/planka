@@ -3,8 +3,12 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+import { WEIGHT_BY_PRIORITY } from '../constants/CardPriorities';
+
 export const CardOrders = {
   POSITION: 'position',
+  PRIORITY_DESC: 'priorityDesc',
+  PRIORITY_ASC: 'priorityAsc',
   DUE_DATE: 'dueDate',
   NAME: 'name',
   NEWEST: 'newest',
@@ -20,7 +24,11 @@ const compareDueDates = (a, b) => {
   return a.dueDate - b.dueDate;
 };
 
+const getWeight = ({ priority }) => WEIGHT_BY_PRIORITY[priority] || 0;
+
 const COMPARATOR_BY_ORDER = {
+  [CardOrders.PRIORITY_DESC]: (a, b) => getWeight(b) - getWeight(a),
+  [CardOrders.PRIORITY_ASC]: (a, b) => getWeight(a) - getWeight(b),
   [CardOrders.DUE_DATE]: compareDueDates,
   [CardOrders.NAME]: (a, b) => collator.compare(a.name, b.name),
   // A card that is still being created has no date yet, and is the newest there is

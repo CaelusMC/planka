@@ -7,6 +7,9 @@ export const selectIsSocketDisconnected = ({ socket: { isDisconnected } }) => is
 
 export const selectIsInitializing = ({ common: { isInitializing } }) => isInitializing;
 
+export const selectIsAccessUnavailable = ({ common: { isAccessUnavailable } }) =>
+  isAccessUnavailable;
+
 export const selectBootstrap = ({ common: { bootstrap } }) => bootstrap;
 
 export const selectActiveUsersLimit = (state) => selectBootstrap(state).activeUsersLimit;
@@ -26,6 +29,7 @@ export const selectSmtpTestState = ({ ui: { smtpTestState } }) => smtpTestState;
 
 export default {
   selectIsSocketDisconnected,
+  selectIsAccessUnavailable,
   selectIsInitializing,
   selectBootstrap,
   selectActiveUsersLimit,

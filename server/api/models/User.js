@@ -215,6 +215,14 @@ const ProjectOrders = {
   BY_CREATION_TIME: 'byCreationTime',
 };
 
+const DiscordAccessStatuses = {
+  AUTHORIZED: 'authorized',
+  // Left the guild or lost the last allowed role
+  DISABLED: 'disabled',
+  // Discord no longer vouches for the account until the next login
+  UNVERIFIED: 'unverified',
+};
+
 const LANGUAGES = [
   'ar-YE',
   'bg-BG',
@@ -270,6 +278,11 @@ const PRIVATE_FIELD_NAMES = [
   'apiKeyCreatedAt',
   'totpSecret',
   'totpRecoveryCodes',
+  'discordId',
+  'discordUsername',
+  'discordDisplayName',
+  'discordAccessStatus',
+  'discordLastVerifiedAt',
 ];
 
 const TWO_FACTOR_VISIBLE_FIELD_NAMES = [
@@ -309,6 +322,7 @@ module.exports = {
   HomeViews,
   ProjectOrders,
   AutoLogoutModes,
+  DiscordAccessStatuses,
   LANGUAGES,
   PRIVATE_FIELD_NAMES,
   PERSONAL_FIELD_NAMES,
@@ -462,6 +476,40 @@ module.exports = {
     totpRecoveryCodes: {
       type: 'json',
       columnName: 'totp_recovery_codes',
+    },
+    discordId: {
+      type: 'string',
+      isNotEmptyString: true,
+      allowNull: true,
+      columnName: 'discord_id',
+    },
+    discordUsername: {
+      type: 'string',
+      isNotEmptyString: true,
+      allowNull: true,
+      columnName: 'discord_username',
+    },
+    discordDisplayName: {
+      type: 'string',
+      isNotEmptyString: true,
+      allowNull: true,
+      columnName: 'discord_display_name',
+    },
+    discordAvatar: {
+      type: 'string',
+      isNotEmptyString: true,
+      allowNull: true,
+      columnName: 'discord_avatar',
+    },
+    discordAccessStatus: {
+      type: 'string',
+      isIn: Object.values(DiscordAccessStatuses),
+      allowNull: true,
+      columnName: 'discord_access_status',
+    },
+    discordLastVerifiedAt: {
+      type: 'ref',
+      columnName: 'discord_last_verified_at',
     },
 
     //  ╔═╗╔╦╗╔╗ ╔═╗╔╦╗╔═╗

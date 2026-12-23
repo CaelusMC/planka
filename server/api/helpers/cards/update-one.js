@@ -302,6 +302,8 @@ module.exports = {
           inputs.request,
         );
 
+        sails.helpers.dashboard.invalidate([inputs.board.id, card.boardId]);
+
         // TODO: add transfer action
       } else {
         sails.sockets.broadcast(
@@ -312,6 +314,8 @@ module.exports = {
           },
           inputs.request,
         );
+
+        sails.helpers.dashboard.invalidate(card.boardId);
 
         if (values.list) {
           await sails.helpers.actions.createOne.with({

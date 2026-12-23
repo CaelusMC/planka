@@ -93,6 +93,13 @@ const updateHomeView = (value) => ({
   },
 });
 
+const changeAccessAvailability = (isUnavailable) => ({
+  type: ActionTypes.ACCESS_AVAILABILITY_CHANGE,
+  payload: {
+    isUnavailable,
+  },
+});
+
 const logout = () => ({
   type: ActionTypes.LOGOUT,
   payload: {},
@@ -121,6 +128,7 @@ export default {
   toggleEditMode,
   focusBoardFilter,
   updateHomeView,
+  changeAccessAvailability,
   logout,
   showAutoLogoutWarning,
   dismissAutoLogoutWarning,

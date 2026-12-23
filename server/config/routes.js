@@ -152,10 +152,19 @@ const protectedStaticDirServer = (prefix, getPathSegment) => async (req, res, ne
     return res.sendStatus(401);
   }
 
-  const sessionAndUser = await sails.helpers.utils.resolveAccessToken.with({
-    accessToken,
-    httpOnlyToken: httpOnlyToken || null,
-  });
+  let sessionAndUser;
+  try {
+    sessionAndUser = await sails.helpers.utils.resolveAccessToken.with({
+      accessToken,
+      httpOnlyToken: httpOnlyToken || null,
+    });
+  } catch (error) {
+    if (error.code !== 'accessUnavailable') {
+      throw error;
+    }
+
+    return res.sendStatus(503);
+  }
 
   if (!sessionAndUser) {
     return res.sendStatus(401);
@@ -183,6 +192,13 @@ module.exports.routes = {
   'POST /api/access-tokens/accept-terms': 'access-tokens/accept-terms',
   'POST /api/access-tokens/revoke-pending-token': 'access-tokens/revoke-pending-token',
   'DELETE /api/access-tokens/me': 'access-tokens/delete',
+
+  'GET /api/auth/discord': 'discord-auth/start',
+  'GET /api/auth/discord/callback': 'discord-auth/callback',
+  'POST /api/auth/discord/exchange': 'discord-auth/exchange',
+  'POST /api/auth/discord/link': 'discord-auth/link',
+
+  'GET /api/dashboard': 'dashboard/show',
 
   'GET /api/users': 'users/index',
   'POST /api/users': 'users/create',

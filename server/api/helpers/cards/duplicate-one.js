@@ -178,6 +178,7 @@ module.exports = {
         'description',
         'dueDate',
         'isDueCompleted',
+        'priority',
         'stopwatch',
         'isClosed',
       ]),
@@ -286,6 +287,8 @@ module.exports = {
       },
       inputs.request,
     );
+
+    sails.helpers.dashboard.invalidate(card.boardId);
 
     const webhooks = await Webhook.qm.getAll();
 

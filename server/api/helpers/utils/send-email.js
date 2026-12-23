@@ -3,6 +3,8 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+const { isPlaceholderEmail } = require('../../../utils/discord');
+
 module.exports = {
   inputs: {
     transporter: {
@@ -24,6 +26,11 @@ module.exports = {
   },
 
   async fn(inputs) {
+    // Accounts created by a Discord login have no address until someone sets one
+    if (isPlaceholderEmail(inputs.to)) {
+      return;
+    }
+
     try {
       const info = await inputs.transporter.sendMail(inputs);
 

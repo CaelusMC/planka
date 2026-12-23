@@ -16,6 +16,7 @@ import { isListArchiveOrTrash } from '../../../utils/record-helpers';
 import { BoardMembershipRoles, BoardViews } from '../../../constants/Enums';
 import TaskList from './TaskList';
 import DueDateChip from '../DueDateChip';
+import PriorityChip from '../PriorityChip';
 import StopwatchChip from '../StopwatchChip';
 import TimeAgo from '../../common/TimeAgo';
 import UserAvatar from '../../users/UserAvatar';
@@ -113,6 +114,7 @@ const ProjectContent = React.memo(({ cardId }) => {
   );
 
   const hasInformation =
+    card.priority ||
     card.description ||
     card.dueDate ||
     card.stopwatch ||
@@ -177,6 +179,11 @@ const ProjectContent = React.memo(({ cardId }) => {
               {notificationsTotal > 0 && (
                 <span className={classNames(styles.attachment, styles.notification)}>
                   {notificationsTotal}
+                </span>
+              )}
+              {card.priority && (
+                <span className={styles.attachment}>
+                  <PriorityChip value={card.priority} size="tiny" />
                 </span>
               )}
               {card.dueDate && (

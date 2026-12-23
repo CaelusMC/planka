@@ -107,6 +107,7 @@
 
 const bcrypt = require('bcrypt');
 
+const { isEmergencyUser, isEnforced } = require('../../../utils/discord');
 const { isEmailOrUsername } = require('../../../utils/validators');
 const { getRemoteAddress } = require('../../../utils/remote-address');
 
@@ -122,6 +123,12 @@ const Errors = {
   },
   TERMS_ACCEPTANCE_REQUIRED: {
     termsAcceptanceRequired: 'Terms acceptance required',
+  },
+  DISCORD_LOGIN_REQUIRED: {
+    discordLoginRequired: 'Discord login required',
+  },
+  DISCORD_UNAVAILABLE: {
+    discordUnavailable: 'Discord unavailable',
   },
   RATE_LIMIT_EXCEEDED: {
     rateLimitExceeded: 'Rate limit exceeded',
@@ -155,6 +162,12 @@ module.exports = {
     },
     invalidPassword: {
       responseType: 'unauthorized',
+    },
+    discordLoginRequired: {
+      responseType: 'forbidden',
+    },
+    discordUnavailable: {
+      responseType: 'serviceUnavailable',
     },
     rateLimitExceeded: {
       responseType: 'conflict',
@@ -214,7 +227,8 @@ module.exports = {
         : Errors.INVALID_CREDENTIALS;
     }
 
-    const isPasswordValid = await bcrypt.compare(inputs.password, user.password);
+    const isPasswordValid =
+      !!user.password && (await bcrypt.compare(inputs.password, user.password));
 
     if (!isPasswordValid) {
       sails.log.warn(`Invalid password! (IP: ${remoteAddress})`);
@@ -222,6 +236,20 @@ module.exports = {
       throw sails.config.custom.showDetailedAuthErrors
         ? Errors.INVALID_PASSWORD
         : Errors.INVALID_CREDENTIALS;
+    }
+
+    // Only somebody who knows the password gets to see any of these
+    if (!user.discordId && isEnforced() && !isEmergencyUser(user)) {
+      throw Errors.DISCORD_LOGIN_REQUIRED;
+    }
+
+    switch (await sails.helpers.discord.ensureAccess(user)) {
+      case 'allowed':
+        break;
+      case 'unavailable':
+        throw Errors.DISCORD_UNAVAILABLE;
+      default:
+        throw Errors.DISCORD_LOGIN_REQUIRED;
     }
 
     return sails.helpers.accessTokens.handleSteps

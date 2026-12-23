@@ -48,6 +48,19 @@
     max-width: 190px;
   }
 
+  .filterPriority {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    padding: 0;
+
+    &:hover {
+      opacity: 0.75;
+    }
+  }
+
   .search {
     flex: 0 0 auto;
     transition: width var(--medium);

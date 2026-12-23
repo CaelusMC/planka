@@ -23,6 +23,7 @@ export default class extends BaseModel {
     isDueCompleted: attr(),
     stopwatch: attr(),
     isClosed: attr(),
+    priority: attr(),
     commentsTotal: attr({
       getDefault: () => 0,
     }),
@@ -338,6 +339,23 @@ export default class extends BaseModel {
         }
 
         cardModel.update(payload.data);
+
+        break;
+      }
+      case ActionTypes.CARD_UPDATE__FAILURE: {
+        const cardModel = Card.withId(payload.id);
+
+        // Only what is still the value that was refused: somebody else may have
+        // chosen another one in the meantime
+        if (
+          cardModel &&
+          payload.prevPriority !== undefined &&
+          cardModel.priority === payload.priority
+        ) {
+          cardModel.update({
+            priority: payload.prevPriority,
+          });
+        }
 
         break;
       }

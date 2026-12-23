@@ -19,8 +19,10 @@ import { BoardMembershipRoles, CardTypes, ListTypes } from '../../../constants/E
 import CreationDetailsStep from './CreationDetailsStep';
 import MoreActionsStep from './MoreActionsStep';
 import DueDateChip from '../DueDateChip';
+import PriorityChip from '../PriorityChip';
 import StopwatchChip from '../StopwatchChip';
 import EditDueDateStep from '../EditDueDateStep';
+import EditPriorityStep from '../EditPriorityStep';
 import EditStopwatchStep from '../EditStopwatchStep';
 import ConfirmationStep from '../../common/ConfirmationStep';
 import UserAvatar from '../../users/UserAvatar';
@@ -183,6 +185,7 @@ const Inspector = React.memo(({ className }) => {
   const LabelsPopup = usePopupInClosableContext(LabelsStep);
   const ListsPopup = usePopupInClosableContext(ListsStep);
   const EditDueDatePopup = usePopupInClosableContext(EditDueDateStep);
+  const EditPriorityPopup = usePopupInClosableContext(EditPriorityStep);
   const EditStopwatchPopup = usePopupInClosableContext(EditStopwatchStep);
   const AddTaskListPopup = usePopupInClosableContext(AddTaskListStep);
   const AddAttachmentPopup = usePopupInClosableContext(AddAttachmentStep);
@@ -321,6 +324,27 @@ const Inspector = React.memo(({ className }) => {
           )}
           {labelIds.length === 0 && canEdit && (
             <LabelsPopup {...labelsPopupProps}>{renderAddRow(t('common.labels'))}</LabelsPopup>
+          )}
+          {card.priority && (
+            <div className={styles.property}>
+              <div className={styles.propertyHeader}>{t('common.priority')}</div>
+              <div className={styles.propertyValue}>
+                {canEdit ? (
+                  <EditPriorityPopup cardId={card.id}>
+                    <button type="button" className={styles.valueButton}>
+                      <PriorityChip value={card.priority} />
+                    </button>
+                  </EditPriorityPopup>
+                ) : (
+                  <PriorityChip value={card.priority} />
+                )}
+              </div>
+            </div>
+          )}
+          {!card.priority && canEdit && (
+            <EditPriorityPopup cardId={card.id}>
+              {renderAddRow(t('common.priority'))}
+            </EditPriorityPopup>
           )}
           {isProject && card.dueDate && (
             <div className={styles.property}>

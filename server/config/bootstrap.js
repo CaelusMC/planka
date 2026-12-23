@@ -5,6 +5,8 @@
  * A function that runs just before your Sails app gets lifted.
  */
 
+const { getInvalidVariables } = require('../utils/discord');
+
 // The value our own example compose file ships. Anyone who copied that file
 // and never read the paragraph next to it is running with a signing key that
 // is published in our documentation — which means anyone can mint a token for
@@ -62,6 +64,38 @@ const checkSecretKey = () => {
     warn(`SECRET_KEY is shorter than ${MIN_SECRET_KEY_LENGTH} characters.`, [
       `It is ${secretKey.length}. A short key is a guessable key, and guessing it`,
       'means forging sessions. Generate a proper one:  openssl rand -hex 32',
+    ]);
+  }
+};
+
+const checkDiscordAuth = () => {
+  const { custom } = sails.config;
+
+  if (!custom.discordAuthEnabled) {
+    return;
+  }
+
+  const invalidVariables = getInvalidVariables();
+
+  if (invalidVariables.length > 0) {
+    banner('CONFIGURATION', 'Discord login stays off: its configuration is incomplete.', [
+      `Missing or invalid: ${invalidVariables.join(', ')}`,
+    ]);
+
+    return;
+  }
+
+  if (custom.discordAuthEnforced && !custom.defaultAdminEmail) {
+    banner('CONFIGURATION', 'DISCORD_AUTH_ENFORCE is ignored without DEFAULT_ADMIN_EMAIL.', [
+      'That account is the only one that can still sign in with a password while',
+      'Discord is mandatory. Without it nobody could get in during an outage.',
+    ]);
+  }
+
+  if (!custom.discordTokenEncryptionKey) {
+    banner('CONFIGURATION', 'DISCORD_TOKEN_ENCRYPTION_KEY is not set.', [
+      'Discord tokens are encrypted with a key derived from SECRET_KEY instead.',
+      'Generate a dedicated one with:  openssl rand -hex 32',
     ]);
   }
 };
@@ -141,5 +175,6 @@ const reportRefusedSocketOrigins = () => {
 
 module.exports.bootstrap = async () => {
   checkSecretKey();
+  checkDiscordAuth();
   reportRefusedSocketOrigins();
 };

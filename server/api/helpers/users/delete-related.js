@@ -25,6 +25,10 @@ module.exports = {
       userId: userIdOrIds,
     });
 
+    await DiscordCredential.qm.delete({
+      userId: userIdOrIds,
+    });
+
     await ProjectFavorite.qm.delete({
       userId: userIdOrIds,
     });

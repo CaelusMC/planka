@@ -18,8 +18,11 @@ import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import { useNestedRef } from '../../../hooks';
 import { BoardViews, LabelFilterModes } from '../../../constants/Enums';
+import { NO_PRIORITY } from '../../../constants/CardPriorities';
 import UserAvatar from '../../users/UserAvatar';
 import BoardMembershipsStep from '../../board-memberships/BoardMembershipsStep';
+import PrioritiesStep from '../../cards/PrioritiesStep';
+import PriorityChip from '../../cards/PriorityChip';
 import LabelChip from '../../labels/LabelChip';
 import LabelsStep from '../../labels/LabelsStep';
 import ListsFilterStep from '../../lists/ListsFilterStep';
@@ -71,6 +74,7 @@ const Filters = React.memo(() => {
   const excludedLabelIds = useSelector(selectors.selectFilterExcludedLabelIdsForCurrentBoard);
   const listIds = useSelector(selectors.selectFilterListIdsForCurrentBoard);
   const currentUserId = useSelector(selectors.selectCurrentUserId);
+  const priorities = board.filterPriorities;
 
   const withCurrentUserSelector = useSelector(
     (state) => !!selectors.selectCurrentUserMembershipForCurrentBoard(state),
@@ -144,9 +148,10 @@ const Filters = React.memo(() => {
       search: board.search || '',
       excludedLabelIds,
       listIds,
+      priorities,
       noMember: !!board.filterNoMember,
     }),
-    [board.filterNoMember, board.search, excludedLabelIds, labelIds, listIds, userIds],
+    [board.filterNoMember, board.search, excludedLabelIds, labelIds, listIds, priorities, userIds],
   );
 
   const hasFilter =
@@ -154,6 +159,7 @@ const Filters = React.memo(() => {
     labelIds.length > 0 ||
     excludedLabelIds.length > 0 ||
     listIds.length > 0 ||
+    priorities.length > 0 ||
     !!board.filterNoMember ||
     currentFilter.search.length > 0;
 
@@ -180,6 +186,7 @@ const Filters = React.memo(() => {
         sameIds(item.labelIds || [], currentFilter.labelIds) &&
         sameIds(item.excludedLabelIds || [], currentFilter.excludedLabelIds) &&
         sameIds(item.listIds || [], currentFilter.listIds) &&
+        sameIds(item.priorities || [], currentFilter.priorities) &&
         !!item.noMember === currentFilter.noMember &&
         (item.search || '') === currentFilter.search,
     );
@@ -247,6 +254,22 @@ const Filters = React.memo(() => {
       invalidateLastFilter();
     },
     [dispatch, invalidateLastFilter],
+  );
+
+  const handlePriorityToggle = useCallback(
+    (priority) => {
+      if (priorities.includes(priority)) {
+        dispatch(
+          entryActions.updatePrioritiesFilterInCurrentBoard(
+            priorities.filter((value) => value !== priority),
+          ),
+        );
+        invalidateLastFilter();
+      } else {
+        dispatch(entryActions.updatePrioritiesFilterInCurrentBoard([...priorities, priority]));
+      }
+    },
+    [priorities, dispatch, invalidateLastFilter],
   );
 
   const handleLabelClick = useCallback(
@@ -328,6 +351,10 @@ const Filters = React.memo(() => {
       dispatch(entryActions.removeListFromFilterInCurrentBoard(listId));
     });
 
+    if (priorities.length > 0) {
+      dispatch(entryActions.updatePrioritiesFilterInCurrentBoard([]));
+    }
+
     if (board.filterNoMember) {
       dispatch(entryActions.removeNoMemberFromFilterInCurrentBoard());
     }
@@ -346,6 +373,7 @@ const Filters = React.memo(() => {
     excludedLabelIds,
     labelIds,
     listIds,
+    priorities,
     userIds,
   ]);
 
@@ -373,6 +401,10 @@ const Filters = React.memo(() => {
       (filter.listIds || []).forEach((listId) => {
         dispatch(entryActions.addListToFilterInCurrentBoard(listId));
       });
+
+      if (filter.priorities && filter.priorities.length > 0) {
+        dispatch(entryActions.updatePrioritiesFilterInCurrentBoard(filter.priorities));
+      }
 
       if (filter.search) {
         debouncedSearch.cancel();
@@ -436,6 +468,7 @@ const Filters = React.memo(() => {
 
   const BoardMembershipsPopup = usePopup(BoardMembershipsStep);
   const LabelsPopup = usePopup(LabelsStep);
+  const PrioritiesPopup = usePopup(PrioritiesStep);
   const ListsFilterPopup = usePopup(ListsFilterStep);
   const SaveFilterPopup = usePopup(SaveFilterStep);
   const SavedFiltersPopup = usePopup(SavedFiltersStep);
@@ -522,6 +555,38 @@ const Filters = React.memo(() => {
           <span key={labelId} className={styles.filterItem}>
             <LabelChip id={labelId} size="small" isExcluded onClick={handleLabelClick} />
           </span>
+        ))}
+      </div>
+      <div className={styles.filter}>
+        <PrioritiesPopup
+          currentValues={priorities}
+          title="common.filterByPriority"
+          onSelect={handlePriorityToggle}
+        >
+          <button
+            type="button"
+            className={classNames(
+              styles.filterButton,
+              priorities.length > 0 && styles.filterButtonActive,
+            )}
+          >
+            <Icon fitted name="flag checkered" />
+            {t('common.priority')}
+          </button>
+        </PrioritiesPopup>
+        {priorities.map((priority) => (
+          <button
+            key={priority}
+            type="button"
+            className={priority === NO_PRIORITY ? styles.filterChip : styles.filterPriority}
+            onClick={() => handlePriorityToggle(priority)}
+          >
+            {priority === NO_PRIORITY ? (
+              t('common.noPriority')
+            ) : (
+              <PriorityChip value={priority} size="tiny" />
+            )}
+          </button>
         ))}
       </div>
       {isListView && (

@@ -32,6 +32,7 @@
  *         - stopwatch
  *         - commentsTotal
  *         - isClosed
+ *         - priority
  *         - listChangedAt
  *         - createdAt
  *         - updatedAt
@@ -120,6 +121,12 @@
  *           default: false
  *           description: Whether the card is closed
  *           example: false
+ *         priority:
+ *           type: string
+ *           enum: [urgent, high, medium, low]
+ *           nullable: true
+ *           description: Priority of the card, `null` for none
+ *           example: high
  *         listChangedAt:
  *           type: string
  *           format: date-time
@@ -145,8 +152,16 @@ const Types = {
   STORY: 'story',
 };
 
+const Priorities = {
+  URGENT: 'urgent',
+  HIGH: 'high',
+  MEDIUM: 'medium',
+  LOW: 'low',
+};
+
 module.exports = {
   Types,
+  Priorities,
 
   attributes: {
     //  ╔═╗╦═╗╦╔╦╗╦╔╦╗╦╦  ╦╔═╗╔═╗
@@ -192,6 +207,11 @@ module.exports = {
       type: 'boolean',
       defaultsTo: false,
       columnName: 'is_closed',
+    },
+    priority: {
+      type: 'string',
+      isIn: Object.values(Priorities),
+      allowNull: true,
     },
     listChangedAt: {
       type: 'ref',

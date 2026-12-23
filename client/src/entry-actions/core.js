@@ -35,6 +35,11 @@ const updateHomeView = (value) => ({
   },
 });
 
+const linkDiscordAccount = () => ({
+  type: EntryActionTypes.DISCORD_ACCOUNT_LINK,
+  payload: {},
+});
+
 const logout = (revokeAccessToken = true) => ({
   type: EntryActionTypes.LOGOUT,
   payload: {
@@ -52,6 +57,7 @@ export default {
   toggleEditMode,
   focusBoardFilter,
   updateHomeView,
+  linkDiscordAccount,
   logout,
   dismissAutoLogoutWarning,
 };

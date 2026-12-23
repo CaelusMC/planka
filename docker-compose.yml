@@ -108,6 +108,21 @@ services:
       # - SMTP_PASSWORD__FILE=/run/secrets/smtp_password
       # - SMTP_FROM="Demo Demo" <demo@demo.demo>
 
+      # Discord login, see README.md. The values come from .env, see .env.example.
+      - DISCORD_AUTH_ENABLED=${DISCORD_AUTH_ENABLED:-false}
+      - DISCORD_AUTH_ENFORCE=${DISCORD_AUTH_ENFORCE:-false}
+      - DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID:-}
+      - DISCORD_CLIENT_SECRET=${DISCORD_CLIENT_SECRET:-}
+      # Optionally store in secrets - then DISCORD_CLIENT_SECRET should not be set
+      # - DISCORD_CLIENT_SECRET__FILE=/run/secrets/discord_client_secret
+      - DISCORD_REDIRECT_URI=${DISCORD_REDIRECT_URI:-}
+      - DISCORD_GUILD_ID=${DISCORD_GUILD_ID:-}
+      - DISCORD_ALLOWED_ROLE_IDS=${DISCORD_ALLOWED_ROLE_IDS:-}
+      - DISCORD_MEMBERSHIP_RECHECK_SECONDS=${DISCORD_MEMBERSHIP_RECHECK_SECONDS:-300}
+      - DISCORD_TOKEN_ENCRYPTION_KEY=${DISCORD_TOKEN_ENCRYPTION_KEY:-}
+      # Optionally store in secrets - then DISCORD_TOKEN_ENCRYPTION_KEY should not be set
+      # - DISCORD_TOKEN_ENCRYPTION_KEY__FILE=/run/secrets/discord_token_encryption_key
+
       # Using Gravatar directly exposes user IPs and hashed emails to a third party (GDPR risk).
       # Use a proxy you control for privacy, or leave commented out or empty to disable.
       # - GRAVATAR_BASE_URL=https://www.gravatar.com/avatar/

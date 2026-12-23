@@ -4,26 +4,53 @@
  */
 
 import { call, put, select } from 'redux-saga/effects';
+import { replace } from '../../../lib/redux-router';
 
 import selectors from '../../../selectors';
 import actions from '../../../actions';
 import api from '../../../api';
 import i18n from '../../../i18n';
 import { setAccessToken } from '../../../utils/access-token-storage';
+import { getDiscordMessageKey, parseDiscordAuthResult } from '../../../utils/discord-auth-result';
 import AccessTokenSteps from '../../../constants/AccessTokenSteps';
+import Paths from '../../../constants/Paths';
+
+// The way back from Discord. The outcome is in the address, the login itself in
+// a cookie that only the server can read.
+function* handleDiscordAuthResult() {
+  const result = yield call(parseDiscordAuthResult, window.location.search);
+
+  if (!result) {
+    return;
+  }
+
+  yield put(replace(Paths.LOGIN));
+
+  if (result.isTicketIssued) {
+    // eslint-disable-next-line no-use-before-define
+    yield call(requestAccessToken, () => api.exchangeDiscordTicket());
+  } else if (result.errorCode) {
+    yield put(
+      actions.authenticate.failure({
+        messageKey: getDiscordMessageKey(result.errorCode),
+      }),
+    );
+  }
+}
 
 export function* initializeLogin() {
   const { item: bootstrap } = yield call(api.getBootstrap); // TODO: handle error
 
   yield put(actions.initializeLogin(bootstrap));
+  yield call(handleDiscordAuthResult);
 }
 
-export function* authenticate(data) {
+function* requestAccessToken(method, data) {
   yield put(actions.authenticate(data));
 
   let accessToken;
   try {
-    ({ item: accessToken } = yield call(api.createAccessToken, data));
+    ({ item: accessToken } = yield call(method, data));
   } catch (error) {
     let terms;
     if (error.step === AccessTokenSteps.ACCEPT_TERMS) {
@@ -36,6 +63,10 @@ export function* authenticate(data) {
 
   yield call(setAccessToken, accessToken);
   yield put(actions.authenticate.success(accessToken));
+}
+
+export function* authenticate(data) {
+  yield call(requestAccessToken, api.createAccessToken, data);
 }
 
 export function* clearAuthenticateError() {

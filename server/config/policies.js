@@ -29,6 +29,10 @@ module.exports.policies = {
 
   'access-tokens/delete': ['is-authenticated', 'is-external', 'is-session'],
 
+  'discord-auth/link': ['is-authenticated', 'is-external', 'is-session'],
+
+  'dashboard/show': ['is-authenticated', 'is-external'],
+
   'users/index': 'is-authenticated',
   'users/create': ['is-authenticated', 'is-admin'],
   'users/show': 'is-authenticated',
@@ -54,6 +58,9 @@ module.exports.policies = {
   'swagger/show': true,
   'bootstrap/show': true,
   'terms/show': true,
+  'discord-auth/start': true,
+  'discord-auth/callback': true,
+  'discord-auth/exchange': true,
   'access-tokens/create': true,
   'access-tokens/verify-totp': true,
   'access-tokens/accept-terms': true,

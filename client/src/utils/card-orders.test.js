@@ -31,6 +31,38 @@ describe('sortCardIds', () => {
     expect(sort(CardOrders.NEWEST)).toEqual(['2', '3', '1']);
   });
 
+  test('sorts by priority and leaves equal levels in manual order', () => {
+    const cardsById = {
+      1: { priority: null },
+      2: { priority: 'low' },
+      3: { priority: 'urgent' },
+      4: {},
+      5: { priority: 'urgent' },
+      6: { priority: 'medium' },
+      7: { priority: 'high' },
+    };
+    const ids = ['1', '2', '3', '4', '5', '6', '7'];
+
+    expect(sortCardIds(ids, cardsById, CardOrders.PRIORITY_DESC)).toEqual([
+      '3',
+      '5',
+      '7',
+      '6',
+      '2',
+      '1',
+      '4',
+    ]);
+    expect(sortCardIds(ids, cardsById, CardOrders.PRIORITY_ASC)).toEqual([
+      '1',
+      '4',
+      '2',
+      '6',
+      '7',
+      '3',
+      '5',
+    ]);
+  });
+
   test('skips cards that are gone and does not change its input', () => {
     const ids = ['4', '1', '2'];
     expect(sort(CardOrders.NAME, ids)).toEqual(['2', '1']);

@@ -67,6 +67,8 @@ const UserAvatar = React.memo(
     let avatarUrl = null;
     if (user.avatar) {
       avatarUrl = user.avatar.thumbnailUrls.cover180;
+    } else if (user.discordAvatarUrl) {
+      avatarUrl = user.discordAvatarUrl;
     } else if (user.gravatarUrl) {
       avatarUrl = user.gravatarUrl;
     }

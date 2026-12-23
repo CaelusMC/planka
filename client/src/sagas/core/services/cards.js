@@ -21,6 +21,7 @@ import ActionTypes from '../../../constants/ActionTypes';
 import ClipboardTypes from '../../../constants/ClipboardTypes';
 import ToastTypes from '../../../constants/ToastTypes';
 import { BoardViews, ListTypes, ListTypeStates } from '../../../constants/Enums';
+import { NO_PRIORITY, PRIORITIES } from '../../../constants/CardPriorities';
 import LIST_TYPE_STATE_BY_TYPE from '../../../constants/ListTypeStateByType';
 
 // eslint-disable-next-line no-underscore-dangle
@@ -36,7 +37,7 @@ const _preloadImage = (url) =>
 
 export function* fetchCards(listId) {
   const { boardId, lastCard } = yield select(selectors.selectListById, listId);
-  const { search } = yield select(selectors.selectBoardById, boardId);
+  const { search, filterPriorities } = yield select(selectors.selectBoardById, boardId);
   const filterUserIds = yield select(selectors.selectFilterUserIdsForCurrentBoard);
   const filterLabelIds = yield select(selectors.selectFilterLabelIdsForCurrentBoard);
   const filterExcludedLabelIds = yield select(
@@ -53,6 +54,7 @@ export function* fetchCards(listId) {
         labelIds: filterLabelIds.length > 0 ? filterLabelIds.join(',') : undefined,
         excludedLabelIds:
           filterExcludedLabelIds.length > 0 ? filterExcludedLabelIds.join(',') : undefined,
+        priorities: filterPriorities.length > 0 ? filterPriorities.join(',') : undefined,
         before: lastCard || undefined,
       });
     } catch (error) {
@@ -139,6 +141,13 @@ export function* createCard(listId, data, index, autoOpen) {
 
   if (isListFinite(list)) {
     nextData.position = yield select(selectors.selectNextCardPosition, listId, index);
+  }
+
+  // A card without a priority would vanish behind the filter the moment it is added
+  const { filterPriorities } = yield select(selectors.selectBoardById, list.boardId);
+
+  if (filterPriorities.length > 0 && !filterPriorities.includes(NO_PRIORITY)) {
+    nextData.priority = PRIORITIES.find((priority) => filterPriorities.includes(priority));
   }
 
   yield put(
@@ -274,6 +283,11 @@ export function* updateCard(id, data) {
     }
   }
 
+  let prevPriority;
+  if (data.priority !== undefined) {
+    ({ priority: prevPriority = null } = yield select(selectors.selectCardById, id));
+  }
+
   yield put(
     actions.updateCard(id, {
       ...data,
@@ -290,7 +304,17 @@ export function* updateCard(id, data) {
   try {
     ({ item: card } = yield call(request, api.updateCard, id, data));
   } catch (error) {
-    yield put(actions.updateCard.failure(id, error));
+    yield put(actions.updateCard.failure(id, error, data.priority, prevPriority));
+
+    if (prevPriority !== undefined) {
+      yield call(toast, {
+        type: ToastTypes.MESSAGE,
+        params: {
+          messageKey: 'common.priorityCouldNotBeSaved',
+        },
+      });
+    }
+
     return;
   }
 

@@ -45,6 +45,10 @@ export default function* boardsWatchers() {
       services.handleBoardDelete(board),
     ),
     takeEvery(
+      EntryActionTypes.PRIORITIES_FILTER_IN_CURRENT_BOARD_UPDATE,
+      ({ payload: { priorities } }) => services.updatePrioritiesFilterInCurrentBoard(priorities),
+    ),
+    takeEvery(
       EntryActionTypes.NO_MEMBER_TO_FILTER_IN_CURRENT_BOARD_SET,
       services.setNoMemberToFilterInCurrentBoard,
     ),

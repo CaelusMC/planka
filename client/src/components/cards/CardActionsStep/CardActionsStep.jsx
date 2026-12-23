@@ -17,6 +17,7 @@ import { isListArchiveOrTrash } from '../../../utils/record-helpers';
 import { BoardMembershipRoles, CardTypes, ListTypes } from '../../../constants/Enums';
 import SelectCardTypeStep from '../SelectCardTypeStep';
 import EditDueDateStep from '../EditDueDateStep';
+import EditPriorityStep from '../EditPriorityStep';
 import EditStopwatchStep from '../EditStopwatchStep';
 import MoveCardStep from '../MoveCardStep';
 import ConfirmationStep from '../../common/ConfirmationStep';
@@ -29,6 +30,7 @@ const StepTypes = {
   MEMBERS: 'MEMBERS',
   LABELS: 'LABELS',
   EDIT_TYPE: 'EDIT_TYPE',
+  EDIT_PRIORITY: 'EDIT_PRIORITY',
   EDIT_DUE_DATE: 'EDIT_DUE_DATE',
   EDIT_STOPWATCH: 'EDIT_STOPWATCH',
   MOVE: 'MOVE',
@@ -58,6 +60,7 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
   const {
     canEditType,
     canEditName,
+    canEditPriority,
     canEditDueDate,
     canEditStopwatch,
     canCopy,
@@ -79,6 +82,7 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
       return {
         canEditType: false,
         canEditName: false,
+        canEditPriority: false,
         canEditDueDate: false,
         canEditStopwatch: false,
         canCopy: isManager || isEditor,
@@ -96,6 +100,7 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
     return {
       canEditType: isEditor,
       canEditName: isEditor,
+      canEditPriority: isEditor,
       canEditDueDate: isEditor,
       canEditStopwatch: isEditor,
       canCopy: isManager || isEditor,
@@ -124,6 +129,7 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
     if (card.type === CardTypes.PROJECT && canEditDueDate) menuItemsTotal += 1;
     if (card.type === CardTypes.PROJECT && canEditStopwatch) menuItemsTotal += 1;
     if (canEditName) menuItemsTotal += 1;
+    if (canEditPriority) menuItemsTotal += 1;
     if (!board.limitCardTypesToDefaultOne && canEditType) menuItemsTotal += 1;
     if (canDuplicate) menuItemsTotal += 1;
     if (canMove) menuItemsTotal += 1;
@@ -154,6 +160,7 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
     prevList,
     canEditType,
     canEditName,
+    canEditPriority,
     canEditDueDate,
     canEditStopwatch,
     canCopy,
@@ -300,6 +307,10 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
     openStep(StepTypes.EDIT_TYPE);
   }, [openStep]);
 
+  const handleEditPriorityClick = useCallback(() => {
+    openStep(StepTypes.EDIT_PRIORITY);
+  }, [openStep]);
+
   const handleEditDueDateClick = useCallback(() => {
     openStep(StepTypes.EDIT_DUE_DATE);
   }, [openStep]);
@@ -353,6 +364,8 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
             onClose={onClose}
           />
         );
+      case StepTypes.EDIT_PRIORITY:
+        return <EditPriorityStep cardId={cardId} onBack={handleBack} onClose={onClose} />;
       case StepTypes.EDIT_DUE_DATE:
         return <EditDueDateStep cardId={cardId} onBack={handleBack} onClose={onClose} />;
       case StepTypes.EDIT_STOPWATCH:
@@ -416,6 +429,14 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
             <Menu.Item className={styles.menuItem} onClick={handleMembersClick}>
               <Icon name="user outline" className={styles.menuItemIcon} />
               {t('common.members', {
+                context: 'title',
+              })}
+            </Menu.Item>
+          )}
+          {canEditPriority && (
+            <Menu.Item className={styles.menuItem} onClick={handleEditPriorityClick}>
+              <Icon name="flag checkered" className={styles.menuItemIcon} />
+              {t('action.editPriority', {
                 context: 'title',
               })}
             </Menu.Item>

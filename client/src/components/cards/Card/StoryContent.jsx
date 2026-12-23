@@ -14,6 +14,7 @@ import markdownToText from '../../../utils/markdown-to-text';
 import { BoardViews } from '../../../constants/Enums';
 import TimeAgo from '../../common/TimeAgo';
 import LabelChip from '../../labels/LabelChip';
+import PriorityChip from '../PriorityChip';
 import CustomFieldValueChip from '../../custom-field-values/CustomFieldValueChip';
 
 import styles from './StoryContent.module.scss';
@@ -102,7 +103,11 @@ const StoryContent = React.memo(({ cardId }) => {
           {card.name}
         </div>
         {card.description && <div className={styles.descriptionText}>{descriptionText}</div>}
-        {(withAge || attachmentsTotal > 0 || notificationsTotal > 0 || listName) && (
+        {(card.priority ||
+          withAge ||
+          attachmentsTotal > 0 ||
+          notificationsTotal > 0 ||
+          listName) && (
           <span className={styles.attachments}>
             {notificationsTotal > 0 && (
               <span
@@ -113,6 +118,11 @@ const StoryContent = React.memo(({ cardId }) => {
                 )}
               >
                 {notificationsTotal}
+              </span>
+            )}
+            {card.priority && (
+              <span className={styles.attachment}>
+                <PriorityChip value={card.priority} size="tiny" />
               </span>
             )}
             {listName && (

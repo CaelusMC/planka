@@ -93,6 +93,13 @@ const handleBoardDelete = (board) => ({
   },
 });
 
+const updatePrioritiesFilterInCurrentBoard = (priorities) => ({
+  type: EntryActionTypes.PRIORITIES_FILTER_IN_CURRENT_BOARD_UPDATE,
+  payload: {
+    priorities,
+  },
+});
+
 const setNoMemberToFilterInCurrentBoard = () => ({
   type: EntryActionTypes.NO_MEMBER_TO_FILTER_IN_CURRENT_BOARD_SET,
 });
@@ -114,6 +121,7 @@ export default {
   searchInCurrentBoard,
   deleteBoard,
   handleBoardDelete,
+  updatePrioritiesFilterInCurrentBoard,
   setNoMemberToFilterInCurrentBoard,
   removeNoMemberFromFilterInCurrentBoard,
 };

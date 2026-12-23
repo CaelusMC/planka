@@ -8,6 +8,7 @@
     "db:clean-orphaned-records": "node db/clean-orphaned-records.js",
     "db:create-admin-user": "node db/create-admin-user.js",
     "db:init": "node db/init.js",
+    "db:link-discord-user": "node db/link-discord-user.js",
     "db:migrate": "knex migrate:latest --cwd db",
     "db:seed": "knex seed:run --cwd db",
     "db:upgrade": "node db/upgrade.js",

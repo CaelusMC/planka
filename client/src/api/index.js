@@ -8,6 +8,7 @@ import socket from './socket';
 import bootstrap from './bootstrap';
 import terms from './terms';
 import accessTokens from './access-tokens';
+import discordAuth from './discord-auth';
 import config from './config';
 import webhooks from './webhooks';
 import users from './users';
@@ -32,6 +33,7 @@ import comments from './comments';
 import activities from './activities';
 import notifications from './notifications';
 import notificationServices from './notification-services';
+import dashboard from './dashboard';
 
 export { http, socket };
 
@@ -39,6 +41,7 @@ export default {
   ...bootstrap,
   ...terms,
   ...accessTokens,
+  ...discordAuth,
   ...config,
   ...webhooks,
   ...users,
@@ -63,4 +66,5 @@ export default {
   ...activities,
   ...notifications,
   ...notificationServices,
+  ...dashboard,
 };

@@ -26,6 +26,7 @@ import AddProjectModal from '../../projects/AddProjectModal';
 const Core = React.memo(() => {
   const isInitializing = useSelector(selectors.selectIsInitializing);
   const isSocketDisconnected = useSelector(selectors.selectIsSocketDisconnected);
+  const isAccessUnavailable = useSelector(selectors.selectIsAccessUnavailable);
   const modal = useSelector(selectors.selectCurrentModal);
   const project = useSelector(selectors.selectCurrentProject);
   const board = useSelector(selectors.selectCurrentBoard);
@@ -98,6 +99,14 @@ const Core = React.memo(() => {
             after connection restored
           </Trans>
         }
+      />
+    );
+  } else if (isAccessUnavailable) {
+    messageNode = (
+      <Message
+        type="error"
+        header={t('common.discordUnavailable')}
+        content={t('common.accessWillBeRestoredAutomatically')}
       />
     );
   } else if (isNewVersionAvailable) {

@@ -17,6 +17,8 @@
 // Returns null whenever the token should not be honoured, so a caller cannot
 // mistake "no session" for a session.
 
+const { isEmergencyUser, isEnforced } = require('../../../utils/discord');
+
 module.exports = {
   inputs: {
     accessToken: {
@@ -29,6 +31,12 @@ module.exports = {
       type: 'string',
       allowNull: true,
     },
+  },
+
+  exits: {
+    // Neither yes nor no: the Discord membership behind the account is due for
+    // a check and Discord cannot be reached. The session is still there.
+    accessUnavailable: {},
   },
 
   async fn(inputs) {
@@ -59,6 +67,19 @@ module.exports = {
 
     if (user.passwordChangedAt > payload.issuedAt) {
       return null;
+    }
+
+    if (!user.discordId && isEnforced() && !isEmergencyUser(user)) {
+      return null;
+    }
+
+    switch (await sails.helpers.discord.ensureAccess(user)) {
+      case 'allowed':
+        break;
+      case 'unavailable':
+        throw 'accessUnavailable';
+      default:
+        return null;
     }
 
     return {
